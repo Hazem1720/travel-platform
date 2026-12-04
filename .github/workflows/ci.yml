@@ -1,7 +1,7 @@
 name: CI
 
-# Builds and tests the backend on every pull request and on pushes to the
-# main branches. Needs no secrets: unit tests use placeholder settings and
+# Builds and tests the backend and the frontend on every pull request and on
+# pushes to the main branches. Needs no secrets: unit tests use placeholder settings and
 # never connect to a database; the e2e tests start their own in-memory
 # MongoDB and fake Stripe's API, SMTP and FXRatesAPI (backend/test/E2E_PLAN.md).
 on:
@@ -90,3 +90,40 @@ jobs:
 
       - name: Load test
         run: npm run test:load
+
+  # Milestone 2: lint, type-check and build the Next.js app, and check that
+  # its typed API client (src/lib/api/schema.d.ts) matches the backend's
+  # current Swagger. If that step fails, run `npm run api:types` in frontend/
+  # and commit the result.
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            backend/package-lock.json
+
+      - name: Install
+        run: npm ci && npm --prefix ../backend ci
+
+      - name: API types match the backend
+        run: |
+          npm run api:types
+          git diff --exit-code -- src/lib/api/schema.d.ts ../docs/api/openapi.json
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
