@@ -1477,3 +1477,13 @@ make sure AI_PROMPTS.txt dosent have any bad info or something thats not suppose
 How the output was used:
 Claude scanned the whole log for secrets (connection strings, Stripe keys, tokens, .env values), personal data, local paths, merge conflict markers and tone, and found none. A script that checks every entry's fields found one block where a merge had run five 2026-11-19 entries together (ITN-27, FLT-28, ITN-28, GEN-01-B and the ownerId fix), losing four Date lines, some Student and Tool lines and the separators, and one label typo ("Related Requirements:" in Emad's entry). Claude found each entry's author and date in git history, checked that no text was lost, and restored the missing headers and separators without changing any entry's words. The log now has 133 complete entries.
 ================================================
+================================================
+Date: 2026-12-04
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: Milestone 2 setup; ACC-04, ACC-06, ACC-10, ACC-19, GEN-02 to GEN-05, GEN-14 to GEN-17
+Prompt:
+i want to do the setup for the frontend -> also i want good and professional ui and to be able to add animation
+How the output was used:
+Claude created frontend/ with Next.js 16 (App Router, TypeScript), Tailwind CSS 4, shadcn/ui components written into src/components/ui (the shadcn registry was unreachable from its environment), Motion for animations and dark mode. Requests go to /api on the frontend and next.config.ts forwards them to the backend, so the backend's httpOnly cookies are set on the frontend origin and Server Components can call the API as the user; no CORS or cookie change was needed in the backend. The API client is typed from Swagger: a new backend script (npm run openapi:export) writes docs/api/openapi.json without a database, and openapi-typescript generates frontend/src/lib/api/schema.d.ts. Claude added the session handling (automatic token refresh on 401, redirect to login and back, role guards per folder, a temporary-password redirect), login, sign-up, logout and a read-only profile page as references, placeholder pages for every other route with their requirement IDs and rendering strategy, a frontend CI job, and the README sections. Checked with lint, type-check and a production build, and with a Playwright run of login, field errors, silent refresh, logout and the open-redirect guard against a fake backend that sets the same cookies (no MongoDB was available in Claude's environment).
+================================================

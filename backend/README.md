@@ -13,6 +13,7 @@ Milestone 1 backend for the Travel Planning and Booking Platform. For setup (Nod
 | `npm run test:e2e` | The e2e tests only, without the gates; add a file name to run one suite |
 | `npm run seed:reference` | Load the official countries, cities, airports, attractions and the supported currencies from `seed-data/` (the server also does this when it starts) |
 | `npm run seed:admin` | Create the admin from `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` |
+| `npm run openapi:export` | Write the Swagger document to `docs/api/openapi.json` without a database. The frontend generates its typed API client from it (`npm run api:types` in `frontend/`) |
 | `npx eslint "{src,test}/**/*.ts"` | Lint without changing files |
 | `npm run lint` | Lint **and fix**: this edits files |
 | `npm run format` | Format `src/` and `test/` with Prettier |
