@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeftRight, PlaneTakeoff } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, PlaneTakeoff } from "lucide-react";
 
 import { EmptyState } from "@/components/common/empty-state";
 import { PageHeader } from "@/components/common/page-header";
@@ -94,7 +94,15 @@ export default async function SearchFlightsPage({
         <section className="space-y-5" aria-label="Results">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-xl font-semibold">
-              {search.from} <ArrowLeftRight className="inline size-4" />{" "}
+              {search.from}{" "}
+              {roundTrip ? (
+                <ArrowLeftRight
+                  className="inline size-4"
+                  aria-label="and back to"
+                />
+              ) : (
+                <ArrowRight className="inline size-4" aria-label="to" />
+              )}{" "}
               {search.to}
             </h2>
             <p className="text-sm text-muted-foreground">
