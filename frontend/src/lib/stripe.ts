@@ -7,7 +7,10 @@
 export type StripeElement = {
   mount: (el: HTMLElement) => void;
   destroy: () => void;
-  on: (event: "ready" | "change", handler: (e: unknown) => void) => void;
+  on: (
+    event: "ready" | "change" | "loaderror",
+    handler: (e: { error?: { message?: string } }) => void,
+  ) => void;
 };
 
 export type StripeElements = {

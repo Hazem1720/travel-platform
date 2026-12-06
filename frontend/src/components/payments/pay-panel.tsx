@@ -111,6 +111,12 @@ export function PayPanel({
           appearance: { theme: "stripe" },
         });
         const card = elements.create("payment");
+        // E.g. a publishable key from another Stripe account than the
+        // backend's secret key: Stripe cannot find the PaymentIntent.
+        card.on("loaderror", (e) => {
+          setError(e.error?.message ?? "The card form could not be loaded.");
+          setStep("idle");
+        });
         card.mount(mountRef.current);
         element = card;
         stripeRef.current = { stripe, elements };
