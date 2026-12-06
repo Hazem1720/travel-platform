@@ -163,7 +163,7 @@ function FlightList({
   pageLabel,
 }: {
   list: FlightPage;
-  message?: string;
+  message?: string | null;
   search: FlightSearch;
   passengers: number;
   selectHref: (flightId: string, cabin: CabinCategory) => string;
@@ -223,7 +223,7 @@ async function RoundTrip({
   search: FlightSearch;
   outbound: FlightPage | null;
   returns: FlightPage | null;
-  message: string;
+  message: string | null;
   passengers: number;
 }) {
   if (!search.out || !search.cabin) {
