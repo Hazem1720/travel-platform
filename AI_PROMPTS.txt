@@ -1487,3 +1487,14 @@ i want to do the setup for the frontend -> also i want good and professional ui 
 How the output was used:
 Claude created frontend/ with Next.js 16 (App Router, TypeScript), Tailwind CSS 4, shadcn/ui components written into src/components/ui (the shadcn registry was unreachable from its environment), Motion for animations and dark mode. Requests go to /api on the frontend and next.config.ts forwards them to the backend, so the backend's httpOnly cookies are set on the frontend origin and Server Components can call the API as the user; no CORS or cookie change was needed in the backend. The API client is typed from Swagger: a new backend script (npm run openapi:export) writes docs/api/openapi.json without a database, and openapi-typescript generates frontend/src/lib/api/schema.d.ts. Claude added the session handling (automatic token refresh on 401, redirect to login and back, role guards per folder, a temporary-password redirect), login, sign-up, logout and a read-only profile page as references, placeholder pages for every other route with their requirement IDs and rendering strategy, a frontend CI job, and the README sections. Checked with lint, type-check and a production build, and with a Playwright run of login, field errors, silent refresh, logout and the open-redirect guard against a fake backend that sets the same cookies (no MongoDB was available in Claude's environment).
 ================================================
+
+================================================
+Date: 2026-12-06
+Student: Emad Ahmed Zakaria
+Tool: ChatGPT
+Related Requirement: GEN-09 (Report Button)
+Prompt:
+Help me implement the GEN-09 report button in the Next.js frontend. Follow the existing frontend patterns, use the POST /api/reports endpoint, support posts, comments, reviews and itineraries, handle duplicate reports, require a reason, and redirect logged-out users to login. Do not change the backend.
+How the output was used:
+Implemented a reusable ReportButton component with a reason dialog, API submission, success and duplicate-report notifications, and a login redirect for logged-out users. Added the shared dialog UI component. Verified successful submission (201) and duplicate submission handling (409) against the backend. Frontend lint, typecheck and production build passed.
+================================================
