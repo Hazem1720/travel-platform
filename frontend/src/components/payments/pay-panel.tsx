@@ -79,7 +79,13 @@ export function PayPanel({
   const [accepted, setAccepted] = useState(policies?.accepted ?? false);
   const [ticked, setTicked] = useState(false);
   const [step, setStep] = useState<
-    "idle" | "accepting" | "loading" | "ready" | "paying" | "confirming"
+    | "idle"
+    | "accepting"
+    | "loading"
+    | "ready"
+    | "paying"
+    | "confirming"
+    | "waiting"
   >("idle");
   const [error, setError] = useState<string | null>(null);
   const stripeRef = useRef<{
@@ -177,9 +183,13 @@ export function PayPanel({
       await new Promise((r) => setTimeout(r, 1500));
       const res = await fetch(statusPath).catch(() => null);
       const booking = res?.ok ? await res.json() : null;
-      if (booking && booking.status !== "PendingPayment") break;
+      if (booking && booking.status !== "PendingPayment") {
+        router.refresh();
+        return;
+      }
     }
-    router.refresh();
+    // Paid, but the webhook has not arrived yet: do not offer to pay again.
+    setStep("waiting");
   }
 
   if (!left) {
@@ -211,6 +221,17 @@ export function PayPanel({
         {error && (
           <Alert variant="destructive">
             <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        )}
+
+        {step === "waiting" && (
+          <Alert>
+            <AlertTitle>Payment received</AlertTitle>
+            <AlertDescription>
+              Stripe accepted your card. Confirming the booking is taking longer
+              than usual; refresh this page in a minute. You will not be charged
+              twice.
+            </AlertDescription>
           </Alert>
         )}
 
