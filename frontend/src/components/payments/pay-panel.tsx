@@ -282,12 +282,18 @@ function PoliciesSummary({ policies }: { policies: Policies | null }) {
       ) : (
         <p className="text-muted-foreground">No refund on cancellation.</p>
       )}
-      {policies.baggage && (
-        <p className="text-muted-foreground">
-          Extra bags: {money(policies.baggage.extraBagPrice)} each, up to{" "}
-          {policies.baggage.maxExtraBags} per passenger.
-        </p>
-      )}
+      {policies.baggage &&
+        (policies.baggage.maxExtraBags > 0 &&
+        policies.baggage.extraBagPrice > 0 ? (
+          <p className="text-muted-foreground">
+            Extra bags: {money(policies.baggage.extraBagPrice)} each, up to{" "}
+            {policies.baggage.maxExtraBags} per passenger.
+          </p>
+        ) : (
+          <p className="text-muted-foreground">
+            This airline sells no extra bags.
+          </p>
+        ))}
       {policies.checkInTime && (
         <p className="text-muted-foreground">
           Check-in from {policies.checkInTime}, check-out by{" "}

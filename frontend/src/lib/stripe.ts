@@ -47,11 +47,24 @@ export function loadStripe(): Promise<StripeInstance> {
       ),
     );
   }
+  if (!STRIPE_KEY.startsWith("pk_")) {
+    // A secret key (sk_...) must never reach the browser.
+    return Promise.reject(
+      new Error(
+        "Payments are misconfigured: NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY must be the publishable key (pk_test_...), not the secret key.",
+      ),
+    );
+  }
   loading ??= new Promise<StripeInstance>((resolve, reject) => {
-    const done = () =>
-      window.Stripe
-        ? resolve(window.Stripe(STRIPE_KEY))
-        : reject(new Error("Stripe could not be loaded."));
+    const done = () => {
+      try {
+        if (!window.Stripe) throw new Error("Stripe could not be loaded.");
+        resolve(window.Stripe(STRIPE_KEY));
+      } catch (err) {
+        loading = null;
+        reject(err instanceof Error ? err : new Error(String(err)));
+      }
+    };
     if (window.Stripe) return done();
     const script = document.createElement("script");
     script.src = "https://js.stripe.com/v3/";
