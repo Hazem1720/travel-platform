@@ -22,6 +22,23 @@ npm run dev                  # http://localhost:3001
 | `npm run format` | Prettier, including Tailwind class sorting |
 | `npm run api:types` | Regenerates the API types after a backend change (see below) |
 
+### Payments (Stripe test mode)
+
+Paying for a booking needs three things from the **same** Stripe sandbox. A key from another sandbox fails with "No such payment_intent" or "does not match any associated PaymentIntent".
+
+1. `backend/.env`: `STRIPE_SECRET_KEY=sk_test_...`
+2. `frontend/.env.local`: `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...`, the **publishable** key. Never put the `sk_` key in the frontend; the page refuses it.
+3. The webhook, so the backend hears that a payment succeeded. Use the same `sk_test_` key in one terminal, and leave it running (PowerShell shown):
+
+   ```powershell
+   $env:STRIPE_API_KEY = "sk_test_..."
+   stripe listen --events payment_intent.succeeded,payment_intent.payment_failed,payment_intent.canceled,charge.updated,charge.refund.updated,refund.created,refund.updated,refund.failed --forward-to localhost:3000/api/payments/webhook
+   ```
+
+   Copy the `whsec_...` it prints into `backend/.env` as `STRIPE_WEBHOOK_SECRET=` (no quotes), then restart the backend. In the `stripe listen` window every payment must show `[200]`: `[503]` means the secret is missing, `[400]` that it does not match.
+
+Restart the backend and the frontend after any change to these files. Test card: `4242 4242 4242 4242`, any future date, any CVC. The traveller must have verified their email to book.
+
 ## How it talks to the backend
 
 The browser never calls `localhost:3000`. Every request goes to `/api/...` on the frontend, and `next.config.ts` forwards it to `BACKEND_URL`. Because of that:
