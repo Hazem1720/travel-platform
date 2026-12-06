@@ -110,7 +110,22 @@ export class StripeGateway {
   async cancelIntent(id: string): Promise<string> {
     return this.call('cancel PaymentIntent', async () => {
       const stripe = this.stripe();
-      const current = await stripe.paymentIntents.retrieve(id);
+      let current: StripeLib.PaymentIntent;
+      try {
+        current = await stripe.paymentIntents.retrieve(id);
+      } catch (err) {
+        // Unknown to this Stripe account (e.g. created with another test key
+        // before STRIPE_SECRET_KEY was changed): no money can arrive for it
+        // here, so it counts as cancelled and the hold can expire, instead
+        // of being retried every minute forever.
+        if (isMissingResource(err)) {
+          this.logger.warn(
+            `PaymentIntent ${id} does not exist in this Stripe account; treating it as canceled`,
+          );
+          return 'canceled';
+        }
+        throw err;
+      }
       if (!CANCELABLE.has(current.status)) return current.status;
       try {
         return (await stripe.paymentIntents.cancel(id)).status;
@@ -202,6 +217,13 @@ function isStripeError(err: unknown): err is Error & { type: string } {
   if (!(err instanceof Error)) return false;
   const type = (err as unknown as { type?: unknown }).type;
   return typeof type === 'string' && type.startsWith('Stripe');
+}
+
+function isMissingResource(err: unknown): boolean {
+  return (
+    isStripeError(err) &&
+    (err as unknown as { code?: unknown }).code === 'resource_missing'
+  );
 }
 
 function toRefund(refund: StripeLib.Refund): StripeRefund {
