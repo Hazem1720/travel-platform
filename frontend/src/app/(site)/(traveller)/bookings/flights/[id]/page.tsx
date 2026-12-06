@@ -20,7 +20,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { serverApi } from "@/lib/api/server";
 import type { Schema } from "@/lib/api/types";
-import { BOOKING_STATUS } from "@/lib/bookings/status";
+import { BOOKING_STATUS, holdIsActive } from "@/lib/bookings/status";
 import { duration, localDate, localTime, money } from "@/lib/flights/format";
 
 // Rendering: Dynamic SSR (session; the status changes when the payment lands).
@@ -45,8 +45,7 @@ export default async function FlightBookingPage({
   if (!response.ok || !booking) notFound();
 
   const pending =
-    booking.status === "PendingPayment" &&
-    Date.parse(booking.expiresAt) > Date.now();
+    booking.status === "PendingPayment" && holdIsActive(booking.expiresAt);
   const policies = pending
     ? ((
         await api.GET("/api/bookings/{type}/{id}/policies", {

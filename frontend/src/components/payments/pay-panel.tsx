@@ -94,7 +94,6 @@ export function PayPanel({
     if (!accepted || !left || stripeRef.current) return;
     let element: { destroy: () => void } | null = null;
     let cancelled = false;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setStep("loading");
     (async () => {
       try {

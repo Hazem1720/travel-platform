@@ -11,3 +11,8 @@ export const BOOKING_STATUS: Record<
   Expired: { label: "Expired", variant: "secondary" },
   Cancelled: { label: "Cancelled", variant: "destructive" },
 };
+
+/** True while the 10-minute payment hold is still running (FLT-22). */
+export function holdIsActive(expiresAt: string | null | undefined): boolean {
+  return !!expiresAt && Date.parse(expiresAt) > Date.now();
+}
