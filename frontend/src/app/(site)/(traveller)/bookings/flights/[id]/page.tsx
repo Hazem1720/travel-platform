@@ -6,6 +6,7 @@ import { ArrowLeft, CircleCheck } from "lucide-react";
 import { PageHeader } from "@/components/common/page-header";
 import { ETicketButton } from "@/components/flights/e-ticket-button";
 import { SeatPicker } from "@/components/flights/seat-picker";
+import { Barcode, FlightPass } from "@/components/flights/flight-pass";
 import { PayPanel } from "@/components/payments/pay-panel";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -21,7 +22,15 @@ import { Separator } from "@/components/ui/separator";
 import { serverApi } from "@/lib/api/server";
 import type { Schema } from "@/lib/api/types";
 import { BOOKING_STATUS, holdIsActive } from "@/lib/bookings/status";
-import { duration, localDate, localTime, money } from "@/lib/flights/format";
+import { routeBars } from "@/lib/barcode";
+import { destination } from "@/lib/destinations";
+import {
+  dayShift,
+  duration,
+  localDate,
+  localTime,
+  money,
+} from "@/lib/flights/format";
 
 // Rendering: Dynamic SSR (session; the status changes when the payment lands).
 export const metadata: Metadata = { title: "Flight booking" };
@@ -87,6 +96,19 @@ export default async function FlightBookingPage({
         </Alert>
       )}
 
+      <section aria-label="Flights" className="grid gap-5">
+        {booking.segments.map((seg, i) => (
+          <SegmentPass
+            key={seg.flightId}
+            booking={booking}
+            segment={seg}
+            leg={
+              booking.segments.length > 1 ? (i === 0 ? "Out" : "Back") : null
+            }
+          />
+        ))}
+      </section>
+
       <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-start">
         <div className="grid gap-6">
           {pending && (
@@ -108,7 +130,6 @@ export default async function FlightBookingPage({
             </Alert>
           )}
 
-          <Flights booking={booking} />
           {seatsOpen && <SeatPicker bookingId={booking._id} />}
         </div>
 
@@ -158,35 +179,89 @@ export default async function FlightBookingPage({
   );
 }
 
-function Flights({ booking }: { booking: Booking }) {
+/**
+ * One flight of the booking printed as a boarding pass. The stub is a
+ * record, not an action: teal, with the booking reference and a barcode
+ * drawn from it once the booking is paid.
+ */
+function SegmentPass({
+  booking,
+  segment: s,
+  leg,
+}: {
+  booking: Booking;
+  segment: Booking["segments"][number];
+  leg: string | null;
+}) {
+  const minutes = Math.round(
+    (Date.parse(s.arrival.utc) - Date.parse(s.departure.utc)) / 60000,
+  );
+  const shift = dayShift(s.departure.local, s.arrival.local);
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Flights</CardTitle>
-      </CardHeader>
-      <CardContent className="grid gap-4">
-        {booking.segments.map((s, i) => {
-          const minutes = Math.round(
-            (Date.parse(s.arrival.utc) - Date.parse(s.departure.utc)) / 60000,
-          );
-          return (
-            <div key={s.flightId} className="grid gap-1 text-sm">
-              {i > 0 && <Separator className="mb-3" />}
-              <p className="font-medium">
-                {i === 0 ? "Out" : "Back"}: {s.from} → {s.to} · {s.flightNumber}
-              </p>
-              <p className="text-muted-foreground">
-                {localDate(s.departure.local)}, {localTime(s.departure.local)} →{" "}
-                {localTime(s.arrival.local)} ({duration(minutes)}), local times
-              </p>
-              <p className="text-muted-foreground">
-                {s.cabin} · {s.seats} seat{s.seats === 1 ? "" : "s"}
-              </p>
-            </div>
-          );
-        })}
-      </CardContent>
-    </Card>
+    <FlightPass
+      head={
+        <span className="min-w-0">
+          <span className="block font-bold">
+            {leg ? `${leg} · ` : ""}Flight {s.flightNumber}
+          </span>
+          <span className="font-mono text-xs font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+            {localDate(s.departure.local)}
+          </span>
+        </span>
+      }
+      from={{ code: s.from, name: destination(s.from)?.city ?? s.from }}
+      to={{ code: s.to, name: destination(s.to)?.city ?? s.to }}
+      cells={[
+        {
+          label: "Departs",
+          value: (
+            <span className="font-mono tabular-nums">
+              {localTime(s.departure.local)}
+            </span>
+          ),
+          sub: "Local time",
+        },
+        {
+          label: "Arrives",
+          value: (
+            <span className="font-mono tabular-nums">
+              {localTime(s.arrival.local)}
+              {shift && (
+                <sup className="ml-0.5 text-xs font-bold text-primary">
+                  {shift}
+                </sup>
+              )}
+            </span>
+          ),
+          sub: duration(minutes),
+        },
+        { label: "Cabin", value: s.cabin },
+        {
+          label: "Seats",
+          value: s.seats,
+          sub: `${booking.passengers.length} passenger${booking.passengers.length === 1 ? "" : "s"}`,
+        },
+      ]}
+      stubTone="chrome"
+      stub={
+        <>
+          <div>
+            <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-75">
+              Reference
+            </p>
+            <p className="font-heading text-[1.7rem] leading-tight font-extrabold break-all">
+              {booking.reference ?? "Pending"}
+            </p>
+            <p className="mt-1 text-sm font-semibold opacity-80">
+              {BOOKING_STATUS[booking.status].label}
+            </p>
+          </div>
+          {booking.reference && (
+            <Barcode bars={routeBars(booking.reference + s.flightNumber, 40)} />
+          )}
+        </>
+      }
+    />
   );
 }
 
@@ -208,9 +283,11 @@ function PriceCard({ booking }: { booking: Booking }) {
           <span className="tabular-nums">{money(bags)}</span>
         </div>
         <Separator />
-        <div className="flex justify-between text-base font-semibold">
+        <div className="flex items-baseline justify-between text-base font-bold">
           <span>Total</span>
-          <span className="tabular-nums">{money(booking.totalAmount)}</span>
+          <span className="font-heading text-xl tabular-nums">
+            {money(booking.totalAmount)}
+          </span>
         </div>
         {booking.refunds?.map((r) => (
           <div

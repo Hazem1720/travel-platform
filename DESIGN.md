@@ -1,0 +1,336 @@
+---
+name: Wayfare
+description: Plan the trip. Book it. Share it. A 1970s airline in teal, paper and livery stripes.
+colors:
+  background: "oklch(0.985 0.004 95)"
+  foreground: "oklch(0.22 0.04 215)"
+  card: "oklch(1 0 0)"
+  primary: "oklch(0.42 0.08 205)"
+  primary-foreground: "oklch(0.99 0.004 95)"
+  secondary: "oklch(0.95 0.016 200)"
+  secondary-foreground: "oklch(0.28 0.06 210)"
+  accent: "oklch(0.84 0.15 85)"
+  accent-foreground: "oklch(0.23 0.05 215)"
+  muted: "oklch(0.955 0.011 90)"
+  muted-foreground: "oklch(0.44 0.035 215)"
+  border: "oklch(0.89 0.014 95)"
+  input: "oklch(0.87 0.018 95)"
+  ring: "oklch(0.55 0.1 205)"
+  success: "oklch(0.58 0.13 165)"
+  warning: "oklch(0.8 0.15 75)"
+  destructive: "oklch(0.55 0.2 28)"
+  chrome: "oklch(0.42 0.08 205)"
+  chrome-deep: "oklch(0.34 0.07 208)"
+  chrome-foreground: "oklch(0.99 0.004 95)"
+  chrome-muted: "oklch(0.86 0.04 200)"
+  livery-1: "oklch(0.72 0.17 52)"
+  livery-2: "oklch(0.84 0.15 85)"
+  livery-3: "oklch(0.6 0.19 32)"
+  stub-ink: "oklch(0.24 0.05 215)"
+  slot: "oklch(0.2 0.04 215)"
+typography:
+  display:
+    fontFamily: "Panchang, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 4.4vw, 3.7rem)"
+    fontWeight: 800
+    lineHeight: 1.04
+    letterSpacing: "-0.02em"
+  headline:
+    fontFamily: "Panchang, system-ui, sans-serif"
+    fontSize: "clamp(1.8rem, 3.4vw, 2.9rem)"
+    fontWeight: 800
+    lineHeight: 1.05
+    letterSpacing: "-0.02em"
+  code:
+    fontFamily: "Panchang, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 6vw, 4.8rem)"
+    fontWeight: 800
+    lineHeight: 0.95
+    letterSpacing: "-0.02em"
+  title:
+    fontFamily: "Switzer, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.375
+  body:
+    fontFamily: "Switzer, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  lead:
+    fontFamily: "Switzer, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  label:
+    fontFamily: "Azeret Mono, ui-monospace, monospace"
+    fontSize: "11px"
+    fontWeight: 600
+    letterSpacing: "0.12em"
+  clock:
+    fontFamily: "Azeret Mono, ui-monospace, monospace"
+    fontSize: "1rem"
+    fontWeight: 700
+    fontFeature: "\"tnum\""
+rounded:
+  sm: "10px"
+  md: "12px"
+  lg: "14px"
+  xl: "18px"
+  card: "20px"
+  2xl: "22px"
+  full: "9999px"
+spacing:
+  gutter-sm: "16px"
+  gutter-md: "24px"
+  gutter-lg: "32px"
+  card: "20px"
+  ticket: "24px"
+  section: "96px"
+  section-lg: "112px"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.primary-foreground}"
+    rounded: "{rounded.xl}"
+    height: "44px"
+    padding: "0 24px"
+  button-accent:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.accent-foreground}"
+    rounded: "{rounded.sm}"
+    height: "32px"
+    padding: "0 12px"
+  button-stub:
+    backgroundColor: "{colors.stub-ink}"
+    textColor: "{colors.chrome-foreground}"
+    rounded: "{rounded.2xl}"
+    height: "56px"
+    width: "100%"
+  button-on-chrome:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.accent-foreground}"
+    rounded: "{rounded.xl}"
+    height: "44px"
+    padding: "0 24px"
+  field-tile:
+    backgroundColor: "{colors.muted}"
+    textColor: "{colors.foreground}"
+    rounded: "{rounded.xl}"
+    height: "44px"
+    padding: "0 16px"
+  pass-cell:
+    textColor: "{colors.foreground}"
+    typography: "{typography.label}"
+    padding: "16px 12px 4px"
+  button-outline-chrome:
+    textColor: "{colors.chrome-foreground}"
+    rounded: "{rounded.xl}"
+    padding: "8px 16px"
+  ticket-main:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.foreground}"
+    rounded: "{rounded.2xl}"
+    padding: "24px 32px"
+  ticket-stub:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.accent-foreground}"
+    rounded: "{rounded.2xl}"
+    padding: "24px"
+  chrome-bar:
+    backgroundColor: "{colors.chrome}"
+    textColor: "{colors.chrome-foreground}"
+    height: "64px"
+  route-banner:
+    backgroundColor: "{colors.chrome}"
+    textColor: "{colors.chrome-foreground}"
+    rounded: "{rounded.2xl}"
+    padding: "24px 32px"
+  trip-card:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.foreground}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.card}"
+  luggage-tag:
+    rounded: "{rounded.2xl}"
+    width: "224px"
+    padding: "40px 20px 20px"
+---
+
+# Design System: Wayfare
+
+## Overview
+
+**Creative North Star: "The Seventies Airline"**
+
+Wayfare is drawn as a 1970s airline that happens to sell trips. The brand is a livery: deep teal chrome on every bar and band, paper-white ticket stock for anything you fill in or read, and three stripes (tangerine, mustard, red) that sweep through heroes, cap every ticket and make up the tail-fin logo. Search is a boarding pass, results are tickets with a torn-off stub, destinations hang as luggage tags. The metaphor is carried by real objects with working parts, never by a stock travel hero of beach photos and feature cards.
+
+The energy is youthful and colourful but the operating surfaces stay plain and scannable: big airport codes and times, local clocks, honest fares in mono figures. Motion is mechanical and physical (stripes paint in, code letters flip like a departures board, the pass prints out of a slot, tags swing on their string) and every piece of it stops under reduced motion. Dark mode is the same airline at night: the chrome darkens to a deep night teal that still reads as teal against an even darker ground, the paper turns to deep teal card stock, and the mustard and stripes keep their brightness.
+
+All art is SVG or CSS. There are no photographs or rasters in the world; places are represented by their airport codes, cities, sights and local time.
+
+**Key Characteristics:**
+- Teal chrome bars, paper ticket surfaces, one mustard stub per ticket.
+- Livery stripes (tangerine, mustard, red, in that order) as the signature mark.
+- Panchang for display lines and codes, Switzer for reading and controls, Azeret Mono for labels and clocks.
+- Ticket geometry: 22px corners, round notches at the perforation, a dashed tear line.
+- Physical, interruptible motion that always has a reduced-motion fallback.
+
+## Colors
+
+A cool teal ink and chrome on warm paper, lit by a mustard action colour and three hot livery stripes.
+
+### Primary
+- **Airline Teal** (`primary`): links, the active trip toggle, the primary button on paper, the flight-path line and plane on the pass. In dark mode it lifts to a pale aqua (oklch(0.8 0.09 195)) so it reads on night card.
+- **Chrome Teal** (`chrome`, `chrome-deep`): the header, footer, hero band, route banner and the closing "Where to next?" band. In light mode chrome equals primary; at night it is oklch(0.28 0.065 205) (deep oklch(0.22 0.055 207)), kept a step above the night ground (oklch(0.16 0.025 215)) so bars still read as teal. `chrome-deep` colours the pass's drop shadow and one luggage tag.
+
+### Secondary
+- **Stub Mustard** (`accent`): the ticket stub, the Select button on results, every primary action placed on chrome, the active nav underline, text selection, and the highlighted "Share it." in the hero. It is the action colour of the world.
+- **Pale Aqua Wash** (`secondary`): quiet fills (focused field on the pass, active mobile nav row, airline monogram, neutral badges).
+
+### Tertiary
+- **Livery Tangerine, Mustard, Red** (`livery-1`, `livery-2`, `livery-3`): the three stripes. `livery-1` also fills one luggage tag, one plan chip and one trip band, always with `stub-ink` text. `livery-2` equals `accent`. `livery-3` appears only inside the stripes.
+
+### Neutral
+- **Ticket Paper** (`background`, `card`): page ground and ticket stock. Card is pure white in light mode, oklch(0.23 0.035 215) at night over a oklch(0.16 0.025 215) ground.
+- **Ink** (`foreground`, `muted-foreground`): text, in deep teal-black, and secondary text.
+- **Paper Grey** (`muted`, `border`, `input`): field tiles, the muted band behind the planner, rules and dashed perforations.
+- **Stub Ink** (`stub-ink`): the dark Search button on the stub and text on tangerine.
+- **Chrome Muted** (`chrome-muted`): secondary text on chrome.
+- **Slot** (`slot`): the dark printer slot the boarding pass emerges from.
+- **Status** (`success`, `warning`, `destructive`): confirmations, holds and errors only.
+
+### Named Rules
+**The Token-Only Rule.** Every colour comes from a token in `globals.css` through its Tailwind name (`bg-chrome`, `text-stub-ink`, `bg-livery-1`). No hex, rgb or oklch literal in a component (GEN-17).
+
+**The Stripe Order Rule.** The livery always runs tangerine, mustard, red, top to bottom or left to right, in equal bands with hard edges. Red is never used on its own outside the stripes.
+
+**The Ink-On-Colour Rule.** Every coloured fill is paired with its own ink: primary with `primary-foreground`, accent with `accent-foreground`, tangerine with `stub-ink`, chrome with `chrome-foreground`.
+
+## Typography
+
+**Display Font:** Panchang 600–800 (self-hosted, ITF Free Font License), fallback system sans
+**Body Font:** Switzer 400–700 (self-hosted, ITF Free Font License), fallback system sans
+**Label/Mono Font:** Azeret Mono (Google Fonts via next/font)
+
+**Character:** Panchang is very wide and blocky, the lettering on a 1970s fuselage; it sets the big lines and the codes. Switzer is a clean neo-grotesk that does all the reading and operating. Azeret Mono is the departures board: labels, clocks, money.
+
+### Hierarchy
+- **Display** (Panchang 800, clamp(2rem, 4.4vw, 3.7rem), 1.04): the hero h1, set in two lines top-left.
+- **Headline** (Panchang 800, clamp(1.8rem, 3.4vw, 2.9rem), 1.05): section h2s. The closing band runs larger (to 4rem); the route banner h2 runs clamp(2.2rem, 5vw, 3.6rem).
+- **Code** (Panchang 800, clamp(2rem, 6vw, 4.8rem), 0.95): airport codes on the homepage pass; clamp(1.6rem, 6.6vw, 3.6rem) for the editable codes on the flights pass; 48px on luggage tags, 28px for the stub route, 18px for fares, 20px for trip-card routes, and the logo wordmark at 700.
+- **Title** (Switzer 700, 1.25rem): card titles, tag city names, plan points (1.125rem).
+- **Body** (Switzer 400, 1rem, 1.5) and **Lead** (Switzer 400, 1.125rem, muted): section intros held to about 28rem wide.
+- **Label** (Azeret Mono 600, 11px, 0.12em, uppercase): field labels on tickets (From, To, Depart, Route, Local now).
+- **Clock** (Azeret Mono 600–700, 13–24px, tabular figures): local clocks on stubs and tags, departure and arrival times on result tickets (24px bold), trip totals, day counts.
+
+### Named Rules
+**The Wide Face Rule.** Panchang sets display lines, airport codes, routes and fares only. Running text, buttons, form controls and nav are Switzer. The base layer applies Panchang to h1 and h2; everything else opts in with `font-heading`.
+
+**The Departures Board Rule.** Labels and every time of day (local clocks, departure and arrival times) are mono with tabular figures, so they never jitter.
+
+## Layout
+
+One page width for header, footer and every page: centred, max 1280px, with 16px gutters on phones, 24px from 640px and 32px from 1024px. The homepage breaks out of it into full-bleed bands that alternate chrome, paper and muted, each 96px tall in padding (112px from 1024px). Section heads are a two-column grid on desktop: the headline left, a short muted lead right, aligned to the baseline.
+
+Tickets are a two-part grid: the main part fluid, the stub a fixed column (300px on the homepage pass, 240px on the flights pass) from 1024px; below that the stub stacks underneath and the perforation turns horizontal. Result cards split at 768px. Luggage tags are a four-column grid from 1024px (all eight in two rows) and a horizontal snap-scrolling rail that bleeds to the viewport edge below. Ruled field cells on a pass run four across from 768px and two across below; the filter bar is a compact two-column grid on phones.
+
+On phones the homepage hero tightens: a one-line product statement replaces the longer description, and the stub keeps only the two clocks and Search (plus the same-city error when it applies). After a search, /flights leads with the route banner and keeps the form folded inside it; an empty /flights shows the page header and the open form.
+
+## Elevation & Depth
+
+Depth is physical and soft: objects (the pass, result tickets, trip cards) cast long, low, tinted drop shadows as if lying on a desk, while bands and bars are flat colour. Shadows are tinted with the world's own ink through `color-mix`, never pure black, and lift on hover rather than sit heavy at rest. The pass also tilts toward the pointer (up to 4 degrees) inside a 1600px perspective, and its printer slot is recessed with an inset shadow mixed from `stub-ink`.
+
+The ink for shadows is `--shadow-ink`: the ink by day, the slot's near-black at night, because the night ink is pale and a shadow mixed from it glows. Every ink shadow below mixes from it (the printed pass mixes from `chrome-deep`, which is dark in both themes). The one exception is the luggage-tag eyelet, a rim drawn in `--foreground` around the punched hole rather than a cast shadow.
+
+### Shadow Vocabulary
+- **Printed pass** (`drop-shadow(0 30px 40px color-mix(in oklch, var(--chrome-deep), transparent 45%))`): the boarding pass on the teal hero.
+- **Ticket on paper** (`drop-shadow(0 24px 30px color-mix(in oklch, var(--shadow-ink), transparent 82%))`): the flights search form.
+- **Result ticket at rest** (`0 18px 30px -26px color-mix(in oklch, var(--shadow-ink), transparent 35%)`): flight cards, which rise 2px on hover.
+- **Card lift** (`0 30px 50px -28px color-mix(in oklch, var(--shadow-ink), transparent 45%)`): trip cards on hover, with a 6px rise and a 1 degree tilt.
+- **Card at rest** (`0 18px 30px -28px color-mix(in oklch, var(--shadow-ink), transparent 40%)`): the stock Card.
+- **Overlay** (`overlay-shadow`: a `0 24px 48px -20px` drop at 45% plus a `0 2px 6px -1px` contact shadow at 15%, both from `--shadow-ink`): dialogs, menus and toasts, which float above the page.
+
+### Named Rules
+**The Object-Not-Panel Rule.** Only things that are objects in the world (tickets, tags, cards, and the overlays that float over them) cast shadows. Chrome bars, bands and fields are flat.
+
+**The Night Shadow Rule.** Mix every shadow from `--shadow-ink`, never `--foreground`. At night the ink is near-white, so a shadow mixed from it glows instead of falling.
+
+## Shapes
+
+Generous, ticket-like corners: 22px on tickets, route banners and the stub button, 20px on trip cards and the filter bar, 18px on field tiles and buttons, 14px as the base radius. Where a stub meets its ticket, a 13px round notch is cut from top and bottom edges (`ticket-notch`, positioned with `--notch-x`: 100% on the main part, 0 on the stub) and a dashed 2.5px perforation runs between them. Luggage tags are a clipped silhouette (corners cut to an angled top, 18px top and 22px bottom radius) with a punched eyelet and a string. A 6–10px livery band caps the top edge of every ticket and sits above the footer and under the route banner. Swap controls and avatars are full circles. Rules are 1px in `border`, solid or dashed (`Separator`, with `variant="dashed"` for the dashed rule); only the perforation is thicker.
+
+## Components
+
+### Buttons
+Chunky and confident, always bold Switzer.
+- **Shape:** 18px corners on page buttons (`rounded-xl`), 22px on the stub Search button.
+- **Primary:** teal fill, paper text, 44px tall at size lg.
+- **Accent:** mustard fill with teal-black ink, used for Select on each fare.
+- **Stub Search:** full-width, 56px, `stub-ink` fill with paper text, Search icon; rises 2px on hover, presses to 98%.
+- **On chrome:** inside `chrome-scope` the stock primary button turns mustard automatically; outline buttons take the teal ground with translucent paper borders.
+- **Focus:** a 3px ring in `ring` at 50%; inside chrome the ring is mustard.
+
+### Chips
+- **Plan chips:** 44px rounded squares (12px radius) with a lucide icon, filled teal, tangerine or mustard with their paired ink.
+- **Badges:** stock shadcn badges for Selected (primary) and unavailable states (secondary).
+
+### Cards / Containers
+- **Trip card:** 20px corners, card fill, 1px border; a coloured band header (route in Panchang, days in mono), body, and a dashed-rule footer with initials avatar and mono total. Lifts and tilts on hover.
+- **Flight result ticket:** a stock Card at 22px with no border, the main part carrying a 6px livery band, airline, and 24px bold mono times on a dotted flight line, with a later-day shift ("+1") in bold `primary`; the stub part in `muted` lists each cabin as a card row with a Panchang fare and Select. Notched and perforated from 768px.
+- **Skeleton:** loading placeholders are `muted` shapes at the radius of what they stand in for. They pulse, and hold still under reduced motion. On the teal header they take `secondary` (translucent paper), because `chrome-scope` does not remap `muted`.
+- **Empty state:** an empty ticket: paper fill, 20px corners, a 2px dashed edge, a `secondary` icon disc, a Switzer bold title and a muted line, with an optional action. Whole-page messages (not found, errors) add a livery cap.
+- **Page header:** the Panchang 800 headline (clamp(1.8rem, 3.4vw, 2.9rem)) with a muted 1.125rem lead held to 28rem, actions to the right on wide screens. It does not animate: it is on every page, and a fade would hide the title until JavaScript loads.
+- **Pagination:** outline Previous and Next buttons either side of a mono "Page 2 of 5" with tabular figures.
+- **Alert:** 12px corners, a 1px border and a small icon. `destructive` and `success` tint the box and colour the text; `warning` (something the visitor must act on, such as replacing a temporary password) tints the box at 15% but keeps the text `foreground`, because warning yellow is too light to read on paper. Its icon is the warning colour darkened toward `warning-foreground` in light mode and plain `warning` in dark.
+
+### Inputs / Fields
+- **On a pass (homepage and /flights):** fields are open cells divided by hairline and dashed rules, a mono label over an 18px bold value, no helper text; an optional field says so in its label ("Return · optional") and passenger counts carry short age hints. A focused cell turns its label `primary`.
+- **Airport codes:** the big Panchang codes are the inputs, with the city name beneath. On the homepage an invisible native select sits over each code; on /flights they are transparent text inputs, the To input set right-to-left so it stays flush right. A focused code block tints `secondary`. The flight-path arc, plane and swap button sit between them.
+- **Field tile:** outside a pass (the filter bar), fields are borderless `muted` tiles, 18px corners, 44px tall, semibold.
+- **Textarea:** the field tile for sentences (reviews, comments, report reasons): 96px at least, growing with its text, regular weight, resizable only in height.
+- **Disabled:** 35% opacity (the Return cell in one-way mode). Same-airport errors replace the stub note with an underlined bold message.
+
+### Navigation
+- **Header:** sticky 64px `chrome-scope` bar: fin logo and Panchang wordmark, Switzer semibold links in `chrome-muted` that brighten to paper on hover, and a 3px mustard underline that slides between active links. On mobile the nav drops down as a height-animated panel with the active row in `secondary`.
+- **Footer:** `chrome-scope` with an 8px livery band on top, the fin logo, and semibold links.
+
+### Overlays
+Paper objects that float over the page, each with the overlay shadow. They open on `--ease-out` (cubic-bezier(0.22, 1, 0.36, 1), the curve MotionProvider uses, so CSS and motion components move alike) and close faster than they open. Under reduced motion they only fade.
+- **Confirm dialog** (`AlertDialog`, used through `common/confirm-dialog`): a paper ticket with 22px corners and an 8px livery cap over a `slot` scrim at 60%. The title is Switzer bold 1.25rem (Radix renders it as an h2, so the dialog opts out of Panchang) and the description 1rem muted. It fades in and scales up from 96% in 250ms and closes in 150ms. On phones the actions stack full width with the confirm on top.
+- **Menu** (`DropdownMenu`): a paper panel with 18px corners, 6px padding and 12px-cornered rows (a semibold label, medium items, 44px tall on touch screens); the highlighted row is `secondary` and Log out is `destructive`. It scales out of its trigger in 200ms and closes in 150ms; rows never animate.
+- **Toast** (Sonner, `ui/sonner`): Switzer 14px on a paper slip with 18px corners, top centre. Each type is a tint of its colour on paper (14% fill, 38% border) with its text pulled toward the ink in oklab, at 4.5:1 or more in both themes: success in `success`, error in `destructive`, info in `primary`, warning in `warning` (by day its text is the brown `warning-foreground`, because light amber turns olive when darkened). Its motion is Sonner's own.
+
+### Boarding Pass (signature)
+The homepage search. A paper main part with a livery cap, a trip-type toggle, huge From and To codes with city names, a dashed flight arc with a flying plane and a rotating swap button, and four field cells; a mustard stub with the route, two local clocks, a route-seeded barcode and the Search button. It prints out of a dark slot on arrival, tilts toward the pointer, and on submit (desktop only) the stub tears off along the perforation before navigation. It is a plain GET form underneath and works without JavaScript. The /flights search is the same pass printed on paper: editable codes, ruled cells, and a stub with server-rendered LOCAL NOW / THERE clocks and city names, the route barcode (one shared generator, so a route has the same barcode everywhere) and Search. It has no print-out or tear motion.
+
+### Luggage Tags (signature)
+The eight course cities as 224px tags on a rail, cycling teal, mustard, tangerine, paper, deep chrome and aqua fills. Each carries the code, city, sight, and a dashed-rule mono clock of local time. They swing on hover and focus.
+
+### Route Banner
+The results heading and the search's disclosure: a 22px chrome block with the route as big codes either side of a mustard plane, city names in `chrome-muted`, the search summary at right, and a livery band along its foot. The whole band is the summary of a native `<details>`; a paper-outline pill (18px corners, `chrome-foreground` border at 45%, wash on hover) reads "Change search" or "Hide search", and the full search pass opens below it. It works without JavaScript.
+
+### Logo
+A swept tail fin split into the three livery stripes over a runway line in `currentColor`, beside the Panchang wordmark.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** wrap any teal bar that holds stock components (header, footer, closing band) in `chrome-scope`, so buttons, links, borders and rings remap to read on teal without per-component overrides.
+- **Do** use plain `bg-chrome text-chrome-foreground` for a teal band that hosts a paper ticket (the hero, the route banner), so the ticket inside keeps its paper tokens.
+- **Do** build tickets from a main part and a stub with `ticket-notch`, a dashed perforation and a livery cap.
+- **Do** draw route barcodes with the shared route-seeded generator so the same route prints the same barcode on every pass.
+- **Do** fold secondary controls under a chrome band with a native `<details>` and a paper-outline pill, so it works without JavaScript.
+- **Do** keep stripes in tangerine, mustard, red order with hard edges (`livery-band`).
+- **Do** show times as local to each airport, with mono tabular figures for clocks and money.
+- **Do** take icons from `lucide-react`.
+- **Do** give every animation a `motion-reduce` fallback that leaves the final state visible.
+
+### Don't:
+- **Don't** write a raw colour value in a component; use the token's Tailwind name.
+- **Don't** set body copy, buttons or form controls in Panchang.
+- **Don't** use livery red as a fill, button or text colour on its own.
+- **Don't** place a mono uppercase label above a headline as an eyebrow; mono labels name fields and data on tickets.
+- **Don't** add photography, stock imagery or invented ratings and testimonials; places are shown by code, city, sight and local time.
+- **Don't** cast shadows from bars, bands or fields; only objects lift.
+- **Don't** mix a shadow from `--foreground`; at night it glows. Use `--shadow-ink`.

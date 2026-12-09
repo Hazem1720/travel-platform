@@ -39,7 +39,8 @@ export function Pagination({
           </span>
         )}
       </Button>
-      <span className="text-sm text-muted-foreground">
+      {/* Mono with tabular figures so the count does not jitter (The Departures Board Rule). */}
+      <span className="font-mono text-[13px] font-semibold text-muted-foreground tabular-nums">
         Page {page} of {totalPages}
       </span>
       <Button variant="outline" size="sm" asChild={hasNext} disabled={!hasNext}>

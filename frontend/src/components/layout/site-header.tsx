@@ -27,7 +27,7 @@ export function SiteHeader() {
       links.every((l) => l.href !== pathname));
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-40 chrome-scope">
       <div className="container-page flex h-16 items-center gap-6">
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
@@ -36,7 +36,7 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               className={cn(
-                "relative rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
+                "relative rounded-md px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground",
                 isActive(link.href) && "text-foreground",
               )}
             >
@@ -44,7 +44,7 @@ export function SiteHeader() {
               {isActive(link.href) && (
                 <motion.span
                   layoutId="nav-underline"
-                  className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-primary"
+                  className="absolute inset-x-3 -bottom-[13px] h-[3px] rounded-full bg-accent"
                 />
               )}
             </Link>
