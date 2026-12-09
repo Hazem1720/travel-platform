@@ -1507,3 +1507,13 @@ do step 1 and 2 now and also u can merge urself
 How the output was used:
 Step 2 was the dark-mode shadows on Hasan's Wayfare pages. Claude found nine shadows mixed from --foreground, which is near-white at night, so they showed as a pale glow under the login card, the account banner, flight result tickets, both flight search passes, homepage trip cards on hover and two planner-demo surfaces. Eight were switched to --shadow-ink (near-black at night, unchanged by day). The luggage-tag eyelet was left alone because it is a rim drawn around the punched hole, not a cast shadow. DESIGN.md's shadow list now names --shadow-ink, and the Night Shadow rule covers every shadow. Checked in dark mode in the browser (the login card and the /flights search pass now cast near-black shadows; there were no flight results in the shared database to check the result tickets on screen) and with lint, typecheck and a production build.
 ================================================
+================================================
+Date: 2026-12-09
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+yes do the shared now do u think we need to split them or u do them all at once -> and also as u know u use the skills and the design we are using hasans
+How the output was used:
+Claude restyled the remaining shared pieces to Hasan's Wayfare design in one PR, using the impeccable, unslop and review-animations skills. Before building it measured what was wrong: the page header title was Panchang at weight 600 instead of the 800 headline in DESIGN.md, and the empty-state title was an h2 and so rendered in Panchang, against the design's Wide Face rule. The page header now uses the DESIGN.md headline and lead, and no longer fades in (its fade started at opacity 0, so the title was invisible until JavaScript loaded, on every page). The empty state became an empty ticket (paper fill, 20px corners, 2px dashed edge, Switzer bold title) with an optional livery cap that the 404 and error screens use. Pagination shows its page count in mono with tabular figures; the loading screen uses 20px card placeholders; the user-menu loading placeholder takes the header's translucent secondary colour instead of paper grey on teal. Form field and native select already matched and were left unchanged. DESIGN.md documents the pieces. Checked in the browser in light and dark mode and at 375px (no sideways scroll), with Impeccable's detector (no findings), lint, typecheck and a production build. The logged-in user menu was not checked on screen, because only its loading placeholder changed and its colour was measured in the header instead of creating a test account.
+================================================

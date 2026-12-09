@@ -278,7 +278,10 @@ Chunky and confident, always bold Switzer.
 ### Cards / Containers
 - **Trip card:** 20px corners, card fill, 1px border; a coloured band header (route in Panchang, days in mono), body, and a dashed-rule footer with initials avatar and mono total. Lifts and tilts on hover.
 - **Flight result ticket:** a stock Card at 22px with no border, the main part carrying a 6px livery band, airline, and 24px bold mono times on a dotted flight line, with a later-day shift ("+1") in bold `primary`; the stub part in `muted` lists each cabin as a card row with a Panchang fare and Select. Notched and perforated from 768px.
-- **Skeleton:** loading placeholders are `muted` shapes at the radius of what they stand in for. They pulse, and hold still under reduced motion.
+- **Skeleton:** loading placeholders are `muted` shapes at the radius of what they stand in for. They pulse, and hold still under reduced motion. On the teal header they take `secondary` (translucent paper), because `chrome-scope` does not remap `muted`.
+- **Empty state:** an empty ticket: paper fill, 20px corners, a 2px dashed edge, a `secondary` icon disc, a Switzer bold title and a muted line, with an optional action. Whole-page messages (not found, errors) add a livery cap.
+- **Page header:** the Panchang 800 headline (clamp(1.8rem, 3.4vw, 2.9rem)) with a muted 1.125rem lead held to 28rem, actions to the right on wide screens. It does not animate: it is on every page, and a fade would hide the title until JavaScript loads.
+- **Pagination:** outline Previous and Next buttons either side of a mono "Page 2 of 5" with tabular figures.
 
 ### Inputs / Fields
 - **On a pass (homepage and /flights):** fields are open cells divided by hairline and dashed rules, a mono label over an 18px bold value, no helper text; an optional field says so in its label ("Return · optional") and passenger counts carry short age hints. A focused cell turns its label `primary`.
