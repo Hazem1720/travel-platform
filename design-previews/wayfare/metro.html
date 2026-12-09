@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wayfare · Metro Line</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600;700&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<link rel="stylesheet" href="shared/planner.css" />
+<style>
+:root {
+  --ground: oklch(0.99 0.002 250);
+  --ground-2: oklch(0.965 0.004 250);
+  --ink: oklch(0.17 0.012 260);
+  --ink-2: oklch(0.4 0.015 260);
+  --ink-3: oklch(0.55 0.015 260);
+  --rule: oklch(0.89 0.006 260);
+  --red: oklch(0.565 0.22 27);
+  --green: oklch(0.53 0.15 150);
+  --yellow: oklch(0.84 0.17 88);
+  --blue: oklch(0.52 0.19 258);
+  --display: "Bricolage Grotesque", sans-serif;
+  --body: "Onest", system-ui, sans-serif;
+  --mono: "Martian Mono", ui-monospace, monospace;
+  --wrap: min(1240px, 100% - 48px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-color: var(--ink) var(--ground-2); }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--yellow); color: var(--ink); }
+a { color: inherit; text-underline-offset: 0.2em; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: var(--wrap); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bul { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 700 12px/1 var(--body); color: white; flex: none; }
+.bul.f { background: var(--red); } .bul.h { background: var(--green); } .bul.i { background: var(--yellow); color: var(--ink); } .bul.s { background: var(--blue); }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 30; background: oklch(0.99 0.002 250 / 0.94); border-bottom: 1px solid transparent; transition: border-color 300ms; }
+.nav.is-raised { border-color: var(--rule); }
+.nav .wrap { display: flex; align-items: center; gap: 36px; height: 72px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 800 25px/1 var(--display); letter-spacing: -0.03em; text-decoration: none; }
+.roundel { width: 26px; height: 26px; border-radius: 50%; border: 6px solid var(--red); position: relative; }
+.roundel::after { content: ""; position: absolute; left: -9px; right: -9px; top: 50%; height: 6px; margin-top: -3px; background: var(--blue); border-radius: 2px; }
+.nav-links { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.nav-links a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; transition: background 200ms; }
+.nav-links a:hover, .nav-links a[aria-current] { background: var(--ground-2); }
+.nav-links .bul { width: 18px; height: 18px; font-size: 10px; }
+.nav-end { margin-left: auto; display: flex; gap: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 700; font-size: 15.5px; text-decoration: none; transition: transform 250ms var(--ease-out), background 200ms; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px); }
+.btn-ink { background: var(--ink); color: white; }
+.btn-ink:hover { background: oklch(0.3 0.015 260); }
+.btn-red { background: var(--red); color: white; }
+.btn-red:hover { background: oklch(0.55 0.22 27); }
+.btn-line { box-shadow: inset 0 0 0 2px var(--ink); background: transparent; }
+.btn-line:hover { background: var(--ground-2); }
+.nav .btn { height: 40px; font-size: 14.5px; padding: 0 16px; }
+
+/* hero */
+.hero { padding: 40px 0 0; }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: end; gap: 40px; }
+.hero h1 { font: 800 clamp(3.2rem, 7.6vw, 6rem)/0.92 var(--display); letter-spacing: -0.045em; margin: 0; }
+.hero h1 .seg { display: inline-flex; align-items: center; gap: 0.15em; }
+.hero h1 .dot { display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; border: 0.1em solid var(--ink); background: white; translate: 0 0.03em; }
+.hero-sub { color: var(--ink-2); font-size: 18.5px; margin: 0 0 8px; max-width: 38ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 18px; font-weight: 600; font-size: 14.5px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 26px; height: 6px; border-radius: 3px; display: block; }
+
+.map { position: relative; margin-top: 28px; }
+.map svg { width: 100%; height: auto; display: block; overflow: visible; }
+.map .ln { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.map .ln.dim { opacity: 0.42; transition: opacity 500ms; }
+.map .hl { fill: none; stroke: var(--red); stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dasharray 700ms var(--ease-out); }
+.map .hl-edge { fill: none; stroke: var(--ink); stroke-width: 23; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dasharray 700ms var(--ease-out); }
+.map .st { fill: white; stroke: var(--ink); stroke-width: 4; transition: r 300ms var(--ease-out); }
+.map .st.on { stroke-width: 5; }
+.map .lbl { font: 700 15px var(--body); fill: var(--ink); }
+.map .lbl tspan.c { font: 600 12px var(--mono); fill: var(--ink-3); }
+.map .lbl.on tspan.c { fill: var(--red); }
+.map .train { stroke: white; stroke-width: 2; }
+.map .tm { font: 500 11px var(--mono); fill: var(--ink-3); }
+
+/* station sign search */
+.sign { position: relative; z-index: 2; margin: -38px auto 0; background: var(--ink); color: white; border-radius: 26px; padding: 10px; box-shadow: 0 30px 60px -30px oklch(0.17 0.012 260 / 0.7); }
+.sign-head { display: flex; align-items: center; gap: 14px; padding: 8px 12px 14px; }
+.sign-head .bul { width: 30px; height: 30px; font-size: 14px; }
+.sign-head b { font: 700 17px var(--display); }
+.sign-head .trip-type { margin-left: auto; display: inline-flex; gap: 2px; background: oklch(1 0 0 / 0.08); padding: 4px; border-radius: 999px; border: 0; }
+.trip-type label { position: relative; }
+.trip-type input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.trip-type span { display: block; padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: 13.5px; color: oklch(0.8 0.01 260); transition: background 200ms, color 200ms; }
+.trip-type input:checked + span { background: white; color: var(--ink); }
+.trip-type input:focus-visible + span { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.search { display: grid; grid-template-columns: 1.3fr auto 1.3fr 1fr 1fr 0.8fr 0.9fr auto; gap: 6px; align-items: stretch; }
+.field { position: relative; background: oklch(1 0 0 / 0.06); border-radius: 18px; padding: 12px 16px; display: grid; gap: 4px; align-content: center; cursor: pointer; transition: background 200ms, box-shadow 200ms; min-width: 0; }
+.field:hover { background: oklch(1 0 0 / 0.11); }
+.field:focus-within { box-shadow: inset 0 0 0 2px var(--yellow); }
+.field .k { font: 500 11px/1 var(--mono); color: oklch(0.72 0.01 260); letter-spacing: 0.02em; }
+.field .v { font-weight: 700; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 8px; line-height: 1.3; }
+.field .v .stn { width: 14px; height: 14px; border-radius: 50%; border: 3.5px solid var(--red); background: white; flex: none; }
+.field .v small { font: 500 12px var(--mono); color: oklch(0.72 0.01 260); }
+.field select { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.field input[type="date"] { border: 0; background: transparent; padding: 0; color: white; font-weight: 700; font-size: 17px; color-scheme: dark; width: 100%; line-height: 1.3; }
+.field.is-off { opacity: 0.35; pointer-events: none; }
+.swap { align-self: center; width: 38px; height: 38px; border-radius: 50%; border: 0; background: oklch(1 0 0 / 0.12); color: white; cursor: pointer; display: grid; place-items: center; transition: rotate 500ms var(--ease-out), background 200ms; }
+.swap:hover { background: oklch(1 0 0 / 0.22); }
+.swap.spin { rotate: 180deg; }
+.search .btn { height: auto; border-radius: 18px; padding: 0 26px; font-size: 16.5px; }
+.sign-note { margin: 14px 0 0; display: flex; gap: 8px; align-items: center; font-size: 14.5px; color: var(--ink-2); }
+.sign-note.err { color: var(--red); font-weight: 600; }
+
+/* page spine */
+.spine-page { position: relative; }
+.spine { position: absolute; left: max(24px, calc((100vw - 1240px) / 2 - 40px)); top: 0; bottom: 0; width: 9px; border-radius: 5px; background: var(--ground-2); }
+.spine i { position: absolute; inset: 0; background: var(--red); border-radius: inherit; transform-origin: top; transform: scaleY(var(--p, 0)); }
+.sec { padding: clamp(90px, 12vh, 140px) 0; position: relative; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr); gap: 40px; align-items: end; margin-bottom: 48px; position: relative; }
+.sec-head .stop-dot { position: absolute; left: calc(max(24px, calc((100vw - 1240px) / 2 - 40px)) - max(24px, (100vw - 1240px) / 2) - 6px); top: 0.25em; width: 21px; height: 21px; border-radius: 50%; background: white; border: 5px solid var(--ink); }
+h2 { font: 800 clamp(2.4rem, 5vw, 4.2rem)/0.98 var(--display); letter-spacing: -0.04em; margin: 0; text-wrap: balance; }
+.lede { color: var(--ink-2); font-size: 18px; margin: 0; max-width: 44ch; }
+
+/* station board */
+.board { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 96px 70px minmax(0, 1fr) minmax(0, 1.1fr) 90px 44px; gap: 20px; align-items: center; padding: 20px 14px; border-bottom: 1px solid var(--rule); position: relative; isolation: isolate; }
+.row::before { content: ""; position: absolute; inset: 0; background: var(--lc, var(--ground-2)); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease-out); z-index: -1; }
+.row:hover::before, .row:focus-visible::before { transform: scaleX(1); }
+.row:hover, .row:focus-visible { color: var(--li, white); }
+.row:hover .muted, .row:focus-visible .muted { color: inherit; opacity: 0.85; }
+.row:focus-visible { outline: none; }
+.row .buls { display: flex; gap: 4px; }
+.row .buls .bul { width: 22px; height: 22px; font-size: 11px; box-shadow: 0 0 0 2px var(--ground); }
+.row .code { font: 600 15px var(--mono); }
+.row .city { font: 800 clamp(1.5rem, 2.6vw, 2.1rem)/1 var(--display); letter-spacing: -0.03em; }
+.row .muted { color: var(--ink-2); font-size: 15.5px; transition: color 300ms; }
+.row .tm { font: 600 17px var(--mono); text-align: right; }
+.row .go { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 2px solid currentColor; transition: transform 400ms var(--ease-out); }
+.row:hover .go { transform: translateX(6px); }
+
+/* plan */
+.plan { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 56px; align-items: center; }
+.plan-list { list-style: none; padding: 0; margin: 36px 0 0; position: relative; display: grid; gap: 26px; }
+.plan-list::before { content: ""; position: absolute; left: 11px; top: 12px; bottom: 12px; width: 6px; background: var(--yellow); border-radius: 3px; }
+.plan-list li { display: grid; grid-template-columns: 28px 1fr; gap: 16px; position: relative; }
+.plan-list li > span:first-child { width: 28px; height: 28px; border-radius: 50%; border: 5px solid var(--ink); background: white; margin-top: 2px; }
+.plan-list b { display: block; font: 700 18.5px/1.3 var(--display); }
+.plan-list span { color: var(--ink-2); font-size: 16px; }
+.planner-wrap {
+  --pl-bg: white; --pl-surface: var(--ground-2); --pl-raised: white;
+  --pl-ink: var(--ink); --pl-ink-2: var(--ink-2); --pl-ink-3: var(--ink-3); --pl-line: var(--rule); --pl-fill: oklch(0.92 0.005 260);
+  --pl-accent: var(--ink); --pl-accent-ink: white;
+  --pl-flight: var(--red); --pl-hotel: var(--green); --pl-sight: oklch(0.7 0.17 75);
+  --pl-font: var(--body); --pl-mono: var(--mono); --pl-radius: 22px;
+  --pl-shadow: 0 40px 70px -34px oklch(0.17 0.012 260 / 0.45), 0 0 0 2px var(--ink);
+  --pl-lift: 0 18px 30px -12px oklch(0.17 0.012 260 / 0.4);
+  margin-right: calc((100vw - min(1240px, 100vw - 48px)) / -2 - 60px);
+}
+
+/* trips as line strips */
+.trips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.trip { display: grid; gap: 18px; padding: 24px; border-radius: 24px; background: white; border: 2px solid var(--ink); text-decoration: none; transition: transform 400ms var(--ease-out), box-shadow 400ms; }
+.trip:hover { transform: translateY(-6px); box-shadow: 0 26px 40px -24px oklch(0.17 0.012 260 / 0.5); }
+.trip h3 { margin: 0; font: 800 23px/1.12 var(--display); letter-spacing: -0.02em; }
+.trip p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.strip { position: relative; display: flex; justify-content: space-between; padding: 6px 0 0; }
+.strip::before { content: ""; position: absolute; left: 8px; right: 8px; top: 13px; height: 6px; border-radius: 3px; background: var(--c); transform-origin: left; transform: scaleX(0); transition: transform 1s var(--ease-out); }
+.trip.in .strip::before, .trip:hover .strip::before { transform: scaleX(1); }
+.strip span { position: relative; display: grid; justify-items: center; gap: 6px; font: 500 11px var(--mono); color: var(--ink-3); }
+.strip span::before { content: ""; width: 20px; height: 20px; border-radius: 50%; border: 4px solid var(--ink); background: white; }
+.trip .by { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 600; padding-top: 16px; border-top: 1px solid var(--rule); }
+.trip .by .av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--body); color: var(--ink); }
+.trip .by .tot { margin-left: auto; font: 500 13px var(--mono); color: var(--ink-2); }
+.sample-note { font: 500 12px var(--mono); color: var(--ink-3); margin-top: 18px; }
+
+/* close */
+.close { padding: 120px 0 130px; text-align: center; background: var(--ink); color: white; position: relative; overflow: hidden; }
+.close .lines { position: absolute; inset: 0; pointer-events: none; }
+.close .lines path { fill: none; stroke-width: 9; stroke-linecap: round; opacity: 0.9; }
+.close .wrap { position: relative; }
+.close h2 { font-size: clamp(3.4rem, 10vw, 7rem); }
+.close p { color: oklch(0.82 0.01 260); margin: 16px auto 32px; max-width: 42ch; }
+footer { background: var(--ink); color: oklch(0.72 0.01 260); padding: 0 0 56px; font-size: 14.5px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; border-top: 1px solid oklch(1 0 0 / 0.12); padding-top: 36px; }
+footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
+footer a { text-decoration: none; }
+footer a:hover { color: white; }
+
+/* results */
+.results { display: none; padding: 0 0 90px; }
+body.view-results .results { display: block; }
+body.view-results .home { display: none; }
+.platform { background: var(--ink); color: white; }
+.platform .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; padding: 30px 0; }
+.platform h1 { margin: 0; display: flex; align-items: center; gap: 18px; font: 800 clamp(2.6rem, 6vw, 4.6rem)/1 var(--display); letter-spacing: -0.04em; }
+.platform h1 .arrow { width: clamp(60px, 10vw, 140px); height: 9px; border-radius: 5px; background: var(--red); position: relative; }
+.platform h1 .arrow::before, .platform h1 .arrow::after { content: ""; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: white; border: 5px solid var(--red); }
+.platform h1 .arrow::before { left: -6px; } .platform h1 .arrow::after { right: -6px; }
+.platform h1 small { display: block; font: 500 13px var(--mono); letter-spacing: 0; color: oklch(0.75 0.01 260); margin-top: 6px; }
+.platform .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; background: oklch(1 0 0 / 0.1); font-size: 14.5px; font-weight: 600; }
+.platform .btn { margin-left: auto; background: white; color: var(--ink); }
+.r-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 32px; }
+.filters { position: sticky; top: 92px; border: 2px solid var(--ink); border-radius: 22px; padding: 22px; display: grid; gap: 24px; background: white; }
+.filters h2 { margin: 0 0 10px; font: 600 11px/1 var(--mono); color: var(--ink-3); }
+.check { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; font-size: 15px; font-weight: 600; }
+.check input { appearance: none; width: 22px; height: 22px; border-radius: 50%; border: 3.5px solid var(--ink); margin: 0; cursor: pointer; display: grid; place-items: center; transition: background 150ms; }
+.check input:checked { background: var(--ink); }
+.check input:checked::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: white; }
+.check .n { margin-left: auto; font: 500 12px var(--mono); color: var(--ink-3); }
+.times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tchip { all: unset; cursor: pointer; padding: 10px; border-radius: 14px; border: 2px solid var(--rule); font-weight: 700; font-size: 14px; display: grid; gap: 2px; transition: background 200ms, border-color 200ms, color 200ms; }
+.tchip small { font: 500 11.5px var(--mono); color: var(--ink-3); }
+.tchip[aria-pressed="true"] { background: var(--yellow); border-color: var(--ink); }
+.tchip[aria-pressed="true"] small { color: var(--ink-2); }
+.tchip:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.range { width: 100%; accent-color: var(--red); }
+.range-val { display: flex; justify-content: space-between; font: 500 12px var(--mono); color: var(--ink-2); }
+.sorts { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.sort { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--rule); font-weight: 700; font-size: 15px; transition: background 250ms, border-color 250ms, color 250ms; }
+.sort span { font: 500 12px var(--mono); color: var(--ink-3); }
+.sort[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: white; }
+.sort[aria-pressed="true"] span { color: var(--yellow); }
+.sort:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.flist { display: grid; gap: 14px; }
+.fl { display: grid; grid-template-columns: 150px minmax(0, 1fr) 170px; gap: 26px; align-items: center; padding: 22px 24px; border-radius: 22px; border: 2px solid var(--rule); background: white; transition: border-color 250ms, transform 400ms var(--ease-out); }
+.fl:hover { border-color: var(--ink); }
+.fl.is-picked { border-color: var(--ink); background: oklch(0.97 0.04 90); }
+.carrier b { display: block; font: 700 17px/1.2 var(--display); }
+.carrier span { font: 500 12px var(--mono); color: var(--ink-3); }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; font: 700 12px/1 var(--body); padding: 5px 9px; border-radius: 999px; }
+.badge.cheap { background: var(--yellow); }
+.badge.fast { background: oklch(0.6 0.16 150 / 0.16); color: oklch(0.4 0.12 150); }
+.diagram { display: grid; gap: 4px; }
+.diagram .times-row, .diagram .codes-row { display: flex; justify-content: space-between; align-items: baseline; }
+.diagram .times-row b { font: 800 30px/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.diagram .times-row b sup { font: 600 11px var(--mono); color: var(--red); margin-left: 3px; }
+.diagram .times-row span { font-size: 13.5px; color: var(--ink-2); font-weight: 600; }
+.diagram .track { position: relative; height: 26px; }
+.diagram .track::before { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; height: 7px; margin-top: -3.5px; background: var(--red); border-radius: 4px; transform-origin: left; animation: grow 800ms var(--ease-out) both; animation-delay: var(--dl, 0ms); }
+@keyframes grow { from { transform: scaleX(0); } }
+.diagram .track i { position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: white; border: 4.5px solid var(--ink); }
+.diagram .track i.a { left: 0; } .diagram .track i.b { right: 0; }
+.diagram .track i.x { left: 50%; margin-left: -16px; width: 32px; border-radius: 11px; }
+.diagram .track .train { position: absolute; top: 50%; left: 8px; width: 18px; height: 10px; margin-top: -5px; border-radius: 4px; background: var(--ink); border: 2px solid white; transition: left 1.2s var(--ease-out); }
+.fl:hover .diagram .track .train { left: calc(100% - 26px); }
+.diagram .codes-row { font: 600 12px var(--mono); color: var(--ink-3); }
+.diagram .codes-row .via { color: var(--ink); }
+.buy { display: grid; gap: 8px; justify-items: end; text-align: right; }
+.price { font: 800 30px/1 var(--display); letter-spacing: -0.03em; }
+.buy .seats { font-size: 13px; font-weight: 700; color: var(--red); }
+.buy .btn { height: 42px; width: 100%; }
+.r-note { color: var(--ink-3); font-size: 14px; display: flex; gap: 8px; align-items: center; margin: 18px 4px 0; }
+.skeleton { height: 118px; border-radius: 22px; background: linear-gradient(100deg, var(--ground-2) 30%, white 50%, var(--ground-2) 70%) 0 0 / 300% 100%; animation: shimmer 1.2s linear infinite; }
+@keyframes shimmer { to { background-position: -150% 0; } }
+.empty { text-align: center; padding: 56px 24px; border: 2px dashed var(--rule); border-radius: 22px; color: var(--ink-2); }
+.empty i { font-size: 36px; color: var(--ink-3); }
+.empty b { display: block; font: 800 24px var(--display); color: var(--ink); margin: 10px 0 6px; }
+.toast { position: fixed; left: 50%; bottom: 28px; z-index: 50; translate: -50% calc(100% + 48px); display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-radius: 999px; background: var(--ink); color: white; font-weight: 600; transition: translate 500ms var(--ease-out); }
+.toast.is-on { translate: -50% 0; }
+.toast i { font-size: 20px; color: var(--yellow); }
+.filters-toggle { display: none; }
+
+.js .rv { opacity: 0; translate: 0 24px; transition: opacity 800ms var(--ease-out), translate 800ms var(--ease-out); transition-delay: var(--d, 0ms); }
+.js .rv.in { opacity: 1; translate: 0 0; }
+
+@media (max-width: 1080px) {
+  .search { grid-template-columns: 1fr auto 1fr; }
+  .search .f-dep { grid-column: 1; } .search .f-ret { grid-column: 3; }
+  .search .f-pax { grid-column: 1; } .search .f-cab { grid-column: 3; }
+  .search .btn { grid-column: 1 / -1; min-height: 56px; }
+  .plan { grid-template-columns: 1fr; }
+  .planner-wrap { margin-right: 0; }
+  .trips { grid-template-columns: 1fr 1fr; }
+  .r-grid { grid-template-columns: 1fr; }
+  .filters { position: static; display: none; }
+  .filters.is-open { display: grid; }
+  .filters-toggle { display: inline-flex; }
+  .spine, .sec-head .stop-dot { display: none; }
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .nav-links, .nav-end .btn-line { display: none; }
+  .hero-top, .sec-head { grid-template-columns: 1fr; gap: 16px; }
+  .map { margin-inline: -24px; overflow-x: auto; }
+  .map svg { width: 900px; }
+  .sign { margin-top: 12px; }
+  .sign-head { flex-wrap: wrap; }
+  .search { grid-template-columns: 1fr; }
+  .search > * { grid-column: 1 !important; }
+  .swap { justify-self: end; margin: -24px 12px; rotate: 90deg; position: relative; z-index: 2; }
+  .row { grid-template-columns: 70px minmax(0, 1fr) auto; gap: 12px; }
+  .row .buls, .row .muted { display: none; }
+  .row .go { display: none; }
+  .trips { grid-template-columns: 1fr; }
+  .fl { grid-template-columns: 1fr; gap: 16px; }
+  .buy { grid-template-columns: 1fr auto; align-items: center; justify-items: start; }
+  .buy .btn { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .js .rv { opacity: 1; translate: none; }
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#" data-home><span class="roundel" aria-hidden="true"></span>Wayfare</a>
+    <ul class="nav-links">
+      <li><a href="#" aria-current="page" data-home><span class="bul f" aria-hidden="true">F</span>Flights</a></li>
+      <li><a href="#"><span class="bul h" aria-hidden="true">H</span>Hotels</a></li>
+      <li><a href="#plan"><span class="bul i" aria-hidden="true">I</span>Itineraries</a></li>
+      <li><a href="#trips"><span class="bul s" aria-hidden="true">S</span>Stories</a></li>
+    </ul>
+    <div class="nav-end">
+      <a class="btn btn-line" href="#">Sign in</a>
+      <a class="btn btn-ink" href="#">Create account</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-top">
+        <h1 id="hero-title"><span class="seg">Plan the trip<span class="dot" aria-hidden="true"></span></span><br /><span class="seg">Book it<span class="dot" aria-hidden="true"></span></span> <span class="seg">Share it<span class="dot" aria-hidden="true"></span></span></h1>
+        <div>
+          <p class="hero-sub">Flights, hotel rooms and a day-by-day plan with a budget in your own currency, connected like one network.</p>
+          <div class="legend" aria-hidden="true"><span><i style="background:var(--red)"></i>Flights</span><span><i style="background:var(--green)"></i>Hotels</span><span><i style="background:var(--yellow)"></i>Itineraries</span><span><i style="background:var(--blue)"></i>Stories</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap map" aria-hidden="true">
+      <svg viewBox="0 0 1240 440" id="map"></svg>
+    </div>
+    <div class="wrap">
+      <form class="sign" id="search" novalidate>
+        <div class="sign-head">
+          <span class="bul f" aria-hidden="true">F</span><b>Flight search</b>
+          <fieldset class="trip-type">
+            <legend class="sr-only">Trip type</legend>
+            <label><input type="radio" name="type" value="round" checked /><span>Round trip</span></label>
+            <label><input type="radio" name="type" value="oneway" /><span>One way</span></label>
+          </fieldset>
+        </div>
+        <div class="search">
+          <label class="field"><span class="k">From</span><span class="v" data-show="from"></span><select name="from" aria-label="From"></select></label>
+          <button class="swap" type="button" aria-label="Swap origin and destination"><i class="ph-bold ph-arrows-left-right" aria-hidden="true"></i></button>
+          <label class="field"><span class="k">To</span><span class="v" data-show="to"></span><select name="to" aria-label="To"></select></label>
+          <label class="field f-dep"><span class="k">Depart</span><input type="date" name="dep" value="2026-12-18" min="2026-12-09" /></label>
+          <label class="field f-ret"><span class="k">Return</span><input type="date" name="ret" value="2026-12-22" min="2026-12-09" /></label>
+          <label class="field f-pax"><span class="k">Travellers</span><span class="v" data-show="pax">1 adult</span><select name="pax" aria-label="Travellers"><option value="1">1 adult</option><option value="2">2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option></select></label>
+          <label class="field f-cab"><span class="k">Cabin</span><span class="v" data-show="cabin">Economy</span><select name="cabin" aria-label="Cabin"><option>Economy</option><option>Premium economy</option><option>Business</option><option>First</option></select></label>
+          <button class="btn btn-red" type="submit"><i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>Search flights</button>
+        </div>
+      </form>
+      <p class="sign-note" role="status"><i class="ph-bold ph-clock" aria-hidden="true"></i><span>Times are shown in each airport's local time.</span></p>
+    </div>
+  </section>
+
+  <div class="spine-page">
+    <div class="spine" aria-hidden="true"><i></i></div>
+    <section class="sec" aria-labelledby="st-title">
+      <div class="wrap">
+        <div class="sec-head"><span class="stop-dot" aria-hidden="true"></span>
+          <h2 id="st-title" class="rv">Every city is a station</h2>
+          <p class="lede rv" style="--d:100ms">Eight cities on the network today. The clock is local time at each one, right now.</p>
+        </div>
+        <ul class="board"></ul>
+      </div>
+    </section>
+
+    <section class="sec" id="plan" aria-labelledby="plan-title">
+      <div class="wrap plan">
+        <div>
+          <div class="sec-head" style="grid-template-columns:1fr;margin:0"><span class="stop-dot" aria-hidden="true"></span><h2 id="plan-title" class="rv">Book it, and it's already in the plan</h2></div>
+          <ol class="plan-list">
+            <li class="rv" style="--d:100ms"><span aria-hidden="true"></span><div><b>Flights land on the right day</b><span>In local time, even when you cross the date line.</span></div></li>
+            <li class="rv" style="--d:200ms"><span aria-hidden="true"></span><div><b>Rooms by the night</b><span>The exact room for your dates, cancellation tier shown up front.</span></div></li>
+            <li class="rv" style="--d:300ms"><span aria-hidden="true"></span><div><b>One budget, your currency</b><span>Every booking counts against it, converted for you.</span></div></li>
+          </ol>
+        </div>
+        <div class="planner-wrap rv" style="--d:150ms" id="planner"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="trips" aria-labelledby="trips-title">
+      <div class="wrap">
+        <div class="sec-head"><span class="stop-dot" aria-hidden="true"></span>
+          <h2 id="trips-title" class="rv">Trips people shared</h2>
+          <p class="lede rv" style="--d:100ms">Every shared trip is a line of its own. Copy one and change any stop.</p>
+        </div>
+        <div class="trips"></div>
+        <p class="sample-note">Sample trips for this preview.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="close" aria-labelledby="close-title">
+    <svg class="lines" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-20 120 H300 L420 240 H1460" stroke="var(--red)" />
+      <path d="M-20 420 H520 L640 300 H1460" stroke="var(--green)" />
+      <path d="M200 -20 V80 L320 200 V540" stroke="var(--yellow)" />
+      <path d="M1180 -20 V160 L1060 280 V540" stroke="var(--blue)" />
+    </svg>
+    <div class="wrap">
+      <h2 id="close-title" class="rv">Where to next?</h2>
+      <p class="rv" style="--d:100ms">Start with a flight, a room or an empty plan. Add the other stops whenever you like.</p>
+      <a class="btn btn-red rv" style="--d:200ms" href="#search" data-focus-search>Start planning<i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </section>
+</div>
+
+<section class="results" aria-labelledby="r-title">
+  <div class="platform">
+    <div class="wrap">
+      <h1 id="r-title"><span><span data-r="from">CAI</span><small data-r="fromCity"></small></span><span class="arrow" aria-hidden="true"></span><span><span data-r="to">CDG</span><small data-r="toCity"></small></span></h1>
+      <div class="meta"><span class="pill" data-r="date"></span><span class="pill" data-r="pax"></span><span class="pill" data-r="cabin"></span></div>
+      <button class="btn" type="button" data-home><i class="ph-bold ph-pencil-simple" aria-hidden="true"></i>Change search</button>
+    </div>
+  </div>
+  <div class="wrap r-grid">
+    <div>
+      <button class="btn btn-ink filters-toggle" type="button" aria-expanded="false" aria-controls="filters" style="margin-bottom:12px"><i class="ph-bold ph-sliders-horizontal" aria-hidden="true"></i>Filters</button>
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div><h2>Stops</h2>
+          <label class="check"><input type="checkbox" name="stop" value="0" checked />Nonstop<span class="n" data-n="0"></span></label>
+          <label class="check"><input type="checkbox" name="stop" value="1" checked />1 stop<span class="n" data-n="1"></span></label></div>
+        <div><h2>Departure time</h2>
+          <div class="times">
+            <button class="tchip" type="button" data-slot="0" aria-pressed="false">Night<small>00 to 06</small></button>
+            <button class="tchip" type="button" data-slot="1" aria-pressed="false">Morning<small>06 to 12</small></button>
+            <button class="tchip" type="button" data-slot="2" aria-pressed="false">Afternoon<small>12 to 18</small></button>
+            <button class="tchip" type="button" data-slot="3" aria-pressed="false">Evening<small>18 to 24</small></button>
+          </div></div>
+        <div><h2><label for="maxp">Max price</label></h2><input class="range" id="maxp" type="range" /><div class="range-val"><span data-r="minp"></span><output for="maxp" data-r="maxp"></output></div></div>
+        <div><h2>Airlines</h2><div data-r="carriers"></div></div>
+      </aside>
+    </div>
+    <div>
+      <div class="sorts" role="group" aria-label="Sort flights">
+        <button class="sort" type="button" data-sort="best" aria-pressed="true">Best<span data-s="best"></span></button>
+        <button class="sort" type="button" data-sort="cheapest" aria-pressed="false">Cheapest<span data-s="cheapest"></span></button>
+        <button class="sort" type="button" data-sort="fastest" aria-pressed="false">Fastest<span data-s="fastest"></span></button>
+        <button class="sort" type="button" data-sort="earliest" aria-pressed="false">Earliest<span data-s="earliest"></span></button>
+      </div>
+      <div class="flist" aria-live="polite"></div>
+      <p class="r-note"><i class="ph-bold ph-info" aria-hidden="true"></i>Sample flights and prices for this preview. All times are local to each airport.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Wayfare. GIU Software Project I.</span>
+    <nav aria-label="Footer"><a href="#">Flights</a><a href="#">Hotels</a><a href="#plan">Itineraries</a><a href="#trips">Stories</a><a href="#">Terms</a></nav>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite"><i class="ph-fill ph-check-circle" aria-hidden="true"></i><span></span></div>
+
+<script type="module">
+import { AIRPORTS, byCode, searchFlights, tagFlights, sortFlights, fmtTime, fmtDur, localTime, money } from "./shared/data.js";
+import { mountPlanner } from "./shared/planner.js";
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const NS = "http://www.w3.org/2000/svg";
+const OUT = "cubic-bezier(0.16,1,0.3,1)";
+
+/* ---------------- the network map ---------------- */
+const ST = {
+  JFK: [80, 300, "below"], LHR: [330, 170, "above"], CDG: [390, 230, "below"], FRA: [560, 170, "above"],
+  CAI: [690, 300, "below"], RUH: [830, 230, "right"], DXB: [940, 300, "below"], HND: [1140, 140, "above"],
+};
+const LINES = [
+  { id: "green", c: "var(--green)", d: "M60 110 H270 L330 170 V330 L380 380 H680 L830 230 V60 H1200" },
+  { id: "yellow", c: "var(--yellow)", d: "M140 410 H590 L690 310 V140 H1140 L1200 80" },
+  { id: "blue", c: "var(--blue)", d: "M80 420 V300 L150 230 H390 L500 340 H900 L940 300 V420" },
+  { id: "red", c: "var(--red)", d: "M80 300 H200 L330 170 L390 230 H500 L560 170 L690 300 H760 L830 230 H870 L940 300 H980 L1140 140" },
+];
+const svg = $("#map");
+const el = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+const gLines = el("g", {}), gHl = el("g", {}), gTrains = el("g", {}), gSt = el("g", {});
+svg.append(gLines, gHl, gTrains, gSt);
+const paths = {};
+for (const L of LINES) {
+  const p = el("path", { d: L.d, class: "ln", stroke: L.c });
+  gLines.append(p); paths[L.id] = p;
+}
+const red = paths.red, redLen = red.getTotalLength();
+// distance along the red line at each station
+const at = {};
+for (const code in ST) {
+  const [x, y] = ST[code]; let best = 0, bd = Infinity;
+  for (let s = 0; s <= redLen; s += 2) { const p = red.getPointAtLength(s); const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = s; } }
+  at[code] = best;
+}
+const hlEdge = el("path", { d: LINES[3].d, class: "hl-edge" }), hl = el("path", { d: LINES[3].d, class: "hl" });
+gHl.append(hlEdge, hl);
+const stations = {};
+for (const code in ST) {
+  const [x, y, pos] = ST[code], a = byCode(code);
+  const c = el("circle", { cx: x, cy: y, r: 11, class: "st" });
+  const t = el("text", { class: "lbl" });
+  const dx = pos === "right" ? 20 : 0, dy = pos === "above" ? -26 : pos === "right" ? 5 : 36;
+  t.setAttribute("x", x + dx); t.setAttribute("y", y + dy); t.setAttribute("text-anchor", pos === "right" ? "start" : "middle");
+  t.innerHTML = `<tspan class="c">${code}</tspan> <tspan>${a.city}</tspan>`;
+  gSt.append(c, t); stations[code] = { c, t };
+}
+// trains: one per line, plus the route shuttle
+const trains = LINES.map((L) => {
+  const r = el("rect", { width: 22, height: 12, rx: 4, class: "train", fill: "var(--ink)" });
+  gTrains.append(r);
+  return { r, p: paths[L.id], len: paths[L.id].getTotalLength(), s: Math.random(), v: 0.00045 + Math.random() * 0.0003 };
+});
+const shuttle = el("rect", { width: 26, height: 14, rx: 5, class: "train", fill: "white", stroke: "var(--ink)", "stroke-width": 3 });
+gTrains.append(shuttle);
+
+let route = ["CAI", "CDG"], sh = 0;
+function setRoute(a, b) {
+  route = [a, b];
+  const l1 = Math.min(at[a], at[b]), l2 = Math.max(at[a], at[b]);
+  const dash = `0 ${l1} ${l2 - l1} ${redLen}`;
+  hl.style.strokeDasharray = dash; hlEdge.style.strokeDasharray = dash;
+  for (const code in stations) {
+    const on = code === a || code === b;
+    stations[code].c.classList.toggle("on", on); stations[code].c.setAttribute("r", on ? 15 : 11);
+    stations[code].t.classList.toggle("on", on);
+  }
+  for (const id of ["green", "yellow", "blue"]) paths[id].classList.add("dim");
+}
+function placeOnPath(r, p, s, w, h) {
+  const len = p.getTotalLength ? p.getTotalLength() : 0;
+  const pt = p.getPointAtLength(s), q = p.getPointAtLength(Math.min(len, s + 2));
+  const ang = Math.atan2(q.y - pt.y, q.x - pt.x) * 180 / Math.PI;
+  r.setAttribute("x", pt.x - w / 2); r.setAttribute("y", pt.y - h / 2);
+  r.setAttribute("transform", `rotate(${ang} ${pt.x} ${pt.y})`);
+}
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(50, now - last); last = now;
+  for (const t of trains) { t.s = (t.s + t.v * dt) % 1; placeOnPath(t.r, t.p, t.s * t.len, 22, 12); }
+  sh = (sh + dt * 0.00035) % 2;
+  const k = sh < 1 ? sh : 2 - sh, e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+  const s = at[route[0]] + (at[route[1]] - at[route[0]]) * e;
+  placeOnPath(shuttle, red, s, 26, 14);
+  requestAnimationFrame(loop);
+}
+// draw-in entrance
+if (!reduce) {
+  Object.values(paths).forEach((p, i) => {
+    const L = p.getTotalLength();
+    p.animate([{ strokeDasharray: `${L} ${L}`, strokeDashoffset: L }, { strokeDasharray: `${L} ${L}`, strokeDashoffset: 0 }], { duration: 1800, delay: i * 180, easing: "cubic-bezier(0.65,0,0.35,1)", fill: "backwards" });
+  });
+  Object.values(stations).forEach(({ c, t }, i) => {
+    c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 900 + i * 90, fill: "backwards" });
+    t.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: 1000 + i * 90, easing: OUT, fill: "backwards" });
+  });
+  [gHl, gTrains].forEach((g) => g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 2000, fill: "backwards" }));
+  $$(".hero h1 .seg").forEach((s, i) => s.animate([{ opacity: 0, transform: "translateX(-24px)" }, { opacity: 1, transform: "none" }], { duration: 900, delay: i * 160, easing: OUT, fill: "backwards" }));
+  $$(".hero h1 .dot").forEach((d, i) => d.animate([{ transform: "scale(0)" }, { transform: "scale(1.3)" }, { transform: "scale(1)" }], { duration: 500, delay: 500 + i * 160, easing: OUT, fill: "backwards" }));
+  requestAnimationFrame(loop);
+} else { requestAnimationFrame((t) => { loop(t); }); }
+
+/* ---------------- form ---------------- */
+const form = $("#search");
+const opts = AIRPORTS.map((a) => `<option value="${a.code}">${a.city} (${a.code})</option>`).join("");
+form.from.innerHTML = opts; form.to.innerHTML = opts;
+form.from.value = "CAI"; form.to.value = "CDG";
+function showFields() {
+  const f = byCode(form.from.value), t = byCode(form.to.value);
+  $('[data-show="from"]').innerHTML = `<i class="stn"></i>${f.city}<small>${f.code}</small>`;
+  $('[data-show="to"]').innerHTML = `<i class="stn"></i>${t.city}<small>${t.code}</small>`;
+  $('[data-show="pax"]').textContent = form.pax.selectedOptions[0].text;
+  $('[data-show="cabin"]').textContent = form.cabin.value;
+  setRoute(f.code, t.code);
+  const same = f.code === t.code, note = $(".sign-note");
+  note.querySelector("span").textContent = same ? "Pick a destination different from where you fly from." : "Times are shown in each airport's local time.";
+  note.classList.toggle("err", same);
+}
+form.addEventListener("change", (e) => { if (e.target.name === "type") $(".f-ret").classList.toggle("is-off", form.type.value === "oneway"); showFields(); });
+$(".swap").addEventListener("click", (e) => { const a = form.from.value; form.from.value = form.to.value; form.to.value = a; e.currentTarget.classList.toggle("spin"); showFields(); });
+
+/* ---------------- station board ---------------- */
+const SERVES = { JFK: "fs", LHR: "fhi", CDG: "fhs", FRA: "fi", CAI: "fis", RUH: "fh", DXB: "fhs", HND: "fhi" };
+const LC = { f: ["var(--red)", "white"], h: ["var(--green)", "white"], i: ["var(--yellow)", "var(--ink)"], s: ["var(--blue)", "white"] };
+$(".board").innerHTML = AIRPORTS.map((a, i) => {
+  const s = SERVES[a.code], lc = LC[s[(i + 1) % s.length]];
+  return `<li class="rv" style="--d:${i * 50}ms"><button class="row" type="button" data-code="${a.code}" style="--lc:${lc[0]};--li:${lc[1]}" aria-label="Fly to ${a.city}">
+    <span class="buls" aria-hidden="true">${[...s].map((k) => `<span class="bul ${k}">${k.toUpperCase()}</span>`).join("")}</span>
+    <span class="code">${a.code}</span><span class="city">${a.city}</span><span class="muted">${a.sight}</span>
+    <span class="tm" data-tz="${a.tz}">--:--</span><span class="go" aria-hidden="true"><i class="ph-bold ph-arrow-right"></i></span></button></li>`;
+}).join("");
+$$(".row").forEach((r) => r.addEventListener("click", () => {
+  if (r.dataset.code === form.from.value) form.from.value = form.to.value === "CAI" ? "DXB" : "CAI";
+  form.to.value = r.dataset.code; showFields();
+  scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  setTimeout(() => form.to.focus({ preventScroll: true }), 500);
+}));
+function tick() { const now = new Date(); $$(".row .tm").forEach((t) => (t.textContent = localTime(t.dataset.tz, now))); }
+
+/* trips */
+const TRIPS = [
+  { c: "var(--red)", av: "var(--yellow)", ini: "MA", name: "Mariam A.", title: "Four days in Tokyo on a student budget", meta: "Temples, ramen counters and one early fish market.", stops: ["Tue", "Wed", "Thu", "Fri"], total: "EGP 62,400" },
+  { c: "var(--green)", av: "oklch(0.8 0.1 150)", ini: "YK", name: "Youssef K.", title: "Paris and Frankfurt by train, one long weekend", meta: "Two cities, one rail pass, the Louvre at opening time.", stops: ["Thu", "Fri", "Sat", "Sun", "Mon"], total: "EGP 48,900" },
+  { c: "var(--blue)", av: "oklch(0.82 0.09 258)", ini: "NH", name: "Nour H.", title: "Dubai with my parents: slow days, early dinners", meta: "Short walks, good views, everything booked ahead.", stops: ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu"], total: "EGP 71,250" },
+];
+$(".trips").innerHTML = TRIPS.map((t, i) => `<a class="trip rv" style="--d:${i * 100}ms;--c:${t.c}" href="#"><div class="strip" aria-hidden="true">${t.stops.map((s) => `<span>${s}</span>`).join("")}</div><h3>${t.title}</h3><p>${t.meta}</p><div class="by"><span class="av" style="background:${t.av}" aria-hidden="true">${t.ini}</span>${t.name}<span class="tot">${t.total}</span></div></a>`).join("");
+$("[data-focus-search]").addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); setTimeout(() => form.from.focus({ preventScroll: true }), 600); });
+
+/* reveal + spine */
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });
+$$(".rv").forEach((x) => io.observe(x));
+const spinePage = $(".spine-page"), spineFill = $(".spine i");
+function onScroll() {
+  $(".nav").classList.toggle("is-raised", scrollY > 10);
+  const r = spinePage.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
+  spineFill.style.setProperty("--p", p.toFixed(4));
+}
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+/* ---------------- results ---------------- */
+const state = { list: [], sort: "best", stops: new Set([0, 1]), slots: new Set(), maxPrice: Infinity, carriers: new Set(), picked: null };
+const slotOf = (m) => Math.floor((((m % 1440) + 1440) % 1440) / 360);
+function setView(v, push = true) {
+  document.body.classList.toggle("view-results", v === "results");
+  if (push) history.pushState({ v }, "", v === "results" ? "#results" : "#");
+  scrollTo({ top: 0 });
+}
+addEventListener("popstate", (e) => setView(e.state?.v || "home", false));
+$$("[data-home]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); setView("home"); }));
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (form.from.value === form.to.value) { form.to.focus(); return; }
+  if (!reduce) {
+    // Express service: the shuttle runs the route end to end, then we leave.
+    sh = 0;
+    await $(".hero .map").animate([{ transform: "none", opacity: 1 }, { transform: "scale(1.04)", opacity: 1, offset: 0.6 }, { transform: "scale(1.15) translateY(-40px)", opacity: 0 }], { duration: 900, easing: "cubic-bezier(0.7,0,0.84,0)" }).finished;
+  }
+  setView("results"); runSearch();
+  if (!reduce) $(".platform .wrap").animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 900, easing: OUT });
+});
+function runSearch() {
+  const f = byCode(form.from.value), t = byCode(form.to.value), date = form.dep.value || "2026-12-18";
+  state.list = tagFlights(searchFlights(f.code, t.code, date, form.cabin.value));
+  state.picked = null; state.slots.clear(); state.stops = new Set([0, 1]);
+  const prices = state.list.map((x) => x.price), r = $("#maxp");
+  r.min = Math.min(...prices); r.max = Math.max(...prices); r.value = r.max; state.maxPrice = +r.max;
+  state.carriers = new Set(state.list.map((x) => x.carrier));
+  $('[data-r="minp"]').textContent = money(+r.min); $('[data-r="maxp"]').textContent = money(+r.max);
+  $('[data-r="from"]').textContent = f.code; $('[data-r="fromCity"]').textContent = `${f.city} · ${localTime(f.tz)}`;
+  $('[data-r="to"]').textContent = t.code; $('[data-r="toCity"]').textContent = `${t.city} · ${localTime(t.tz)}`;
+  const d = new Date(`${date}T12:00:00Z`);
+  $('[data-r="date"]').innerHTML = `<i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>${d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })}`;
+  $('[data-r="pax"]').innerHTML = `<i class="ph-bold ph-user" aria-hidden="true"></i>${form.pax.selectedOptions[0].text}`;
+  $('[data-r="cabin"]').innerHTML = `<i class="ph-bold ph-seat" aria-hidden="true"></i>${form.cabin.value}`;
+  $('[data-r="carriers"]').innerHTML = [...state.carriers].map((c) => `<label class="check"><input type="checkbox" name="carrier" value="${c}" checked />${c}<span class="n">${state.list.filter((x) => x.carrier === c).length}</span></label>`).join("");
+  $$("input[name=stop]").forEach((i) => (i.checked = true));
+  $$(".tchip").forEach((b) => b.setAttribute("aria-pressed", "false"));
+  $(".flist").innerHTML = Array.from({ length: 4 }, () => `<div class="skeleton"></div>`).join("");
+  setTimeout(renderList, reduce ? 0 : 600);
+}
+const filtered = () => state.list.filter((f) => state.stops.has(f.stops) && f.price <= state.maxPrice && state.carriers.has(f.carrier) && (!state.slots.size || state.slots.has(slotOf(f.dep))));
+function renderList() {
+  const list = filtered();
+  for (const n of [0, 1]) $(`[data-n="${n}"]`).textContent = state.list.filter((f) => f.stops === n).length;
+  for (const s of ["best", "cheapest", "fastest", "earliest"]) {
+    const top = sortFlights(list, s)[0];
+    $(`[data-s="${s}"]`).textContent = top ? (s === "fastest" ? fmtDur(top.duration) : s === "earliest" ? fmtTime(top.dep) : money(top.price)) : "None";
+  }
+  $$(".sort").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sort === state.sort)));
+  const sorted = sortFlights(list, state.sort), box = $(".flist");
+  if (!sorted.length) {
+    box.innerHTML = `<div class="empty"><i class="ph-bold ph-train" aria-hidden="true"></i><b>No flights match these filters</b><p>Try more departure times or a higher price.</p><button class="btn btn-ink" type="button" data-reset>Reset filters</button></div>`;
+    box.querySelector("[data-reset]").onclick = () => { state.stops = new Set([0, 1]); state.slots.clear(); state.maxPrice = +$("#maxp").max; $("#maxp").value = $("#maxp").max; state.carriers = new Set(state.list.map((x) => x.carrier)); $$("input[name=stop], input[name=carrier]").forEach((i) => (i.checked = true)); $$(".tchip").forEach((b) => b.setAttribute("aria-pressed", "false")); $('[data-r="maxp"]').textContent = money(state.maxPrice); renderList(); };
+    return;
+  }
+  const pax = +form.pax.value;
+  box.innerHTML = sorted.map((f, i) => `
+    <article class="fl${state.picked === f.id ? " is-picked" : ""}" data-id="${f.id}">
+      <div class="carrier"><b>${f.carrier}</b><span>${f.flightNo}</span><div class="badges">${f.cheapest ? `<span class="badge cheap">Cheapest</span>` : ""}${f.fastest ? `<span class="badge fast">Fastest</span>` : ""}</div></div>
+      <div class="diagram" style="--dl:${i * 80}ms">
+        <div class="times-row"><b>${fmtTime(f.dep)}</b><span>${fmtDur(f.duration)} · ${f.stops ? `change at ${byCode(f.via).city}, ${fmtDur(f.layover)}` : "Nonstop"}</span><b>${fmtTime(f.arr)}${f.dayShift ? `<sup>+${f.dayShift}</sup>` : ""}</b></div>
+        <div class="track"><i class="a"></i>${f.stops ? `<i class="x"></i>` : ""}<span class="train" aria-hidden="true"></span><i class="b"></i></div>
+        <div class="codes-row"><span>${f.from}</span>${f.stops ? `<span class="via">${f.via}</span>` : ""}<span>${f.to}</span></div>
+      </div>
+      <div class="buy"><div><div class="price">${money(f.price * pax)}</div>${f.seatsLeft <= 4 ? `<span class="seats">${f.seatsLeft} seats left at this price</span>` : ""}</div>
+        <button class="btn ${state.picked === f.id ? "btn-line" : "btn-ink"}" type="button" data-pick="${f.id}">${state.picked === f.id ? `<i class="ph-bold ph-check" aria-hidden="true"></i>Selected` : "Select"}</button></div>
+    </article>`).join("");
+  if (!reduce) $$(".fl", box).forEach((x, i) => x.animate([{ opacity: 0, transform: "translateX(-30px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: i * 70, easing: OUT, fill: "backwards" }));
+  $$("[data-pick]", box).forEach((b) => b.addEventListener("click", () => {
+    const f = state.list.find((x) => x.id === b.dataset.pick);
+    state.picked = state.picked === f.id ? null : f.id;
+    $$(".fl").forEach((x) => {
+      const on = x.dataset.id === state.picked; x.classList.toggle("is-picked", on);
+      const btn = x.querySelector("[data-pick]"); btn.className = `btn ${on ? "btn-line" : "btn-ink"}`;
+      btn.innerHTML = on ? `<i class="ph-bold ph-check" aria-hidden="true"></i>Selected` : "Select";
+    });
+    if (state.picked) toast(`${f.flightNo} selected. Next: passenger details.`);
+  }));
+}
+let toastT;
+function toast(msg) { const t = $(".toast"); t.querySelector("span").textContent = msg; t.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("is-on"), 3200); }
+$$(".sort").forEach((b) => b.addEventListener("click", () => { state.sort = b.dataset.sort; renderList(); }));
+$("#filters").addEventListener("change", (e) => {
+  if (e.target.name === "stop") state.stops = new Set($$("input[name=stop]:checked").map((i) => +i.value));
+  if (e.target.name === "carrier") state.carriers = new Set($$("input[name=carrier]:checked").map((i) => i.value));
+  renderList();
+});
+$("#maxp").addEventListener("input", (e) => { state.maxPrice = +e.target.value; $('[data-r="maxp"]').textContent = money(state.maxPrice); renderList(); });
+$$(".tchip").forEach((b) => b.addEventListener("click", () => { const s = +b.dataset.slot, on = b.getAttribute("aria-pressed") === "true"; b.setAttribute("aria-pressed", String(!on)); on ? state.slots.delete(s) : state.slots.add(s); renderList(); }));
+$(".filters-toggle").addEventListener("click", (e) => { const open = $("#filters").classList.toggle("is-open"); e.currentTarget.setAttribute("aria-expanded", String(open)); });
+
+showFields(); tick(); setInterval(tick, 15000);
+mountPlanner($("#planner"));
+if (location.hash === "#results") { setView("results", false); runSearch(); }
+</script>
+</body>
+</html>

@@ -45,16 +45,20 @@ export function FlightCard({
   const shift = dayShift(flight.departure.local, flight.arrival.local);
 
   return (
-    <Card className="gap-0 py-0">
-      <CardContent className="grid gap-5 p-5 md:grid-cols-[1.1fr_1.4fr] md:gap-8">
-        <div className="space-y-4">
+    <Card className="gap-0 overflow-hidden rounded-[22px] border-transparent py-0 shadow-[0_18px_30px_-26px_color-mix(in_oklch,var(--shadow-ink),transparent_35%)] transition-[translate,box-shadow] duration-500 hover:-translate-y-0.5">
+      <CardContent className="grid p-0 md:grid-cols-[1.1fr_1.4fr]">
+        <div className="relative space-y-4 p-5 pt-7 md:ticket-notch md:[--notch-x:100%]">
+          <div
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-1.5 livery-band"
+          />
           <div className="flex items-center gap-3">
             <AirlineLogo
               name={flight.airline.name}
               logo={flight.airline.logo}
             />
             <div className="min-w-0">
-              <p className="truncate font-medium">{flight.airline.name}</p>
+              <p className="truncate font-bold">{flight.airline.name}</p>
               <p className="text-sm text-muted-foreground">
                 {flight.flightNumber}
               </p>
@@ -63,7 +67,7 @@ export function FlightCard({
 
           <div className="flex items-center gap-3">
             <div>
-              <p className="text-2xl font-semibold tabular-nums">
+              <p className="font-mono text-2xl font-bold tracking-tight tabular-nums">
                 {localTime(flight.departure.local)}
               </p>
               <p className="text-sm font-medium">{flight.from.code}</p>
@@ -71,18 +75,21 @@ export function FlightCard({
             <div className="flex flex-1 flex-col items-center text-xs text-muted-foreground">
               <span>{duration(flight.durationMinutes)}</span>
               <span className="my-1 flex w-full items-center gap-1">
-                <span className="h-px flex-1 bg-border" />
-                <Plane className="size-3.5" aria-hidden />
-                <span className="h-px flex-1 bg-border" />
+                <span className="h-0 flex-1 border-t-2 border-dotted border-muted-foreground/50" />
+                <Plane
+                  className="size-4 rotate-45 fill-current text-primary"
+                  aria-hidden
+                />
+                <span className="h-0 flex-1 border-t-2 border-dotted border-muted-foreground/50" />
               </span>
               <span>Direct</span>
             </div>
             <div className="text-right">
-              <p className="text-2xl font-semibold tabular-nums">
+              <p className="font-mono text-2xl font-bold tracking-tight tabular-nums">
                 {localTime(flight.arrival.local)}
                 {shift && (
                   <sup
-                    className="ml-0.5 text-xs text-accent-foreground"
+                    className="ml-0.5 text-xs font-bold text-primary"
                     title="Arrives on a later day"
                   >
                     {shift}
@@ -101,7 +108,7 @@ export function FlightCard({
           </div>
         </div>
 
-        <ul className="grid gap-2">
+        <ul className="relative grid content-center gap-2 bg-muted p-4 before:absolute before:inset-x-5 before:top-0 before:border-t-2 before:border-dashed before:border-border md:ticket-notch md:[--notch-x:0] md:before:inset-x-auto md:before:inset-y-5 md:before:left-0 md:before:border-t-0 md:before:border-l-2">
           {cabins.map((cabin) => {
             const href = selectHref(cabin.category);
             const enough = cabin.availableSeats >= passengers;
@@ -110,8 +117,8 @@ export function FlightCard({
               <li
                 key={cabin._id}
                 className={cn(
-                  "flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border p-3",
-                  chosen && "border-primary bg-primary/5",
+                  "flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl bg-card p-3",
+                  chosen && "ring-2 ring-primary",
                 )}
               >
                 <div className="min-w-32 flex-1">
@@ -129,7 +136,7 @@ export function FlightCard({
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-semibold tabular-nums">
+                  <p className="font-heading text-lg font-extrabold tabular-nums">
                     {money(cabin.totalFare)}
                   </p>
                   <p className="text-xs text-muted-foreground">
@@ -139,7 +146,12 @@ export function FlightCard({
                 {chosen ? (
                   <Badge variant="default">Selected</Badge>
                 ) : href && enough && flight.bookable ? (
-                  <Button size="sm" asChild>
+                  <Button
+                    size="sm"
+                    variant="accent"
+                    className="rounded-lg font-bold"
+                    asChild
+                  >
                     <Link href={href}>
                       Select <ArrowRight />
                     </Link>

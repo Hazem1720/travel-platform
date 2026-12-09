@@ -1,0 +1,213 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/index.html"
+        ],
+        "createdAt": "2026-12-09T00:25:37.039Z",
+        "reason": "agent: near-white text on a near-black layered gradient; detector reads the gradient's transparent layer"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/night-flight.html"
+        ],
+        "createdAt": "2026-12-09T00:26:13.565Z",
+        "reason": "agent: 1px hairline divider between adjacent search fields, not a stripe on a rounded box"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/index.html"
+        ],
+        "createdAt": "2026-12-09T00:27:02.434Z",
+        "reason": "agent: decorative preview thumbnails that fill their card face edge to edge on purpose"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/passport.html"
+        ],
+        "createdAt": "2026-12-09T01:36:19.235Z",
+        "reason": "agent: detector measures the hidden results h1/filter h2s; visible hero h1 is 4.9rem over 17px body"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/night-flight.html"
+        ],
+        "createdAt": "2026-12-09T02:40:58.702Z",
+        "reason": "agent: throwaway comparison preview of an alternative direction; its fonts are intentionally outside the chosen DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/boarding-pass.html"
+        ],
+        "createdAt": "2026-12-09T02:40:58.718Z",
+        "reason": "agent: throwaway comparison preview of an alternative direction; its fonts are intentionally outside the chosen DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/metro.html"
+        ],
+        "createdAt": "2026-12-09T02:40:58.736Z",
+        "reason": "agent: throwaway comparison preview of an alternative direction; its fonts are intentionally outside the chosen DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/index.html"
+        ],
+        "createdAt": "2026-12-09T02:40:58.760Z",
+        "reason": "agent: throwaway comparison preview of an alternative direction; its fonts are intentionally outside the chosen DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/passport.html"
+        ],
+        "createdAt": "2026-12-09T02:40:58.780Z",
+        "reason": "agent: throwaway comparison preview of an alternative direction; its fonts are intentionally outside the chosen DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/islands.html"
+        ],
+        "createdAt": "2026-12-09T02:40:58.795Z",
+        "reason": "agent: throwaway comparison preview of an alternative direction; its fonts are intentionally outside the chosen DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/bp-midnight.html"
+        ],
+        "createdAt": "2026-12-09T17:36:45.999Z",
+        "reason": "agent: comparison preview of an alternative direction; fonts intentionally outside the current DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/bp-jetset.html"
+        ],
+        "createdAt": "2026-12-09T17:36:46.013Z",
+        "reason": "agent: comparison preview of an alternative direction; fonts intentionally outside the current DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/bp-wallet.html"
+        ],
+        "createdAt": "2026-12-09T17:36:46.026Z",
+        "reason": "agent: comparison preview of an alternative direction; fonts intentionally outside the current DESIGN.md"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/bp-midnight.html"
+        ],
+        "createdAt": "2026-12-09T17:37:09.514Z",
+        "reason": "agent: alternative-direction comparison preview; it intentionally does not follow the current DESIGN.md"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/bp-midnight.html"
+        ],
+        "createdAt": "2026-12-09T17:37:09.532Z",
+        "reason": "agent: alternative-direction comparison preview; it intentionally does not follow the current DESIGN.md"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/bp-midnight.html"
+        ],
+        "createdAt": "2026-12-09T17:37:09.545Z",
+        "reason": "agent: alternative-direction comparison preview; it intentionally does not follow the current DESIGN.md"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/bp-jetset.html"
+        ],
+        "createdAt": "2026-12-09T17:37:09.558Z",
+        "reason": "agent: alternative-direction comparison preview; it intentionally does not follow the current DESIGN.md"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/bp-jetset.html"
+        ],
+        "createdAt": "2026-12-09T17:37:09.570Z",
+        "reason": "agent: alternative-direction comparison preview; it intentionally does not follow the current DESIGN.md"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/bp-jetset.html"
+        ],
+        "createdAt": "2026-12-09T17:37:09.583Z",
+        "reason": "agent: alternative-direction comparison preview; it intentionally does not follow the current DESIGN.md"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/bp-wallet.html"
+        ],
+        "createdAt": "2026-12-09T17:37:09.596Z",
+        "reason": "agent: alternative-direction comparison preview; it intentionally does not follow the current DESIGN.md"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/bp-wallet.html"
+        ],
+        "createdAt": "2026-12-09T17:37:09.609Z",
+        "reason": "agent: alternative-direction comparison preview; it intentionally does not follow the current DESIGN.md"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "design-previews/wayfare/bp-wallet.html"
+        ],
+        "createdAt": "2026-12-09T17:37:09.622Z",
+        "reason": "agent: alternative-direction comparison preview; it intentionally does not follow the current DESIGN.md"
+      }
+    ]
+  }
+}

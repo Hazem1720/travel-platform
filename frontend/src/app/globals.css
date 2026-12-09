@@ -10,75 +10,102 @@
  * rounded-lg, ...) and never hard-code a hex value in a component, so the
  * whole app stays consistent and dark mode works for free.
  *
- * Brand: deep ocean blue (primary), warm sunset coral (accent for highlights
- * and calls to action that need to pop), sandy neutrals.
+ * Brand ("Jet Set"): a 1970s airline livery. Deep teal ink and chrome, paper
+ * white surfaces, mustard for the one call to action (the ticket stub), and
+ * the three livery stripes (tangerine, mustard, red) as the signature mark.
+ * Dark mode is the same airline at night. --chrome* colours the header,
+ * footer and hero bands; --livery-* are only for the stripes.
  */
 :root {
-  --radius: 0.75rem;
+  --radius: 0.875rem;
 
-  --background: oklch(0.99 0.004 85);
-  --foreground: oklch(0.22 0.03 250);
+  --background: oklch(0.985 0.004 95);
+  --foreground: oklch(0.22 0.04 215);
 
   --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
   --popover: oklch(1 0 0);
   --popover-foreground: var(--foreground);
 
-  --primary: oklch(0.47 0.13 245);
-  --primary-foreground: oklch(0.98 0.01 245);
+  --primary: oklch(0.42 0.08 205);
+  --primary-foreground: oklch(0.99 0.004 95);
 
-  --secondary: oklch(0.95 0.02 230);
-  --secondary-foreground: oklch(0.3 0.08 245);
+  --secondary: oklch(0.95 0.016 200);
+  --secondary-foreground: oklch(0.28 0.06 210);
 
-  --accent: oklch(0.72 0.16 40);
-  --accent-foreground: oklch(0.2 0.04 40);
+  --accent: oklch(0.84 0.15 85);
+  --accent-foreground: oklch(0.23 0.05 215);
 
-  --muted: oklch(0.96 0.008 85);
-  --muted-foreground: oklch(0.5 0.02 250);
+  --muted: oklch(0.955 0.011 90);
+  --muted-foreground: oklch(0.44 0.035 215);
 
-  --success: oklch(0.6 0.14 155);
-  --success-foreground: oklch(0.98 0.02 155);
-  --warning: oklch(0.8 0.15 80);
+  --success: oklch(0.58 0.13 165);
+  --success-foreground: oklch(0.99 0.02 165);
+  --warning: oklch(0.8 0.15 75);
   --warning-foreground: oklch(0.3 0.06 70);
-  --destructive: oklch(0.58 0.22 27);
-  --destructive-foreground: oklch(0.98 0.01 27);
+  --destructive: oklch(0.55 0.2 28);
+  --destructive-foreground: oklch(0.99 0.01 28);
 
-  --border: oklch(0.9 0.01 250);
-  --input: oklch(0.88 0.012 250);
-  --ring: oklch(0.6 0.13 245);
+  --border: oklch(0.89 0.014 95);
+  --input: oklch(0.87 0.018 95);
+  --ring: oklch(0.55 0.1 205);
+
+  /* Livery and chrome */
+  --chrome: oklch(0.42 0.08 205);
+  --chrome-deep: oklch(0.34 0.07 208);
+  --chrome-foreground: oklch(0.99 0.004 95);
+  --chrome-muted: oklch(0.86 0.04 200);
+  --livery-1: oklch(0.72 0.17 52);
+  --livery-2: oklch(0.84 0.15 85);
+  --livery-3: oklch(0.6 0.19 32);
+  --stub-ink: oklch(0.24 0.05 215);
+  --slot: oklch(0.2 0.04 215);
+
+  /* What shadows are mixed from. The ink in light mode; at night a near-black,
+     because the night ink is pale and would make every shadow a white glow. */
+  --shadow-ink: var(--foreground);
 }
 
 .dark {
-  --background: oklch(0.17 0.02 250);
-  --foreground: oklch(0.96 0.01 250);
+  --background: oklch(0.16 0.025 215);
+  --foreground: oklch(0.96 0.008 95);
 
-  --card: oklch(0.21 0.025 250);
+  --card: oklch(0.23 0.035 215);
   --card-foreground: var(--foreground);
-  --popover: oklch(0.21 0.025 250);
+  --popover: oklch(0.23 0.035 215);
   --popover-foreground: var(--foreground);
 
-  --primary: oklch(0.7 0.13 240);
-  --primary-foreground: oklch(0.18 0.04 245);
+  --primary: oklch(0.8 0.09 195);
+  --primary-foreground: oklch(0.2 0.04 215);
 
-  --secondary: oklch(0.27 0.03 250);
-  --secondary-foreground: oklch(0.92 0.02 240);
+  --secondary: oklch(0.28 0.04 215);
+  --secondary-foreground: oklch(0.93 0.02 195);
 
-  --accent: oklch(0.74 0.15 45);
-  --accent-foreground: oklch(0.2 0.04 40);
+  --accent: oklch(0.85 0.15 86);
+  --accent-foreground: oklch(0.22 0.05 215);
 
-  --muted: oklch(0.25 0.02 250);
-  --muted-foreground: oklch(0.7 0.02 250);
+  --muted: oklch(0.25 0.035 215);
+  --muted-foreground: oklch(0.76 0.025 205);
 
-  --success: oklch(0.68 0.14 155);
-  --success-foreground: oklch(0.18 0.04 155);
-  --warning: oklch(0.8 0.14 80);
+  --success: oklch(0.72 0.13 165);
+  --success-foreground: oklch(0.18 0.04 165);
+  --warning: oklch(0.82 0.14 80);
   --warning-foreground: oklch(0.25 0.05 70);
-  --destructive: oklch(0.65 0.2 25);
-  --destructive-foreground: oklch(0.98 0.01 25);
+  --destructive: oklch(0.66 0.19 28);
+  --destructive-foreground: oklch(0.98 0.01 28);
 
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.65 0.12 240);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.72 0.1 200);
+
+  --chrome: oklch(0.28 0.065 205);
+  --chrome-deep: oklch(0.22 0.055 207);
+  --chrome-foreground: oklch(0.97 0.008 95);
+  --chrome-muted: oklch(0.78 0.03 200);
+  --stub-ink: oklch(0.2 0.04 215);
+  --slot: oklch(0.08 0.02 215);
+
+  --shadow-ink: var(--slot);
 }
 
 @theme inline {
@@ -115,6 +142,15 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-chrome: var(--chrome);
+  --color-chrome-deep: var(--chrome-deep);
+  --color-chrome-foreground: var(--chrome-foreground);
+  --color-chrome-muted: var(--chrome-muted);
+  --color-livery-1: var(--livery-1);
+  --color-livery-2: var(--livery-2);
+  --color-livery-3: var(--livery-3);
+  --color-stub-ink: var(--stub-ink);
+  --color-slot: var(--slot);
 }
 
 @layer base {
@@ -124,15 +160,163 @@
   body {
     @apply bg-background font-sans text-foreground;
   }
+  /* Panchang is very wide: it sets the display lines only (h1, h2). */
   h1,
-  h2,
+  h2 {
+    @apply font-heading tracking-[-0.02em];
+  }
   h3,
   h4 {
-    @apply font-heading tracking-tight;
+    @apply tracking-tight;
+  }
+  ::selection {
+    @apply bg-accent text-accent-foreground;
   }
 }
 
 /* The page width used by the header, footer and every page. */
 @utility container-page {
   @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+/* The livery: three stripes, tangerine, mustard and red. */
+@utility livery-band {
+  background: linear-gradient(
+    180deg,
+    var(--livery-1) 0 33.4%,
+    var(--livery-2) 33.4% 66.7%,
+    var(--livery-3) 66.7%
+  );
+}
+
+/* A ticket edge: round notches cut where the stub meets the main part.
+   Set --notch-x to 100% on the main part and 0 on the stub. */
+@utility ticket-notch {
+  --notch: 13px;
+  -webkit-mask:
+    radial-gradient(
+        circle var(--notch) at var(--notch-x, 100%) 0,
+        #0000 98%,
+        #000
+      )
+      top / 100% 51% no-repeat,
+    radial-gradient(
+        circle var(--notch) at var(--notch-x, 100%) 100%,
+        #0000 98%,
+        #000
+      )
+      bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(
+        circle var(--notch) at var(--notch-x, 100%) 0,
+        #0000 98%,
+        #000
+      )
+      top / 100% 51% no-repeat,
+    radial-gradient(
+        circle var(--notch) at var(--notch-x, 100%) 100%,
+        #0000 98%,
+        #000
+      )
+      bottom / 100% 51% no-repeat;
+}
+
+@theme {
+  /* The one UI curve, also used by MotionProvider (components/motion), so CSS
+     and motion components move alike. `ease-out` in Tailwind resolves to it. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-swing: swing 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-stripe-in: stripe-in 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-flip-in: flip-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-bar-grow: bar-grow 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fly: fly 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+
+  @keyframes stripe-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes flip-in {
+    from {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+  }
+  @keyframes bar-grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes fly {
+    from {
+      offset-distance: 0%;
+    }
+    to {
+      offset-distance: 100%;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes swing {
+    20% {
+      rotate: 6deg;
+    }
+    45% {
+      rotate: -4deg;
+    }
+    70% {
+      rotate: 2deg;
+    }
+  }
+}
+
+/* Chrome scope: the teal airline bar (header, footer, hero bands). Remaps the
+   tokens inside it so every stock component (buttons, menus, links) reads
+   correctly on teal without per-component overrides. */
+@utility chrome-scope {
+  --background: var(--chrome);
+  --foreground: var(--chrome-foreground);
+  --muted-foreground: var(--chrome-muted);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-foreground);
+  --secondary: color-mix(in oklch, var(--chrome-foreground), transparent 86%);
+  --secondary-foreground: var(--chrome-foreground);
+  --border: color-mix(in oklch, var(--chrome-foreground), transparent 75%);
+  --input: color-mix(in oklch, var(--chrome-foreground), transparent 70%);
+  --ring: var(--accent);
+  background-color: var(--chrome);
+  color: var(--chrome-foreground);
+}
+
+/* Overlays (dialogs, menus, toasts) float above the page: a long soft drop
+   plus a short contact shadow so the edge still reads on paper. */
+@utility overlay-shadow {
+  box-shadow:
+    0 24px 48px -20px color-mix(in oklch, var(--shadow-ink), transparent 55%),
+    0 2px 6px -1px color-mix(in oklch, var(--shadow-ink), transparent 85%);
+}
+
+/* tw-animate-css (dialog and menu enter/exit) ignores reduced motion. Keep its
+   fades, drop the zoom, slide and spin. */
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-in"],
+  [class*="animate-out"] {
+    --tw-enter-scale: 1 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
+    --tw-exit-translate-x: 0 !important;
+    --tw-exit-translate-y: 0 !important;
+    --tw-enter-rotate: 0 !important;
+    --tw-exit-rotate: 0 !important;
+  }
 }

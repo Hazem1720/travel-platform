@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeftRight, ArrowRight, PlaneTakeoff } from "lucide-react";
+import { PlaneTakeoff } from "lucide-react";
 
 import { EmptyState } from "@/components/common/empty-state";
 import { PageHeader } from "@/components/common/page-header";
@@ -8,6 +8,7 @@ import { Pagination } from "@/components/common/pagination";
 import { FlightCard } from "@/components/flights/flight-card";
 import { FlightFilters } from "@/components/flights/flight-filters";
 import { FlightSearchForm } from "@/components/flights/flight-search-form";
+import { RouteBanner } from "@/components/flights/route-banner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api/errors";
@@ -77,12 +78,18 @@ export default async function SearchFlightsPage({
   const passengers = search.adults + search.children;
 
   return (
-    <div className="space-y-8">
-      <PageHeader
-        title="Search flights"
-        description="Times are always shown in each airport's local time."
-      />
-      <FlightSearchForm search={search} airports={airports} today={today} />
+    <div className="space-y-6">
+      {complete ? (
+        <h1 className="sr-only">Search flights</h1>
+      ) : (
+        <PageHeader
+          title="Search flights"
+          description="Times are always shown in each airport's local time."
+        />
+      )}
+      {!complete && (
+        <FlightSearchForm search={search} airports={airports} today={today} />
+      )}
 
       {!complete ? (
         <EmptyState
@@ -92,26 +99,27 @@ export default async function SearchFlightsPage({
         />
       ) : (
         <section className="space-y-5" aria-label="Results">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-xl font-semibold">
-              {search.from}{" "}
-              {roundTrip ? (
-                <ArrowLeftRight
-                  className="inline size-4"
-                  aria-label="and back to"
-                />
-              ) : (
-                <ArrowRight className="inline size-4" aria-label="to" />
-              )}{" "}
-              {search.to}
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              {localDate(search.date)}
-              {roundTrip && ` to ${localDate(search.returnDate)}`} ·{" "}
-              {passengerSummary(search)}
-              {search.cabin && ` · ${search.cabin}`}
-            </p>
-          </div>
+          <RouteBanner
+            from={search.from}
+            to={search.to}
+            roundTrip={roundTrip}
+            summary={
+              <>
+                {localDate(search.date)}
+                {roundTrip && ` to ${localDate(search.returnDate)}`} ·{" "}
+                {passengerSummary(search)}
+                {search.cabin && ` · ${search.cabin}`}
+              </>
+            }
+          >
+            {/* After a search the results lead; the full form folds away
+                behind "Change search" in the route band. */}
+            <FlightSearchForm
+              search={search}
+              airports={airports}
+              today={today}
+            />
+          </RouteBanner>
 
           <FlightFilters search={search} error={filterError} />
 
@@ -268,7 +276,7 @@ async function RoundTrip({
     <div className="space-y-6">
       <div className="space-y-3">
         <StepTitle step={1} title="Your flight out" />
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary bg-primary/5 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-secondary p-4 ring-2 ring-primary">
           {chosen ? (
             <p className="text-sm">
               <span className="font-medium">
