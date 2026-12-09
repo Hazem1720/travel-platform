@@ -205,11 +205,11 @@ export function PayPanel({
   }
 
   return (
-    <Card className="border-primary">
+    <Card className="border-2 border-accent">
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center justify-between gap-2">
           <span>Complete your payment</span>
-          <span className="rounded-md bg-warning px-2 py-0.5 text-sm text-warning-foreground tabular-nums">
+          <span className="rounded-full bg-warning px-3 py-1 font-mono text-sm font-bold text-warning-foreground tabular-nums">
             {left} left
           </span>
         </CardTitle>
@@ -268,7 +268,12 @@ export function PayPanel({
                 card form…
               </p>
             )}
-            <Button size="lg" onClick={pay} disabled={step !== "ready"}>
+            <Button
+              size="lg"
+              variant="accent"
+              onClick={pay}
+              disabled={step !== "ready"}
+            >
               {step === "paying" || step === "confirming" ? (
                 <Loader2 className="animate-spin" />
               ) : (
@@ -293,7 +298,7 @@ function PoliciesSummary({ policies }: { policies: Policies | null }) {
   if (!policies) return null;
   const tiers = policies.cancellationTiers;
   return (
-    <div className="grid gap-2 rounded-lg border p-4 text-sm">
+    <div className="grid gap-2 rounded-xl border border-dashed p-4 text-sm">
       <p className="font-medium">Policies of {policies.provider.name}</p>
       {tiers.length ? (
         <ul className="list-disc pl-5 text-muted-foreground">

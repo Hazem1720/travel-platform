@@ -21,7 +21,11 @@ import { ACCOUNT_LINKS } from "./nav-links";
 export function UserMenu() {
   const { user, status, logout } = useSession();
 
-  if (status === "loading") return <Skeleton className="h-9 w-24" />;
+  // Holds the place of the Log in / Sign up pair. The header is chrome-scope,
+  // which does not remap `muted`, so the placeholder takes its translucent
+  // `secondary` instead of flashing paper grey on teal.
+  if (status === "loading")
+    return <Skeleton className="h-10 w-40 rounded-xl bg-secondary" />;
 
   if (!user) {
     return (
