@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, CircleCheck } from "lucide-react";
 
 import { PageHeader } from "@/components/common/page-header";
+import { CancelBookingButton } from "@/components/bookings/cancel-booking-button";
 import { ETicketButton } from "@/components/flights/e-ticket-button";
 import { SeatPicker } from "@/components/flights/seat-picker";
 import { Barcode, FlightPass } from "@/components/flights/flight-pass";
@@ -153,6 +154,20 @@ export default async function FlightBookingPage({
               </Card>
             )}
           <PriceCard booking={booking} />
+          {booking.status === "Confirmed" && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Cancel</CardTitle>
+                <CardDescription>
+                  Any time before departure. The refund follows the
+                  airline&apos;s policy and is shown before you confirm.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <CancelBookingButton type="flight" bookingId={booking._id} />
+              </CardContent>
+            </Card>
+          )}
           <Card>
             <CardHeader>
               <CardTitle>Passengers</CardTitle>

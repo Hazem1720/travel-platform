@@ -40,6 +40,19 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
+/**
+ * Fetches the count now, e.g. after an action that creates a notification
+ * (cancelling a booking). A failed request keeps the last value.
+ */
+export async function refreshUnreadCount(): Promise<void> {
+  try {
+    const { data } = await api.GET("/api/notifications/unread-count");
+    if (data) setUnreadCount(data.count);
+  } catch {
+    // Keep the last value.
+  }
+}
+
 /** The current count, or null while unknown or logged out. Read-only. */
 export function useUnreadCount(): number | null {
   return useSyncExternalStore(

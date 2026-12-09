@@ -2,6 +2,8 @@
 // airport's local time ("2026-12-02T14:30"), so they are shown as they are,
 // never converted to the visitor's time zone (FLT-11, FLT-17).
 
+import { formatCents } from "@/lib/money";
+
 const MONTHS = [
   "Jan",
   "Feb",
@@ -49,17 +51,9 @@ export function dayShift(departureLocal: string, arrivalLocal: string): string {
   return days > 0 ? `+${days}` : String(days);
 }
 
-const usd = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-});
-
-/**
- * USD cents -> "$1,234.50" (PAY-04: one platform currency).
- * TODO: switch to Moharm's <Price> / formatCents (lib/money.ts) once merged.
- */
+/** USD cents -> "$1,234.50" (PAY-04). Kept as a short name for formatCents. */
 export function money(cents: number): string {
-  return usd.format(cents / 100);
+  return formatCents(cents);
 }
 
 export function passengerSummary(p: {
