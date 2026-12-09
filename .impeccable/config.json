@@ -209,5 +209,6 @@
         "reason": "agent: alternative-direction comparison preview; it intentionally does not follow the current DESIGN.md"
       }
     ]
-  }
+  },
+  "buildPath": "code"
 }

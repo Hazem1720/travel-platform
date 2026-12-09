@@ -1609,3 +1609,13 @@ Homepage bugs first (the sideways scroll on the homepage and the calendar icon c
 How the output was used:
 Claude measured the homepage at 375, 768, 1024, 1280 and 1600 px in the browser, light and dark, before and after the scroll-in animations. Sideways scroll: the full-bleed bands used 100vw, which includes the scrollbar on Windows, so the page was a scrollbar wider than the screen and the bands sat off-centre; the site layout is now a CSS container and the bands use 100cqw. Two more causes it uncovered: the planner demo leaned 64px into a 32px margin below about 1350 px (now 16px until 2xl), and entrance animations that start 16px to the side widened the page until they played (the bands now clip sideways). The luggage tag row opened scrolled by 24px because snapping ignored its padding (scroll padding added). Calendar icon: a native date field cannot shrink below about 157px and spilled into the next column; the fields now fit their column, the native calendar icon is gone, and a click or Space opens the date picker (typing still works). Kept: all of Hasan's homepage design. Checked: typecheck, eslint, Prettier, next build, impeccable detector.
 ================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+fix them first (the setup issues the Impeccable design tool reported: /impeccable doctor)
+How the output was used:
+Claude ran the Impeccable doctor and fixed what it reported. The design sidecar (.impeccable/design.json), which the design tool reads next to DESIGN.md, was out of date: its shadows were still mixed from --foreground (they glow in dark mode), and it lacked the Night Shadow Rule, the card-at-rest and overlay shadows, the dialog timing and a dialog sample; it was refreshed from DESIGN.md without changing DESIGN.md, and a broken "·" character in one sample was fixed. The project's build path was recorded as "code", which is how every page has been built. The design hook (which checks UI edits as they are made) was turned on for this computer only, and .claude/settings.local.json, where it is wired, was added to .gitignore so it cannot be committed. Not done, on purpose: shortening DESIGN.md into a map, because the team reads the full guide while building pages.
+================================================

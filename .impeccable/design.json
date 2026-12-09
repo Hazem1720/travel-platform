@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T18:31:05+00:00",
+  "generatedAt": "2026-12-09T22:48:06+00:00",
   "title": "Design System: Wayfare",
   "extensions": {
     "colorMeta": {
@@ -510,18 +510,28 @@
       },
       {
         "name": "ticket-on-paper",
-        "value": "drop-shadow(0 24px 30px color-mix(in oklch, var(--foreground), transparent 82%))",
+        "value": "drop-shadow(0 24px 30px color-mix(in oklch, var(--shadow-ink), transparent 82%))",
         "purpose": "Flights search ticket."
       },
       {
         "name": "result-rest",
-        "value": "0 18px 30px -26px color-mix(in oklch, var(--foreground), transparent 35%)",
+        "value": "0 18px 30px -26px color-mix(in oklch, var(--shadow-ink), transparent 35%)",
         "purpose": "Flight result tickets at rest; they rise 2px on hover."
       },
       {
         "name": "card-lift",
-        "value": "0 30px 50px -28px color-mix(in oklch, var(--foreground), transparent 45%)",
+        "value": "0 30px 50px -28px color-mix(in oklch, var(--shadow-ink), transparent 45%)",
         "purpose": "Trip cards on hover with a 6px rise and 1deg tilt."
+      },
+      {
+        "name": "card-rest",
+        "value": "0 18px 30px -28px color-mix(in oklch, var(--shadow-ink), transparent 40%)",
+        "purpose": "The stock Card at rest."
+      },
+      {
+        "name": "overlay",
+        "value": "0 24px 48px -20px color-mix(in oklch, var(--shadow-ink), transparent 55%), 0 2px 6px -1px color-mix(in oklch, var(--shadow-ink), transparent 85%)",
+        "purpose": "overlay-shadow: dialogs, menus and toasts floating above the page."
       }
     ],
     "motion": [
@@ -569,6 +579,11 @@
         "name": "reduced-motion",
         "value": "motion-reduce:animate-none and useReducedMotion",
         "purpose": "Every animation stops and shows its final state."
+      },
+      {
+        "name": "overlay-open",
+        "value": "250ms cubic-bezier(0.22, 1, 0.36, 1); fade and scale from 96%, closing in 150ms",
+        "purpose": "Dialogs open on --ease-out (the MotionProvider curve) and close faster; under reduced motion they only fade."
       }
     ],
     "breakpoints": [
@@ -650,6 +665,14 @@
       "description": "Results heading and native <details> summary: big codes on chrome, mustard plane, Change search pill, livery foot.",
       "html": "<div class=\"ds-route-banner\"><div class=\"ds-rb-row\"><h2 class=\"ds-rb-title\"><span>CAI<small>Cairo</small></span><svg class=\"ds-plane\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/></svg><span>CDG<small>Paris, and back</small></span></h2><div class=\"ds-rb-side\"><p class=\"ds-rb-sum\">Mon 18 Jan · 1 adult</p><span class=\"ds-rb-pill\">Change search</span></div></div><i class=\"ds-rb-livery\"></i></div>",
       "css": ".ds-route-banner { overflow:hidden; border-radius:22px; background:var(--chrome); color:var(--chrome-foreground); width:640px; } .ds-rb-row { display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px 24px; padding:24px 32px 28px; } .ds-rb-title { display:flex; align-items:center; gap:16px; margin:0; font:800 48px/1 var(--font-heading), system-ui, sans-serif; letter-spacing:-.02em; } .ds-rb-title small { display:block; margin-top:6px; font:600 14px/1.2 var(--font-sans), system-ui, sans-serif; letter-spacing:0; color:var(--chrome-muted); } .ds-plane { width:.55em; height:.55em; rotate:45deg; color:var(--accent); } .ds-rb-side { margin-left:auto; display:grid; gap:12px; justify-items:end; padding-bottom:4px; } .ds-rb-pill { display:inline-flex; align-items:center; padding:8px 16px; border-radius:18px; border:1px solid color-mix(in oklch, var(--chrome-foreground), transparent 55%); font:700 14px/1 var(--font-sans), system-ui, sans-serif; cursor:pointer; transition: background .2s; } .ds-route-banner:hover .ds-rb-pill { background: color-mix(in oklch, var(--chrome-foreground), transparent 90%); } .ds-rb-sum { margin:0; font:600 14px/1.4 var(--font-sans), system-ui, sans-serif; color:var(--chrome-muted); } .ds-rb-livery { display:block; height:10px; background: linear-gradient(180deg, var(--livery-1) 0 33.4%, var(--livery-2) 33.4% 66.7%, var(--livery-3) 66.7%); }"
+    },
+    {
+      "name": "Confirm Dialog",
+      "kind": "custom",
+      "refersTo": "confirm-dialog",
+      "description": "AlertDialog and Dialog: a paper ticket with 22px corners and a livery cap over a slot scrim, Switzer bold title, actions on the right.",
+      "html": "<div class=\"ds-scrim\"><div class=\"ds-dialog\" role=\"alertdialog\" aria-labelledby=\"ds-dlg-t\"><i class=\"ds-dlg-livery\"></i><h2 id=\"ds-dlg-t\" class=\"ds-dlg-title\">Cancel this booking?</h2><p class=\"ds-dlg-desc\">The whole booking is cancelled and the seats are released.</p><div class=\"ds-dlg-actions\"><button class=\"ds-dlg-keep\">Keep it</button><button class=\"ds-dlg-confirm\">Cancel and refund $200.00</button></div></div></div>",
+      "css": ".ds-scrim { display:grid; place-items:center; padding:32px; background:color-mix(in oklch, var(--slot), transparent 40%); } .ds-dialog { position:relative; overflow:hidden; width:440px; display:grid; gap:20px; padding:32px 24px 24px; border-radius:16px; background:var(--card); color:var(--card-foreground); box-shadow:0 24px 48px -20px color-mix(in oklch, var(--shadow-ink), transparent 55%), 0 2px 6px -1px color-mix(in oklch, var(--shadow-ink), transparent 85%); } .ds-dlg-livery { position:absolute; inset:0 0 auto; height:8px; background:linear-gradient(180deg, var(--livery-1) 0 33%, var(--livery-2) 33% 66%, var(--livery-3) 66%); } .ds-dlg-title { margin:0; font:700 20px/1.35 var(--font-sans), system-ui, sans-serif; } .ds-dlg-desc { margin:-12px 0 0; font:400 16px/1.5 var(--font-sans), system-ui, sans-serif; color:var(--muted-foreground); } .ds-dlg-actions { display:flex; justify-content:flex-end; gap:8px; } .ds-dlg-actions button { height:40px; padding:0 16px; border-radius:12px; font:700 14px var(--font-sans), system-ui, sans-serif; cursor:pointer; transition:background .15s, transform .15s; } .ds-dlg-keep { border:1px solid var(--border); background:var(--background); color:var(--foreground); } .ds-dlg-keep:hover { background:var(--secondary); } .ds-dlg-confirm { border:0; background:var(--destructive); color:var(--primary-foreground); } .ds-dlg-confirm:hover { transform:translateY(-1px); } .ds-dlg-actions button:focus-visible { outline:3px solid color-mix(in oklch, var(--ring), transparent 50%); outline-offset:2px; }"
     }
   ],
   "narrative": {
@@ -690,7 +713,12 @@
       },
       {
         "name": "The Object-Not-Panel Rule",
-        "body": "Only things that are objects in the world (tickets, tags, cards) cast shadows. Chrome bars, bands and fields are flat.",
+        "body": "Only things that are objects in the world (tickets, tags, cards, and the overlays that float over them) cast shadows. Chrome bars, bands and fields are flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Night Shadow Rule",
+        "body": "Mix every shadow from `--shadow-ink`, never `--foreground`. At night the ink is near-white, so a shadow mixed from it glows instead of falling.",
         "section": "elevation"
       }
     ],
@@ -711,7 +739,8 @@
       "Don't use livery red as a fill, button or text colour on its own.",
       "Don't place a mono uppercase label above a headline as an eyebrow; mono labels name fields and data on tickets.",
       "Don't add photography, stock imagery or invented ratings and testimonials; places are shown by code, city, sight and local time.",
-      "Don't cast shadows from bars, bands or fields; only objects lift."
+      "Don't cast shadows from bars, bands or fields; only objects lift.",
+      "Don't mix a shadow from `--foreground`; at night it glows. Use `--shadow-ink`."
     ]
   }
 }
