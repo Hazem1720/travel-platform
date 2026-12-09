@@ -1568,3 +1568,24 @@ make sure u give each pr and whats done in it its time dont do it fast or bad do
 How the output was used:
 Claude reviewed Aabsy's notifications PR (#302) as the reviewing leader. His list, mark as read and error handling were kept. Claude found that GEN-01 asks for an unread count that nothing showed, that "Mark all as read" hid itself on a page with no unread rows even when other pages had some, that moderators receive provider-suspended notifications but had no link to them, and that the shared Pagination stacked the arrow above the text on a disabled button (Aabsy's report). Changes: a shared unread count (components/notifications/unread-count.ts, one request per page view, no timer) shown on the user-menu button, beside its Notifications item and as a dot on the phone menu button; the page shows "N unread" across all pages and keeps the header in step; moderators get the Notifications link; the Pagination wrapper removed; the list restyled to the Wayfare design (paper card, dashed rules, mono times, year shown for older dates). Tested in the browser with 13 TEST notifications on a TEST account: counts, mark one, mark all from a page with none unread, reload, paging, the old-year date, the moderator menu (role changed on the TEST account and restored), phone and dark mode. A real paid booking creating a notification was not tested (Stripe not set up), as in Aabsy's PR. Impeccable's detector found nothing; lint, typecheck and build pass.
 ================================================
+
+================================================
+Date: 2026-12-06
+Student: Emad Ahmed Zakaria
+Tool: ChatGPT
+Related Requirement: GEN-09 (Report Button)
+Prompt:
+Help me implement the GEN-09 report button in the Next.js frontend. Follow the existing frontend patterns, use the POST /api/reports endpoint, support posts, comments, reviews and itineraries, handle duplicate reports, require a reason, and redirect logged-out users to login. Do not change the backend.
+How the output was used:
+Implemented a reusable ReportButton component with a reason dialog, API submission, success and duplicate-report notifications, and a login redirect for logged-out users. Added the shared dialog UI component. Verified successful submission (201) and duplicate submission handling (409) against the backend. Frontend lint, typecheck and production build passed.
+================================================
+================================================
+Date: 2026-12-09
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-09, GEN-17
+Prompt:
+yes go ahead and also make develop the default and no one can directly commit to develop (continuing the one-PR-at-a-time review: "do it as if its not done")
+How the output was used:
+Claude reviewed Emad's report button PR (#299) as the reviewing leader. Emad's request, validation and login redirect were kept. Claude checked it against the backend (POST /api/reports: 404 for content the reporter cannot see, 409 for a second report) and tested it in the browser on a temporary page (not committed) against a private TEST itinerary owned by a TEST account: empty and spaces-only reason, a sent report, a second report, a missing item, logged out (link to login and back), phone and dark mode. Changes: the new Dialog component was stock shadcn, so it now matches the Wayfare confirm dialog (paper ticket, livery cap, slot scrim, Switzer title instead of Panchang, same timing, phone layout); after the dialog closed, keyboard focus fell to the top of the page, so the Report button is now the DialogTrigger and focus returns to it; after "already reported" or "not found" the dialog closes, since nothing is left to do, while other errors keep it open so the reason can be sent again. The TEST report and the temporary page were deleted. DESIGN.md documents the Dialog. Note: no page uses the button yet; the blog, comment, review and itinerary pages are still to be built.
+================================================
