@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { KeyRound } from "lucide-react";
 
 import { PageHeader } from "@/components/common/page-header";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { ROLE_LABELS } from "@/lib/auth/roles";
 import { requireUser } from "@/lib/auth/session";
 
@@ -37,7 +40,21 @@ export default async function ProfilePage() {
 
   return (
     <>
-      <PageHeader title="Profile" description="Your account details." />
+      <PageHeader
+        title="Profile"
+        description="Your account details."
+        // Same width as the cards below, so the button lines up with them.
+        className="max-w-3xl"
+        actions={
+          // ACC-08: the way in to changing your password.
+          <Button asChild variant="outline">
+            <Link href="/account/password">
+              <KeyRound />
+              Change password
+            </Link>
+          </Button>
+        }
+      />
       <div className="grid max-w-3xl gap-6">
         {/* A frequent-flyer style member card. */}
         <div className="relative overflow-hidden rounded-[22px] bg-chrome text-chrome-foreground shadow-[0_24px_40px_-30px_color-mix(in_oklch,var(--shadow-ink),transparent_30%)]">
