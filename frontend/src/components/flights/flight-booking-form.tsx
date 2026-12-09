@@ -361,13 +361,22 @@ export function FlightBookingForm({
       </form>
 
       <aside className="lg:sticky lg:top-24">
-        <Card>
-          <CardHeader>
-            <CardTitle>Your trip</CardTitle>
-            <CardDescription>
+        {/* The trip summary is the ticket's stub: teal header, perforation,
+            and the one mustard action once the price is known. */}
+        <Card className="gap-5 overflow-hidden pt-0">
+          <div className="bg-chrome px-6 py-4 text-chrome-foreground">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-80">
+              Your trip
+            </p>
+            <p className="mt-1 font-heading text-xl font-extrabold">
+              {flights.map((f) => f.from.code).join(" · ")}
+              {" → "}
+              {flights[flights.length - 1].to.code}
+            </p>
+            <p className="text-sm font-semibold opacity-80">
               {cabin} · {passengerSummary(counts)}
-            </CardDescription>
-          </CardHeader>
+            </p>
+          </div>
           <CardContent className="grid gap-4">
             {flights.map((f, i) => (
               <div key={f._id} className="text-sm">
@@ -396,6 +405,7 @@ export function FlightBookingForm({
                 <Row label="Total" value={money(quote.price.total)} strong />
                 <Button
                   size="lg"
+                  variant="accent"
                   className="mt-2"
                   onClick={onHold}
                   disabled={!!pending}
@@ -436,10 +446,18 @@ function Row({
 }) {
   return (
     <div
-      className={`flex justify-between ${strong ? "text-base font-semibold" : ""}`}
+      className={`flex justify-between ${strong ? "text-base font-bold" : ""}`}
     >
       <span>{label}</span>
-      <span className="tabular-nums">{value}</span>
+      <span
+        className={
+          strong
+            ? "font-heading text-lg tabular-nums"
+            : "font-mono tabular-nums"
+        }
+      >
+        {value}
+      </span>
     </div>
   );
 }

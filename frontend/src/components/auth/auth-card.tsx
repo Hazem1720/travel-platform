@@ -1,13 +1,9 @@
 import { FadeIn } from "@/components/motion";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 
+/**
+ * The card for login, sign-up and password pages, drawn as a paper ticket:
+ * livery cap, a wide headline and a perforated footer.
+ */
 export function AuthCard({
   title,
   description,
@@ -21,18 +17,23 @@ export function AuthCard({
 }) {
   return (
     <FadeIn className="w-full">
-      <Card className="shadow-lg">
-        <CardHeader className="text-center">
-          <CardTitle className="text-2xl">{title}</CardTitle>
-          {description && <CardDescription>{description}</CardDescription>}
-        </CardHeader>
-        <CardContent>{children}</CardContent>
+      <div className="relative overflow-hidden rounded-[22px] border bg-card text-card-foreground shadow-[0_30px_50px_-34px_color-mix(in_oklch,var(--shadow-ink),transparent_35%)]">
+        <div aria-hidden className="h-2.5 livery-band" />
+        <div className="px-6 pt-7 pb-6 sm:px-8">
+          <h1 className="text-[1.6rem] leading-tight font-extrabold">
+            {title}
+          </h1>
+          {description && (
+            <p className="mt-2 text-muted-foreground">{description}</p>
+          )}
+          <div className="mt-7">{children}</div>
+        </div>
         {footer && (
-          <CardFooter className="justify-center text-sm text-muted-foreground">
+          <div className="border-t-2 border-dashed px-6 py-4 text-center text-sm text-muted-foreground sm:px-8">
             {footer}
-          </CardFooter>
+          </div>
         )}
-      </Card>
+      </div>
     </FadeIn>
   );
 }

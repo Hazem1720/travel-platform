@@ -34,12 +34,14 @@ export function Pagination({
             <ChevronLeft /> Previous
           </Link>
         ) : (
-          <span>
+          // Icon and text straight in the button, so they sit side by side.
+          <>
             <ChevronLeft /> Previous
-          </span>
+          </>
         )}
       </Button>
-      <span className="text-sm text-muted-foreground">
+      {/* Mono with tabular figures so the count does not jitter (The Departures Board Rule). */}
+      <span className="font-mono text-[13px] font-semibold text-muted-foreground tabular-nums">
         Page {page} of {totalPages}
       </span>
       <Button variant="outline" size="sm" asChild={hasNext} disabled={!hasNext}>
@@ -48,9 +50,9 @@ export function Pagination({
             Next <ChevronRight />
           </Link>
         ) : (
-          <span>
+          <>
             Next <ChevronRight />
-          </span>
+          </>
         )}
       </Button>
     </nav>

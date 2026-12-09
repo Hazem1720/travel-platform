@@ -20,6 +20,7 @@ export default function Error({
 
   return (
     <EmptyState
+      livery
       icon={AlertTriangle}
       title="Something went wrong"
       description="We could not load this page. Please try again in a moment."
