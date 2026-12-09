@@ -95,8 +95,11 @@ function LiveryStripes() {
 export default function HomePage() {
   const codes = DESTINATIONS.map((d) => d.code);
   return (
-    // Full-bleed bands, edge to edge between the header and footer.
-    <div className="mx-[calc(50%-50vw)] -mt-10 -mb-10">
+    // Full-bleed bands, edge to edge between the header and footer. cqw is
+    // the site layout's width without the scrollbar (vw would include it).
+    // overflow-x-clip: entrances that start off to the side (FadeIn from
+    // "right") must not widen the page before they play.
+    <div className="mx-[calc(50%-50cqw)] -mt-10 -mb-10 overflow-x-clip">
       <section
         aria-labelledby="hero-title"
         className="relative overflow-hidden bg-chrome pt-8 pb-14 text-chrome-foreground sm:pt-14 sm:pb-20"
@@ -185,7 +188,10 @@ export default function HomePage() {
               </Link>
             </Button>
           </div>
-          <FadeIn inView from="right" className="lg:-mr-16">
+          {/* Leans into the right margin: half the page padding until 2xl,
+              where the margin is wide enough for 64px. A fixed 64px ran
+              past the page edge below about 1350px. */}
+          <FadeIn inView from="right" className="lg:-mr-4 2xl:-mr-16">
             <PlannerDemo />
             <p className="mt-3 text-right text-xs font-semibold text-muted-foreground">
               Illustration with sample trips and prices.

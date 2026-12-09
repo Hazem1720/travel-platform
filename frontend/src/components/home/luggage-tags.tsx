@@ -37,7 +37,7 @@ export function LuggageTags() {
   return (
     <ul
       aria-label="Destinations"
-      className="-mx-4 flex snap-x [scrollbar-width:none] gap-5 overflow-x-auto px-4 pt-4 pb-10 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-x-8 lg:gap-y-4 lg:overflow-visible lg:px-0 lg:pb-0"
+      className="-mx-4 flex snap-x scroll-px-4 [scrollbar-width:none] gap-5 overflow-x-auto px-4 pt-4 pb-10 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-x-8 lg:gap-y-4 lg:overflow-visible lg:px-0 lg:pb-0"
     >
       {DESTINATIONS.map((d, i) => (
         <li key={d.code} className="shrink-0 snap-start lg:shrink">
