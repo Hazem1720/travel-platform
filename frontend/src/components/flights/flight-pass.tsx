@@ -40,7 +40,7 @@ export function FlightPass({
   return (
     <div
       className={cn(
-        "grid drop-shadow-[0_24px_30px_color-mix(in_oklch,var(--foreground),transparent_84%)]",
+        "grid drop-shadow-[0_24px_30px_color-mix(in_oklch,var(--shadow-ink),transparent_84%)]",
         stub && "lg:grid-cols-[minmax(0,1fr)_260px]",
         className,
       )}

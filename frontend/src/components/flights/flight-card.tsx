@@ -45,7 +45,7 @@ export function FlightCard({
   const shift = dayShift(flight.departure.local, flight.arrival.local);
 
   return (
-    <Card className="gap-0 overflow-hidden rounded-[22px] border-transparent py-0 shadow-[0_18px_30px_-26px_color-mix(in_oklch,var(--foreground),transparent_35%)] transition-[translate,box-shadow] duration-500 hover:-translate-y-0.5">
+    <Card className="gap-0 overflow-hidden rounded-[22px] border-transparent py-0 shadow-[0_18px_30px_-26px_color-mix(in_oklch,var(--shadow-ink),transparent_35%)] transition-[translate,box-shadow] duration-500 hover:-translate-y-0.5">
       <CardContent className="grid p-0 md:grid-cols-[1.1fr_1.4fr]">
         <div className="relative space-y-4 p-5 pt-7 md:ticket-notch md:[--notch-x:100%]">
           <div

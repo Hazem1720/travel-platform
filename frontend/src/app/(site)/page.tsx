@@ -217,7 +217,7 @@ export default function HomePage() {
               <StaggerItem key={t.title}>
                 <Link
                   href="/itineraries"
-                  className="group grid h-full grid-rows-[auto_1fr_auto] overflow-hidden rounded-[20px] border bg-card text-card-foreground transition-[translate,rotate,box-shadow] duration-500 outline-none hover:-translate-y-1.5 hover:-rotate-1 hover:shadow-[0_30px_50px_-28px_color-mix(in_oklch,var(--foreground),transparent_45%)] focus-visible:ring-2 focus-visible:ring-ring"
+                  className="group grid h-full grid-rows-[auto_1fr_auto] overflow-hidden rounded-[20px] border bg-card text-card-foreground transition-[translate,rotate,box-shadow] duration-500 outline-none hover:-translate-y-1.5 hover:-rotate-1 hover:shadow-[0_30px_50px_-28px_color-mix(in_oklch,var(--shadow-ink),transparent_45%)] focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span
                     className={`flex items-center justify-between px-5 py-4 ${t.band}`}
