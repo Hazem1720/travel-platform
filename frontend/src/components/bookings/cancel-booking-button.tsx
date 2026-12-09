@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Loader2, XCircle } from "lucide-react";
 import { toast } from "sonner";
 
+import { refreshUnreadCount } from "@/components/notifications/unread-count";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   AlertDialog,
@@ -24,8 +25,7 @@ import type { Schema } from "@/lib/api/types";
 import { money } from "@/lib/flights/format";
 
 type Quote =
-  | Schema<"FlightCancellationQuoteDto">
-  | Schema<"HotelCancellationQuoteDto">;
+  Schema<"FlightCancellationQuoteDto"> | Schema<"HotelCancellationQuoteDto">;
 
 /**
  * FLT-26 / HTL-21 / PAY-03: shows the refund the provider's tiers give right
@@ -35,9 +35,12 @@ type Quote =
 export function CancelBookingButton({
   type,
   bookingId,
+  compact = false,
 }: {
   type: "flight" | "hotel";
   bookingId: string;
+  /** A small "Cancel" for a list row instead of the full-size button. */
+  compact?: boolean;
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -92,6 +95,8 @@ export function CancelBookingButton({
       );
       setOpen(false);
       router.refresh();
+      // The backend sent a "booking cancelled" notification (GEN-01).
+      void refreshUnreadCount();
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
         // The refund changed (e.g. a day passed): show the new one.
@@ -122,8 +127,16 @@ export function CancelBookingButton({
       }}
     >
       <AlertDialogTrigger asChild>
-        <Button variant="outline" className="text-destructive">
-          <XCircle /> Cancel {type === "flight" ? "booking" : "reservation"}
+        <Button
+          variant="outline"
+          size={compact ? "sm" : "default"}
+          className="text-destructive"
+        >
+          <XCircle /> Cancel{" "}
+          {/* Compact rows show "Cancel"; screen readers still hear what. */}
+          <span className={compact ? "sr-only" : undefined}>
+            {type === "flight" ? "booking" : "reservation"}
+          </span>
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
@@ -138,7 +151,7 @@ export function CancelBookingButton({
                   <AlertDescription>{error}</AlertDescription>
                 </Alert>
               ) : !quote ? (
-                <Skeleton className="h-16 w-full" />
+                <Skeleton className="h-20 w-full rounded-xl" />
               ) : (
                 <>
                   <p>
@@ -146,19 +159,20 @@ export function CancelBookingButton({
                       ? "The whole booking is cancelled (both flights of a round trip) and the seats are released."
                       : "The whole reservation is cancelled and all its rooms are released."}
                   </p>
-                  <div className="grid gap-1 rounded-lg border p-3 text-foreground">
-                    <div className="flex justify-between">
+                  {/* A small receipt: dashed edge, mono figures (Departures Board Rule). */}
+                  <div className="grid gap-2 rounded-xl border border-dashed p-4 text-foreground">
+                    <div className="flex justify-between gap-4">
                       <span>You paid</span>
-                      <span className="tabular-nums">
+                      <span className="font-mono tabular-nums">
                         {money(quote.totalAmount)}
                       </span>
                     </div>
-                    <div className="flex justify-between font-semibold">
+                    <div className="flex justify-between gap-4 font-semibold">
                       <span>
                         Refund ({quote.refundPercent}%, {days} day
                         {days === 1 ? "" : "s"} before {when})
                       </span>
-                      <span className="tabular-nums">
+                      <span className="font-mono tabular-nums">
                         {money(quote.refundAmount)}
                       </span>
                     </div>
