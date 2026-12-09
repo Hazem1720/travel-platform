@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wayfare · Pick a direction</title>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&f[]=satoshi@400,500,700&f[]=cabinet-grotesk@800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Young+Serif&display=swap" rel="stylesheet" />
+<style>
+:root { --ink: oklch(0.18 0.012 260); --ink-2: oklch(0.42 0.015 260); --ground: oklch(0.975 0.004 260); --rule: oklch(0.88 0.008 260); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.6 "Satoshi", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap { width: min(1240px, 100% - 48px); margin: 0 auto; padding: 72px 0 96px; }
+h1 { font: 600 clamp(2.4rem, 5vw, 4rem)/1 "Clash Display", sans-serif; letter-spacing: -0.02em; margin: 0 0 14px; }
+.intro { color: var(--ink-2); max-width: 58ch; margin: 0 0 48px; }
+.grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
+.opt { grid-column: span 2; }
+.opt.wide { grid-column: span 3; }
+.pp { background: oklch(0.3 0.075 160); }
+.pp .spread { display: grid; grid-template-columns: 1fr 1fr; width: 80%; height: 76%; border-radius: 10px; overflow: hidden; }
+.pp .spread span { background: oklch(0.968 0.018 175); position: relative; }
+.pp .spread span + span { background: oklch(0.955 0.022 345); display: grid; place-items: center; }
+.pp .spread b { font: 400 30px/1 'Young Serif', serif; position: absolute; left: 18px; top: 22px; color: oklch(0.22 0.03 250); }
+.pp .spread svg { width: 64%; }
+.il { background: linear-gradient(180deg, oklch(0.72 0.1 245), oklch(0.9 0.07 60)); }
+.il .row { display: flex; gap: 10px; align-items: end; }
+.il .row svg { width: 120px; }
+.il .row svg:nth-child(2) { width: 160px; margin-bottom: 30px; }
+.opt { display: grid; grid-template-rows: 260px auto; border-radius: 24px; overflow: hidden; background: white; border: 1px solid var(--rule); text-decoration: none; transition: transform 500ms cubic-bezier(0.16,1,0.3,1), box-shadow 400ms; }
+.opt:hover { transform: translateY(-8px); box-shadow: 0 40px 60px -30px oklch(0.2 0.05 260 / 0.45); }
+.opt:focus-visible { outline: 3px solid oklch(0.52 0.19 258); outline-offset: 4px; }
+.face { position: relative; display: grid; place-items: center; overflow: hidden; }
+.body { padding: 22px 24px 26px; display: grid; gap: 8px; }
+.body h2 { margin: 0; font: 700 22px/1.2 "Satoshi", sans-serif; }
+.body p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+.chips { display: flex; gap: 6px; margin-top: 6px; }
+.chips i { width: 22px; height: 22px; border-radius: 50%; display: block; border: 1px solid oklch(0 0 0 / 0.08); }
+.meta { font-size: 13.5px; color: var(--ink-2); margin-top: 4px; }
+/* faces */
+.nf { background: radial-gradient(120% 70% at 50% 120%, oklch(0.24 0.06 265) 55%, transparent 56%), radial-gradient(130% 90% at 85% 100%, oklch(0.7 0.16 45 / 0.5), transparent 60%), linear-gradient(180deg, oklch(0.11 0.03 268), oklch(0.2 0.07 290)); color: oklch(0.96 0.012 262); }
+.nf b { font: 600 44px/0.95 "Clash Display"; letter-spacing: -0.02em; text-align: center; }
+.nf b em { font-style: normal; color: oklch(0.84 0.15 76); }
+.nf::after { content: ""; position: absolute; left: 0; right: 0; bottom: 70px; height: 1px; }
+.bp { background: oklch(0.47 0.2 264); }
+.bp .pass { display: grid; grid-template-columns: 1fr 70px; width: 78%; height: 110px; border-radius: 14px; overflow: hidden; }
+.bp .pass span { background: oklch(0.985 0.005 255); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font: 800 38px "Cabinet Grotesk"; color: oklch(0.24 0.11 266); letter-spacing: -0.03em; }
+.bp .pass i { background: oklch(0.92 0.16 102); border-left: 2.5px dashed oklch(0.5 0.06 100 / 0.5); }
+.mt { background: white; }
+.mt svg { width: 100%; height: 100%; }
+.badge { display: inline-block; font: 700 12px/1 "Satoshi"; padding: 6px 9px; border-radius: 999px; background: var(--ink); color: white; justify-self: start; }
+@media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .opt, .opt.wide { grid-column: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Wayfare: design directions</h1>
+  <p class="intro">Each one is a full homepage plus a working flight results screen (search, sort, filter, select). Open each one, try a search, and pick the one you want built into the app.</p>
+  <div class="grid">
+    <a class="opt" href="night-flight.html">
+      <div class="face nf"><b>Plan the trip.<br /><em>Share it.</em></b></div>
+      <div class="body"><span class="badge">Dark</span><h2>Night Flight</h2><p>Your route drawn over Earth at night with city lights, a plane flying the arc, and live local clocks in airplane windows.</p>
+        <div class="chips"><i style="background:oklch(0.12 0.035 268)"></i><i style="background:oklch(0.84 0.15 76)"></i><i style="background:oklch(0.66 0.19 350)"></i><i style="background:oklch(0.82 0.11 215)"></i></div>
+        <p class="meta">Clash Display · Satoshi · JetBrains Mono</p></div>
+    </a>
+    <a class="opt" href="boarding-pass.html">
+      <div class="face bp"><div class="pass"><span>CAI <small style="flex:1;margin:0 12px;border-top:3px dotted oklch(0.47 0.2 264)"></small> CDG</span><i></i></div></div>
+      <div class="body"><h2>Boarding Pass</h2><p>Bold cobalt. The search form is a boarding pass that prints in and tears its stub when you search. Destinations hang as luggage tags.</p>
+        <div class="chips"><i style="background:oklch(0.47 0.2 264)"></i><i style="background:oklch(0.92 0.16 102)"></i><i style="background:oklch(0.68 0.18 32)"></i><i style="background:oklch(0.8 0.12 168)"></i></div>
+        <p class="meta">Cabinet Grotesk · General Sans · Azeret Mono</p></div>
+    </a>
+    <a class="opt" href="metro.html">
+      <div class="face mt"><svg viewBox="0 0 400 260" aria-hidden="true"><g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 70 H120 L170 120 V200 H380" stroke="oklch(0.6 0.16 150)" opacity=".5"/><path d="M40 230 H200 L250 180 V60 H380" stroke="oklch(0.84 0.17 88)" opacity=".5"/><path d="M20 170 H90 L160 100 L200 140 H260 L320 80 H380" stroke="oklch(0.6 0.22 27)"/></g><g fill="white" stroke="oklch(0.17 0.012 260)" stroke-width="4"><circle cx="20" cy="170" r="9"/><circle cx="160" cy="100" r="9"/><circle cx="260" cy="140" r="9"/><circle cx="380" cy="80" r="9"/></g></svg></div>
+      <div class="body"><h2>Metro Line</h2><p>Bright and clear. Flights, hotels, itineraries and stories are coloured lines and the cities are stations. Your route lights up on the map.</p>
+        <div class="chips"><i style="background:oklch(0.6 0.22 27)"></i><i style="background:oklch(0.6 0.16 150)"></i><i style="background:oklch(0.84 0.17 88)"></i><i style="background:oklch(0.52 0.19 258)"></i></div>
+        <p class="meta">Bricolage Grotesque · Onest · Martian Mono</p></div>
+    </a>
+    <a class="opt wide" href="passport.html">
+      <div class="face pp" data-face="pp"><div class="spread"><span><b>Plan the trip.</b></span><span data-stamp></span></div></div>
+      <div class="body"><span class="badge">New</span><h2>Passport</h2><p>The homepage is an open passport. The cover swings open, cities are hand-inked stamps you collect, and pressing the rubber stamp clears your search before the page turns.</p>
+        <div class="chips"><i style="background:oklch(0.3 0.075 160)"></i><i style="background:oklch(0.82 0.11 85)"></i><i style="background:oklch(0.47 0.17 295)"></i><i style="background:oklch(0.53 0.2 25)"></i></div>
+        <p class="meta">Young Serif · Hanken Grotesk · Courier Prime · Big Shoulders</p></div>
+    </a>
+    <a class="opt wide" href="islands.html">
+      <div class="face il" data-face="il"><div class="row" data-isles></div></div>
+      <div class="body"><span class="badge">New</span><h2>Floating Islands</h2><p>Each city is a floating island with its landmark. Tap one and a plane flies the route. Scrolling moves the sky from day to sunset to a starry night.</p>
+        <div class="chips"><i style="background:oklch(0.72 0.1 245)"></i><i style="background:oklch(0.73 0.17 50)"></i><i style="background:oklch(0.74 0.16 140)"></i><i style="background:oklch(0.26 0.07 262)"></i></div>
+        <p class="meta">Unbounded · Manrope</p></div>
+    </a>
+    <a class="opt" href="bp-midnight.html">
+      <div class="face" style="display:grid;place-items:center;background:oklch(0.17 0.04 266)"><div style="display:grid;grid-template-columns:1fr 64px;width:78%;height:104px;border-radius:14px;overflow:hidden"><span style="background:oklch(0.255 0.045 266);display:flex;align-items:center;padding:0 18px;font:800 34px Cabinet Grotesk,sans-serif;color:oklch(0.92 0.16 102);letter-spacing:-0.03em">CAI · CDG</span><i style="background:oklch(0.92 0.16 102)"></i></div></div>
+      <div class="body"><span class="badge">Boarding Pass variation</span><h2>Midnight Gate</h2><p>The boarding pass at a night gate: midnight navy, a lemon stub, and city codes that riffle like an airport departure board when you change them.</p>
+        <div class="chips"><i style="background:oklch(0.17 0.04 266)"></i><i style="background:oklch(0.92 0.16 102)"></i><i style="background:oklch(0.68 0.18 32)"></i><i style="background:oklch(0.72 0.11 240)"></i></div>
+        <p class="meta">Cabinet Grotesk · General Sans · Azeret Mono</p></div>
+    </a>
+    <a class="opt" href="bp-jetset.html">
+      <div class="face" style="display:grid;place-items:center;background:linear-gradient(170deg,oklch(0.42 0.08 205) 55%,oklch(0.72 0.17 52) 55% 62%,oklch(0.84 0.15 85) 62% 69%,oklch(0.6 0.19 32) 69% 76%,oklch(0.42 0.08 205) 76%)"><div style="display:grid;grid-template-columns:1fr 64px;width:78%;height:104px;border-radius:14px;overflow:hidden"><span style="background:oklch(0.985 0.004 95);display:flex;align-items:center;padding:0 18px;font:800 34px Cabinet Grotesk,sans-serif;color:oklch(0.24 0.05 215);letter-spacing:-0.03em">CAI · CDG</span><i style="background:oklch(0.84 0.15 85)"></i></div></div>
+      <div class="body"><span class="badge">Boarding Pass variation</span><h2>Jet Set</h2><p>A 1970s airline livery: deep teal, three tangerine, mustard and red stripes that sweep in, and a wide retro display face.</p>
+        <div class="chips"><i style="background:oklch(0.42 0.08 205)"></i><i style="background:oklch(0.72 0.17 52)"></i><i style="background:oklch(0.84 0.15 85)"></i><i style="background:oklch(0.6 0.19 32)"></i></div>
+        <p class="meta">Panchang · Switzer · Azeret Mono</p></div>
+    </a>
+    <a class="opt" href="bp-wallet.html">
+      <div class="face" style="display:grid;place-items:center;background:oklch(0.955 0.008 260)"><div style="display:grid;grid-template-columns:1fr 64px;width:78%;height:104px;border-radius:14px;overflow:hidden"><span style="background:white;display:flex;align-items:center;padding:0 18px;font:800 34px Cabinet Grotesk,sans-serif;color:oklch(0.24 0.11 266);letter-spacing:-0.03em">CAI · CDG</span><i style="background:oklch(0.82 0.13 165)"></i></div></div>
+      <div class="body"><span class="badge">Boarding Pass variation</span><h2>Wallet</h2><p>Calm and light. Your search pass sits on top of the trip's other passes, like a phone wallet; hover the stack and it fans open.</p>
+        <div class="chips"><i style="background:oklch(0.955 0.008 260)"></i><i style="background:oklch(0.47 0.2 264)"></i><i style="background:oklch(0.68 0.18 32)"></i><i style="background:oklch(0.82 0.13 165)"></i></div>
+        <p class="meta">Cabinet Grotesk · Satoshi · Azeret Mono</p></div>
+    </a>
+  </div>
+</div>
+<script type="module">
+import { LANDMARKS } from "./shared/landmarks.js";
+const l = LANDMARKS.CDG;
+document.querySelector("[data-stamp]").innerHTML = `<svg viewBox="0 0 100 100" style="color:oklch(0.47 0.17 295)" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="50" cy="50" r="46" stroke-width="3"/><circle cx="50" cy="50" r="40" stroke-width="1"/><g transform="translate(25 20) scale(.5)" stroke-width="4"><path d="${l.sil}"/><path d="${l.det}"/></g><text x="50" y="84" text-anchor="middle" fill="currentColor" stroke="none" font-size="11" font-weight="800" font-family="sans-serif">PARIS</text></svg>`;
+const isle = (c, col, top) => { const m = LANDMARKS[c]; return `<svg viewBox="0 0 240 240"><path d="M14 130 L60 190 L120 236 L180 190 L226 130 Z" fill="oklch(0.5 0.08 42)"/><ellipse cx="120" cy="127" rx="108" ry="21" fill="${top}"/><g transform="translate(72 34) scale(.96)" fill="${col}"><path d="${m.sil}" fill-rule="${m.rule}"/></g></svg>`; };
+document.querySelector("[data-isles]").innerHTML = isle("LHR", "oklch(0.7 0.1 70)", "oklch(0.74 0.16 140)") + isle("CAI", "oklch(0.78 0.1 78)", "oklch(0.86 0.09 80)") + isle("HND", "oklch(0.6 0.2 30)", "oklch(0.74 0.16 140)");
+</script>
+</body>
+</html>

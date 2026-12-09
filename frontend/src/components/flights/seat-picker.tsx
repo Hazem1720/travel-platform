@@ -136,7 +136,7 @@ export function SeatPicker({ bookingId }: { bookingId: string }) {
                 </NativeSelect>
               </div>
 
-              <div className="max-h-96 overflow-auto rounded-lg border p-3">
+              <div className="max-h-96 overflow-auto rounded-xl border border-dashed p-3">
                 <div className="mx-auto grid w-fit gap-1.5">
                   {[...rows.entries()].map(([row, seats]) => (
                     <div key={row} className="flex items-center gap-1.5">

@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wayfare · Night Flight</title>
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<link rel="stylesheet" href="shared/planner.css" />
+<style>
+:root {
+  --night-0: oklch(0.12 0.035 268);
+  --night-1: oklch(0.16 0.045 270);
+  --night-2: oklch(0.205 0.05 272);
+  --night-3: oklch(0.26 0.055 274);
+  --night-4: oklch(0.32 0.055 276);
+  --line: oklch(0.42 0.05 276 / 0.45);
+  --moon: oklch(0.96 0.012 262);
+  --haze: oklch(0.8 0.03 266);
+  --dim: oklch(0.68 0.035 268);
+  --amber: oklch(0.84 0.15 76);
+  --amber-hi: oklch(0.89 0.13 82);
+  --amber-ink: oklch(0.22 0.05 60);
+  --dusk: oklch(0.66 0.19 350);
+  --ember: oklch(0.74 0.16 45);
+  --port: oklch(0.68 0.2 25);
+  --starboard: oklch(0.8 0.16 158);
+  --atmo: oklch(0.82 0.11 215);
+  --display: "Clash Display", "Satoshi", sans-serif;
+  --body: "Satoshi", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --wrap: min(1220px, 100% - 48px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-color: var(--night-4) var(--night-0); }
+body { margin: 0; background: var(--night-0); color: var(--moon); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--amber); color: var(--amber-ink); }
+a { color: inherit; text-underline-offset: 0.2em; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: var(--wrap); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- sky canvas ---------- */
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+.city-labels { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.city-label {
+  position: absolute; left: 0; top: 0; display: flex; gap: 8px; align-items: baseline;
+  font: 500 12px/1 var(--mono); color: var(--haze); white-space: nowrap;
+  transform: translate(-50%, 14px); transition: opacity 600ms, color 300ms;
+}
+.city-label b { font-weight: 600; color: var(--moon); letter-spacing: 0.04em; }
+.city-label.is-on b { color: var(--amber-hi); }
+.city-label time { color: var(--dim); }
+.city-label span { display: none; }
+.city-label.is-on span { display: inline; color: var(--moon); }
+.hero-plane { position: fixed; left: 0; top: 0; z-index: 2; font-size: 22px; color: var(--amber-hi); pointer-events: none; filter: drop-shadow(0 3px 4px oklch(0.05 0.02 270 / 0.8)); will-change: transform; }
+
+/* ---------- nav ---------- */
+.nav { position: fixed; inset: 0 0 auto; z-index: 30; transition: background 400ms, border-color 400ms; border-bottom: 1px solid transparent; }
+.nav.is-solid { background: oklch(0.12 0.035 268 / 0.92); border-color: var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 36px; height: 72px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 600 23px/1 var(--display); letter-spacing: -0.01em; text-decoration: none; }
+.brand .lights { display: inline-flex; gap: 4px; }
+.brand .lights i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+.brand .lights i:first-child { background: var(--port); }
+.brand .lights i:last-child { background: var(--starboard); animation: strobe 2.4s infinite; }
+@keyframes strobe { 0%, 86%, 100% { opacity: 1; } 90% { opacity: 0.2; } }
+.nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: 15.5px; }
+.nav-links a { text-decoration: none; color: var(--haze); transition: color 200ms; }
+.nav-links a:hover, .nav-links a[aria-current] { color: var(--moon); }
+.nav-end { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.chip-btn { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-weight: 500; font-size: 14.5px; color: var(--haze); cursor: pointer; text-decoration: none; transition: border-color 200ms, color 200ms, background 200ms; }
+.chip-btn:hover { color: var(--moon); border-color: var(--haze); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 700; font-size: 15.5px; text-decoration: none; transition: transform 200ms var(--ease-out), background 200ms, box-shadow 300ms; }
+.btn-amber { background: var(--amber); color: var(--amber-ink); box-shadow: 0 10px 24px -12px oklch(0.04 0.02 270 / 0.9); }
+.btn-amber:hover { background: var(--amber-hi); transform: translateY(-1px); box-shadow: 0 16px 30px -12px oklch(0.04 0.02 270 / 0.95); }
+.btn-amber:active { transform: translateY(1px); }
+.btn-ghost { background: var(--night-3); color: var(--moon); }
+.btn-ghost:hover { background: var(--night-4); }
+.nav .btn { height: 38px; font-size: 14.5px; padding: 0 16px; }
+
+/* ---------- hero ---------- */
+main, footer { position: relative; z-index: 3; }
+.hero { min-height: max(100svh, 760px); display: grid; align-content: start; padding-top: clamp(120px, 17vh, 180px); }
+.hero h1 {
+  font: 600 clamp(3.1rem, 7.4vw, 6rem)/0.98 var(--display); letter-spacing: -0.025em; margin: 0; max-width: 11ch;
+  text-wrap: balance;
+}
+.hero h1 .w { display: inline-block; }
+.hero h1 em { font-style: normal; color: var(--amber); }
+.hero-sub { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--haze); max-width: 40ch; margin: 22px 0 0; }
+.hero-top { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; }
+.clocks { display: grid; gap: 8px; text-align: right; font: 500 13px/1.3 var(--mono); color: var(--dim); }
+.clocks b { color: var(--moon); font-weight: 600; font-size: 22px; letter-spacing: -0.02em; display: block; }
+
+/* search console */
+.console { margin-top: clamp(36px, 6vh, 64px); }
+.trip-type { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: oklch(0.205 0.05 272 / 0.85); border: 1px solid var(--line); margin-bottom: 12px; }
+.trip-type label { position: relative; }
+.trip-type input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.trip-type span { display: block; padding: 7px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--haze); transition: background 250ms, color 250ms; }
+.trip-type input:checked + span { background: var(--moon); color: var(--night-0); }
+.trip-type input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 2px; }
+.search {
+  display: grid; grid-template-columns: 1.25fr auto 1.25fr 1fr 1fr 0.8fr 0.9fr auto; align-items: stretch;
+  background: var(--night-2); border: 1px solid var(--line); border-radius: 22px; padding: 8px;
+  box-shadow: 0 40px 80px -30px oklch(0.05 0.02 270 / 0.9), inset 0 1px 0 oklch(1 0 0 / 0.06);
+}
+.field { position: relative; display: grid; align-content: center; gap: 3px; padding: 12px 18px; border-radius: 15px; min-width: 0; transition: background 200ms; cursor: pointer; }
+.field + .field::before, .swap + .field::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 1px; background: var(--line); }
+.field:hover { background: var(--night-3); }
+.field:focus-within { background: var(--night-3); box-shadow: inset 0 0 0 1.5px var(--amber); }
+.field:focus-within::before, .field:hover::before { opacity: 0; }
+.field .lbl { font-size: 12.5px; font-weight: 500; color: var(--dim); display: flex; align-items: center; gap: 6px; }
+.field .lbl i { font-size: 14px; }
+.field .val { font-weight: 700; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+.field .val small { font: 500 12.5px var(--mono); color: var(--dim); margin-left: 6px; }
+.field select, .field input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.field input[type="date"] { position: static; opacity: 1; border: 0; background: transparent; padding: 0; font-weight: 700; font-size: 17px; color-scheme: dark; width: 100%; line-height: 1.3; }
+.field input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.8); cursor: pointer; }
+.field.is-off { opacity: 0.4; pointer-events: none; }
+.swap { align-self: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--night-1); display: grid; place-items: center; cursor: pointer; z-index: 2; margin-inline: -10px; transition: transform 500ms var(--ease-out), border-color 200ms; }
+.swap:hover { border-color: var(--amber); }
+.swap.spin { transform: rotate(180deg); }
+.search .btn { height: auto; min-height: 64px; border-radius: 15px; padding: 0 26px; font-size: 16.5px; }
+.search-note { margin: 12px 4px 0; font-size: 14px; color: var(--dim); display: flex; gap: 8px; align-items: center; }
+.search-note i { color: var(--amber); }
+.err { color: var(--port); }
+
+/* ---------- sections ---------- */
+section { position: relative; }
+.sec { padding: clamp(96px, 14vh, 160px) 0; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 40px; align-items: end; margin-bottom: 48px; }
+h2 { font: 600 clamp(2.3rem, 4.6vw, 4rem)/1.02 var(--display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.lede { color: var(--haze); font-size: 18px; margin: 0; max-width: 46ch; }
+.veil { background: linear-gradient(180deg, transparent, var(--night-0) 18%, var(--night-0) 82%, transparent); }
+
+/* portholes */
+.portholes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 24px; }
+.porthole { all: unset; cursor: pointer; display: grid; gap: 14px; text-align: left; }
+.porthole:focus-visible .bezel { outline: 2px solid var(--amber); outline-offset: 4px; }
+.bezel {
+  position: relative; aspect-ratio: 3 / 4; border-radius: 46% / 36%; padding: 14px;
+  background: linear-gradient(160deg, oklch(0.36 0.03 270), oklch(0.2 0.03 270));
+  box-shadow: inset 0 2px 1px oklch(1 0 0 / 0.12), inset 0 -10px 24px oklch(0 0 0 / 0.5), 0 30px 50px -24px oklch(0 0 0 / 0.9);
+}
+.pane { position: absolute; inset: 14px; border-radius: 44% / 34%; overflow: hidden; background: var(--sky, var(--night-1)); box-shadow: inset 0 0 0 3px oklch(0.1 0.02 270), inset 0 8px 20px oklch(0 0 0 / 0.45); }
+.pane .glow { position: absolute; inset: auto -20% -30% -20%; height: 70%; background: radial-gradient(closest-side, var(--sun, transparent), transparent); opacity: 0.9; }
+.pane .ground { position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(180deg, oklch(0.18 0.03 270 / 0.0), oklch(0.12 0.03 270 / 0.95)); }
+.pane .dots { position: absolute; inset: auto 0 6% 0; height: 22%; background-image: radial-gradient(circle, var(--lights, transparent) 0 1.2px, transparent 1.6px); background-size: 11px 9px; mask: linear-gradient(180deg, transparent, #000 60%); opacity: 0.9; }
+.pane .tm { position: absolute; left: 0; right: 0; top: 50%; text-align: center; font: 600 clamp(1.6rem, 2.6vw, 2.2rem)/1 var(--mono); letter-spacing: -0.03em; color: var(--tm, var(--moon)); text-shadow: 0 2px 12px oklch(0 0 0 / 0.35); font-variant-numeric: tabular-nums; }
+.pane .ph-sky { position: absolute; left: 0; right: 0; top: calc(50% + 2.5rem); text-align: center; font: 500 12px/1 var(--mono); color: var(--tm, var(--haze)); opacity: 0.8; }
+.shade { position: absolute; inset: 14px; border-radius: 44% / 34%; overflow: hidden; pointer-events: none; }
+.shade::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 100%; background: linear-gradient(180deg, oklch(0.88 0.01 260), oklch(0.78 0.012 260)); transform: translateY(-62%); transition: transform 700ms var(--ease-out); box-shadow: 0 6px 10px oklch(0 0 0 / 0.35); }
+.shade::after { content: ""; position: absolute; left: 50%; width: 34px; height: 6px; margin-left: -17px; border-radius: 3px; background: oklch(0.6 0.01 260); top: calc(38% - 12px); transition: transform 700ms var(--ease-out); }
+.porthole:hover .shade::before, .porthole:focus-visible .shade::before { transform: translateY(-100%); }
+.porthole:hover .shade::after, .porthole:focus-visible .shade::after { transform: translateY(-300%); opacity: 0; }
+.ph-meta { display: grid; gap: 2px; padding-inline: 6px; }
+.ph-meta b { font: 600 22px/1.15 var(--display); }
+.ph-meta span { font-size: 14.5px; color: var(--dim); }
+.ph-meta .code { font: 500 12.5px var(--mono); color: var(--amber); letter-spacing: 0.06em; }
+
+/* plan section */
+.plan { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 56px; align-items: center; }
+.plan-points { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 26px; }
+.plan-points li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; }
+.plan-points i { font-size: 24px; color: var(--amber); padding-top: 2px; }
+.plan-points b { display: block; font-weight: 700; font-size: 17.5px; }
+.plan-points span { color: var(--haze); font-size: 16px; }
+.planner-wrap {
+  --pl-bg: var(--night-1); --pl-surface: var(--night-2); --pl-raised: var(--night-3);
+  --pl-ink: var(--moon); --pl-ink-2: var(--haze); --pl-ink-3: var(--dim); --pl-line: oklch(0.42 0.05 276 / 0.4); --pl-fill: var(--night-3);
+  --pl-accent: var(--amber); --pl-accent-ink: var(--amber-ink);
+  --pl-flight: var(--atmo); --pl-hotel: var(--starboard); --pl-sight: var(--ember);
+  --pl-font: var(--body); --pl-mono: var(--mono); --pl-radius: 18px;
+  --pl-shadow: 0 50px 90px -30px oklch(0.03 0.02 270), 0 0 0 1px oklch(1 0 0 / 0.04);
+  --pl-lift: 0 24px 40px -12px oklch(0.02 0.02 270 / 0.95);
+  margin-right: calc((100vw - min(1220px, 100vw - 48px)) / -2 - 80px);
+}
+
+/* shared trips */
+.trips { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.trip { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto auto; gap: 24px; align-items: center; padding: 26px 8px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background 300ms, padding 400ms var(--ease-out); }
+.trip:hover { background: oklch(0.205 0.05 272 / 0.6); padding-inline: 20px; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font: 700 16px var(--body); color: var(--night-0); }
+.trip h3 { margin: 0; font: 600 clamp(1.3rem, 2.2vw, 1.75rem)/1.2 var(--display); }
+.trip p { margin: 4px 0 0; color: var(--dim); font-size: 15px; }
+.trip .stat { font: 500 14px/1.3 var(--mono); color: var(--haze); text-align: right; }
+.trip .stat b { display: block; color: var(--moon); font-size: 17px; font-weight: 600; }
+.trip .go { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background 300ms, color 300ms, transform 400ms var(--ease-out); }
+.trip:hover .go { background: var(--amber); color: var(--amber-ink); border-color: transparent; transform: rotate(-45deg); }
+.sample-note { font: 500 12.5px var(--mono); color: var(--dim); margin-top: 16px; }
+
+/* close */
+.close { text-align: center; padding-bottom: 120px; }
+.close h2 { font-size: clamp(3.2rem, 10vw, 6rem); }
+.ticker { height: 1.05em; overflow: hidden; display: inline-block; vertical-align: bottom; color: var(--amber); }
+.ticker span { display: block; }
+.close p { color: var(--haze); margin: 18px auto 34px; max-width: 44ch; }
+footer { border-top: 1px solid var(--line); background: var(--night-0); padding: 40px 0 56px; color: var(--dim); font-size: 14.5px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; }
+footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--moon); }
+
+/* ---------- results view ---------- */
+.results { display: none; min-height: 100svh; padding: 104px 0 80px; }
+body.view-results .results { display: block; }
+body.view-results .home { display: none; }
+.r-head { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-bottom: 28px; }
+.r-route { display: flex; align-items: center; gap: 18px; }
+.r-route .ap { display: grid; }
+.r-route .ap b { font: 600 clamp(2.4rem, 5vw, 3.6rem)/1 var(--display); letter-spacing: -0.02em; }
+.r-route .ap span { color: var(--dim); font-size: 14.5px; }
+.r-route .ap time { font: 500 13px var(--mono); color: var(--haze); }
+.r-arc { width: clamp(120px, 18vw, 240px); height: 70px; }
+.r-arc path.track { stroke: var(--line); }
+.r-arc path.lit { stroke: var(--amber); stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.4s var(--ease-out) 0.2s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.r-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--night-2); border: 1px solid var(--line); font-size: 14px; color: var(--haze); }
+.r-head .btn { margin-left: auto; height: 42px; }
+.r-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: start; }
+.filters { position: sticky; top: 96px; display: grid; gap: 26px; background: var(--night-1); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+.filters h2 { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--dim); letter-spacing: 0.02em; }
+.check { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; font-size: 15px; }
+.check input { appearance: none; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--dim); display: grid; place-items: center; margin: 0; cursor: pointer; transition: background 150ms, border-color 150ms; }
+.check input:checked { background: var(--amber); border-color: var(--amber); }
+.check input:checked::after { content: ""; width: 10px; height: 6px; border: 2px solid var(--amber-ink); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.check .n { margin-left: auto; font: 500 13px var(--mono); color: var(--dim); }
+.times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tchip { all: unset; cursor: pointer; display: grid; gap: 2px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); font-size: 13.5px; text-align: left; transition: background 200ms, border-color 200ms; }
+.tchip i { font-size: 18px; color: var(--dim); }
+.tchip small { font: 500 11.5px var(--mono); color: var(--dim); }
+.tchip[aria-pressed="true"] { background: var(--night-3); border-color: var(--amber); }
+.tchip[aria-pressed="true"] i { color: var(--amber); }
+.tchip:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.range { width: 100%; accent-color: var(--amber); }
+.range-val { display: flex; justify-content: space-between; font: 500 13px var(--mono); color: var(--haze); }
+.sorts { display: flex; gap: 6px; background: var(--night-1); border: 1px solid var(--line); border-radius: 16px; padding: 6px; margin-bottom: 16px; }
+.sort { all: unset; cursor: pointer; flex: 1; display: grid; gap: 2px; padding: 10px 14px; border-radius: 11px; transition: background 250ms; }
+.sort b { font-size: 15px; }
+.sort span { font: 500 13px var(--mono); color: var(--dim); }
+.sort[aria-pressed="true"] { background: var(--night-3); }
+.sort[aria-pressed="true"] span { color: var(--amber); }
+.sort:focus-visible { outline: 2px solid var(--amber); }
+.flist { display: grid; gap: 12px; }
+.flight {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr) 170px; align-items: center; gap: 24px;
+  background: var(--night-1); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px;
+  transition: border-color 250ms, background 250ms, transform 400ms var(--ease-out);
+}
+.flight:hover { border-color: oklch(0.6 0.06 276 / 0.6); background: oklch(0.18 0.048 271); }
+.flight.is-picked { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber), 0 24px 50px -24px oklch(0.03 0.02 270 / 0.95); }
+.carrier b { display: block; font-weight: 700; font-size: 16px; }
+.carrier span { font: 500 13px var(--mono); color: var(--dim); }
+.tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.tag { font: 600 11.5px/1 var(--body); padding: 5px 8px; border-radius: 6px; background: var(--night-3); color: var(--haze); }
+.tag.cheap { background: oklch(0.84 0.15 76 / 0.16); color: var(--amber-hi); }
+.tag.fast { background: oklch(0.8 0.16 158 / 0.14); color: var(--starboard); }
+.leg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; }
+.leg .t { display: grid; }
+.leg .t b { font: 600 26px/1 var(--mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.leg .t b sup { font-size: 12px; color: var(--ember); margin-left: 2px; letter-spacing: 0; }
+.leg .t span { font: 500 13px var(--mono); color: var(--dim); margin-top: 6px; }
+.leg .t.arr { text-align: right; }
+.path { display: grid; gap: 6px; text-align: center; font-size: 13.5px; color: var(--haze); }
+.path .line { position: relative; height: 14px; }
+.path .line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px dashed var(--night-4); }
+.path .line .dep, .path .line .arrv { position: absolute; top: 50%; width: 8px; height: 8px; border-radius: 50%; translate: 0 -50%; }
+.path .line .dep { left: 0; background: var(--port); }
+.path .line .arrv { right: 0; background: var(--starboard); }
+.path .line .stop { position: absolute; top: 50%; left: 50%; translate: -50% -50%; padding: 1px 6px; border-radius: 6px; background: var(--night-1); border: 1px solid var(--dim); font: 600 10.5px/1.4 var(--mono); color: var(--haze); }
+.path .line .plane { position: absolute; top: 50%; left: 0; translate: -50% -50%; rotate: 90deg; color: var(--amber); font-size: 15px; transition: left 1.1s var(--ease-out); }
+.flight:hover .path .line .plane { left: 100%; }
+.path small { color: var(--dim); font-size: 13px; }
+.buy { display: grid; gap: 8px; justify-items: end; text-align: right; }
+.price { font: 600 28px/1 var(--display); }
+.buy .seats { font-size: 13px; color: var(--ember); }
+.buy .btn { height: 42px; width: 100%; }
+.flight.is-picked .buy .btn { background: var(--moon); }
+.r-note { color: var(--dim); font-size: 14px; display: flex; gap: 8px; align-items: center; margin: 18px 4px 0; }
+.skeleton { height: 112px; border-radius: 20px; background: linear-gradient(100deg, var(--night-1) 30%, var(--night-2) 50%, var(--night-1) 70%) 0 0 / 300% 100%; animation: shimmer 1.2s linear infinite; border: 1px solid var(--line); }
+@keyframes shimmer { to { background-position: -150% 0; } }
+.empty { text-align: center; padding: 56px 24px; border: 1px dashed var(--line); border-radius: 20px; color: var(--haze); }
+.empty i { font-size: 34px; color: var(--dim); }
+.empty b { display: block; font: 600 22px var(--display); color: var(--moon); margin: 10px 0 6px; }
+.toast { position: fixed; left: 50%; bottom: 28px; z-index: 50; translate: -50% calc(100% + 48px); display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 16px; background: var(--moon); color: var(--night-0); font-weight: 500; box-shadow: 0 20px 40px -10px oklch(0 0 0 / 0.6); transition: translate 500ms var(--ease-out); }
+.toast.is-on { translate: -50% 0; }
+.toast i { font-size: 20px; color: oklch(0.55 0.15 158); }
+.filters-toggle { display: none; }
+
+/* reveal */
+.rv { opacity: 1; }
+.js .rv { opacity: 0; translate: 0 26px; filter: blur(6px); transition: opacity 900ms var(--ease-out), translate 900ms var(--ease-out), filter 900ms var(--ease-out); transition-delay: var(--d, 0ms); }
+.js .rv.in { opacity: 1; translate: 0 0; filter: blur(0); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+  .search { grid-template-columns: 1fr auto 1fr; }
+  .search .f-dep, .search .f-ret { grid-column: span 1; }
+  .search .f-dep { grid-column: 1; } .search .f-ret { grid-column: 3; }
+  .search .f-pax { grid-column: 1; } .search .f-cab { grid-column: 3; }
+  .search .btn { grid-column: 1 / -1; min-height: 56px; margin-top: 6px; }
+  .search .field::before { display: none; }
+  .portholes { grid-template-columns: repeat(2, 1fr); }
+  .plan { grid-template-columns: 1fr; }
+  .planner-wrap { margin-right: 0; }
+  .r-grid { grid-template-columns: 1fr; }
+  .filters { position: static; display: none; }
+  .filters.is-open { display: grid; }
+  .filters-toggle { display: inline-flex; }
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .nav-links, .nav-end .chip-btn { display: none; }
+  .hero-top { grid-template-columns: 1fr; }
+  .clocks { display: none; }
+  .search { grid-template-columns: 1fr; padding: 6px; }
+  .search > * { grid-column: 1 !important; }
+  .swap { justify-self: end; margin: -26px 14px -26px 0; rotate: 90deg; }
+  .sec-head { grid-template-columns: 1fr; gap: 16px; }
+  .portholes { gap: 22px 14px; }
+  .trip { grid-template-columns: 44px minmax(0, 1fr); }
+  .trip .stat, .trip .go { display: none; }
+  .flight { grid-template-columns: 1fr; gap: 16px; }
+  .buy { grid-template-columns: 1fr auto; align-items: center; justify-items: start; }
+  .buy .btn { width: auto; }
+  .buy .seats { grid-row: 2; }
+  .sorts { overflow-x: auto; }
+  .sort { flex: none; }
+  .r-arc { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .js .rv { opacity: 1; translate: none; filter: none; }
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="city-labels" aria-hidden="true"></div>
+<i class="ph-fill ph-airplane hero-plane" aria-hidden="true"></i>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#" data-home><span class="lights" aria-hidden="true"><i></i><i></i></span>Wayfare</a>
+    <ul class="nav-links">
+      <li><a href="#" aria-current="page" data-home>Flights</a></li>
+      <li><a href="#">Hotels</a></li>
+      <li><a href="#plan">Itineraries</a></li>
+      <li><a href="#trips">Stories</a></li>
+    </ul>
+    <div class="nav-end">
+      <button class="chip-btn" type="button"><i class="ph ph-currency-circle-dollar" aria-hidden="true"></i>EGP</button>
+      <a class="chip-btn" href="#">Sign in</a>
+      <a class="btn btn-amber" href="#">Create account</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <h1 id="hero-title"><span class="w">Plan</span> <span class="w">the</span> <span class="w">trip.</span> <span class="w">Book</span> <span class="w">it.</span> <span class="w"><em>Share it.</em></span></h1>
+          <p class="hero-sub rv" style="--d:500ms">Flights, hotel rooms and a day-by-day plan with a budget in your own currency, all in one trip.</p>
+        </div>
+        <div class="clocks rv" style="--d:700ms" aria-live="off">
+          <div><b data-clock="from">--:--</b><span data-clock-name="from">Cairo</span>, now</div>
+          <div><b data-clock="to">--:--</b><span data-clock-name="to">Paris</span>, now</div>
+        </div>
+      </div>
+
+      <form class="console rv" style="--d:650ms" id="search" novalidate>
+        <fieldset class="trip-type" style="border:0">
+          <legend class="sr-only">Trip type</legend>
+          <label><input type="radio" name="type" value="round" checked /><span>Round trip</span></label>
+          <label><input type="radio" name="type" value="oneway" /><span>One way</span></label>
+        </fieldset>
+        <div class="search">
+          <label class="field f-from">
+            <span class="lbl"><i class="ph ph-airplane-takeoff" aria-hidden="true"></i>From</span>
+            <span class="val" data-show="from">Cairo<small>CAI</small></span>
+            <select name="from" aria-label="From"></select>
+          </label>
+          <button class="swap" type="button" aria-label="Swap origin and destination"><i class="ph ph-arrows-left-right" aria-hidden="true"></i></button>
+          <label class="field f-to">
+            <span class="lbl"><i class="ph ph-airplane-landing" aria-hidden="true"></i>To</span>
+            <span class="val" data-show="to">Paris<small>CDG</small></span>
+            <select name="to" aria-label="To"></select>
+          </label>
+          <label class="field f-dep">
+            <span class="lbl">Depart</span>
+            <input type="date" name="dep" value="2026-12-18" min="2026-12-09" />
+          </label>
+          <label class="field f-ret">
+            <span class="lbl">Return</span>
+            <input type="date" name="ret" value="2026-12-22" min="2026-12-09" />
+          </label>
+          <label class="field f-pax">
+            <span class="lbl">Travellers</span>
+            <span class="val" data-show="pax">1 adult</span>
+            <select name="pax" aria-label="Travellers">
+              <option value="1">1 adult</option><option value="2">2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option>
+            </select>
+          </label>
+          <label class="field f-cab">
+            <span class="lbl">Cabin</span>
+            <span class="val" data-show="cabin">Economy</span>
+            <select name="cabin" aria-label="Cabin">
+              <option>Economy</option><option>Premium economy</option><option>Business</option><option>First</option>
+            </select>
+          </label>
+          <button class="btn btn-amber" type="submit"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>Search flights</button>
+        </div>
+        <p class="search-note" role="status"><i class="ph-fill ph-clock" aria-hidden="true"></i><span>Times are shown in each airport's local time.</span></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec veil" aria-labelledby="windows-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="windows-title" class="rv">Eight cities, each on its own clock</h2>
+        <p class="lede rv" style="--d:120ms">Every time you see on Wayfare is local to the airport. Lift a shade to look out, pick a window to fly there.</p>
+      </div>
+      <div class="portholes"></div>
+    </div>
+  </section>
+
+  <section class="sec veil" id="plan" aria-labelledby="plan-title">
+    <div class="wrap plan">
+      <div>
+        <h2 id="plan-title" class="rv">Book it, and it's already in the plan</h2>
+        <ul class="plan-points">
+          <li class="rv" style="--d:100ms"><i class="ph ph-airplane-in-flight" aria-hidden="true"></i><div><b>Flights land on the right day</b><span>Departures and arrivals sit in the plan in local time, even across the date line.</span></div></li>
+          <li class="rv" style="--d:200ms"><i class="ph ph-bed" aria-hidden="true"></i><div><b>Rooms by the night</b><span>Pick the exact room for your dates and see the cancellation tier before you pay.</span></div></li>
+          <li class="rv" style="--d:300ms"><i class="ph ph-wallet" aria-hidden="true"></i><div><b>One budget, your currency</b><span>Every booking and place counts against the budget, converted to the currency you choose.</span></div></li>
+        </ul>
+      </div>
+      <div class="planner-wrap rv" style="--d:150ms" id="planner"></div>
+    </div>
+  </section>
+
+  <section class="sec veil" id="trips" aria-labelledby="trips-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="trips-title" class="rv">Trips people shared</h2>
+        <p class="lede rv" style="--d:120ms">Open a shared itinerary, copy it into your own account and change anything.</p>
+      </div>
+      <ul class="trips"></ul>
+      <p class="sample-note">Sample trips for this preview.</p>
+    </div>
+  </section>
+
+  <section class="sec close" aria-labelledby="close-title">
+    <div class="wrap">
+      <h2 id="close-title" class="rv">Where to next? <br /><span class="ticker" aria-hidden="true"><span>Tokyo</span></span><span class="sr-only">Pick any of eight cities.</span></h2>
+      <p class="rv" style="--d:120ms">Start with a flight, a room or an empty plan. You can add the rest later.</p>
+      <a class="btn btn-amber rv" style="--d:220ms" href="#search" data-focus-search>Start planning<i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </section>
+</div>
+
+<!-- results -->
+<section class="results" aria-labelledby="r-title">
+  <div class="wrap">
+    <div class="r-head">
+      <h1 id="r-title" class="sr-only">Flights</h1>
+      <div class="r-route">
+        <div class="ap"><b data-r="from">CAI</b><span data-r="fromCity">Cairo</span><time data-r="fromNow"></time></div>
+        <svg class="r-arc" viewBox="0 0 240 70" fill="none" aria-hidden="true"><path class="track" d="M8 62 Q120 -20 232 62" stroke-width="1.5" stroke-dasharray="3 5"/><path class="lit" d="M8 62 Q120 -20 232 62" stroke-width="2"/><circle cx="8" cy="62" r="4" fill="var(--port)"/><circle cx="232" cy="62" r="4" fill="var(--starboard)"/></svg>
+        <div class="ap"><b data-r="to">CDG</b><span data-r="toCity">Paris</span><time data-r="toNow"></time></div>
+      </div>
+      <div class="r-meta"><span class="pill" data-r="date"></span><span class="pill" data-r="pax"></span><span class="pill" data-r="cabin"></span></div>
+      <button class="btn btn-ghost" type="button" data-home><i class="ph ph-pencil-simple" aria-hidden="true"></i>Change search</button>
+    </div>
+    <div class="r-grid">
+      <div>
+        <button class="btn btn-ghost filters-toggle" type="button" aria-expanded="false" aria-controls="filters" style="margin-bottom:12px"><i class="ph ph-sliders-horizontal" aria-hidden="true"></i>Filters</button>
+        <aside class="filters" id="filters" aria-label="Filters">
+          <div>
+            <h2>Stops</h2>
+            <label class="check"><input type="checkbox" name="stop" value="0" checked />Nonstop<span class="n" data-n="0"></span></label>
+            <label class="check"><input type="checkbox" name="stop" value="1" checked />1 stop<span class="n" data-n="1"></span></label>
+          </div>
+          <div>
+            <h2>Departure time</h2>
+            <div class="times">
+              <button class="tchip" type="button" data-slot="0" aria-pressed="false"><i class="ph ph-moon-stars" aria-hidden="true"></i>Night<small>00 to 06</small></button>
+              <button class="tchip" type="button" data-slot="1" aria-pressed="false"><i class="ph ph-sun-horizon" aria-hidden="true"></i>Morning<small>06 to 12</small></button>
+              <button class="tchip" type="button" data-slot="2" aria-pressed="false"><i class="ph ph-sun" aria-hidden="true"></i>Afternoon<small>12 to 18</small></button>
+              <button class="tchip" type="button" data-slot="3" aria-pressed="false"><i class="ph ph-moon" aria-hidden="true"></i>Evening<small>18 to 24</small></button>
+            </div>
+          </div>
+          <div>
+            <h2><label for="maxp">Max price</label></h2>
+            <input class="range" id="maxp" type="range" />
+            <div class="range-val"><span data-r="minp"></span><output for="maxp" data-r="maxp"></output></div>
+          </div>
+          <div>
+            <h2>Airlines</h2>
+            <div data-r="carriers"></div>
+          </div>
+        </aside>
+      </div>
+      <div>
+        <div class="sorts" role="group" aria-label="Sort flights">
+          <button class="sort" type="button" data-sort="best" aria-pressed="true"><b>Best</b><span data-s="best"></span></button>
+          <button class="sort" type="button" data-sort="cheapest" aria-pressed="false"><b>Cheapest</b><span data-s="cheapest"></span></button>
+          <button class="sort" type="button" data-sort="fastest" aria-pressed="false"><b>Fastest</b><span data-s="fastest"></span></button>
+          <button class="sort" type="button" data-sort="earliest" aria-pressed="false"><b>Earliest</b><span data-s="earliest"></span></button>
+        </div>
+        <div class="flist" aria-live="polite"></div>
+        <p class="r-note"><i class="ph ph-info" aria-hidden="true"></i>Sample flights and prices for this preview. All times are local to each airport.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Wayfare. GIU Software Project I.</span>
+    <nav aria-label="Footer"><a href="#">Flights</a><a href="#">Hotels</a><a href="#plan">Itineraries</a><a href="#trips">Stories</a><a href="#">Terms</a></nav>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite"><i class="ph-fill ph-check-circle" aria-hidden="true"></i><span></span></div>
+
+<script type="module">
+import { AIRPORTS, byCode, searchFlights, tagFlights, sortFlights, fmtTime, fmtDur, localTime, localHour, money } from "./shared/data.js";
+import { mountPlanner } from "./shared/planner.js";
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------------- sky ---------------- */
+const cv = $("#sky"), ctx = cv.getContext("2d");
+const labels = $(".city-labels"), plane = $(".hero-plane");
+// Artistic projection: x from a hand-spaced longitude rank, depth from latitude.
+const XPOS = { JFK: 0.07, LHR: 0.29, CDG: 0.37, FRA: 0.455, CAI: 0.56, RUH: 0.665, DXB: 0.76, HND: 0.93 };
+let W, H, DPR, R, CX, CY, stars = [], towns = [], cities = [];
+let route = { from: "CAI", to: "CDG" }, routeT = 0, routeChange = 0;
+let ambient = [], intro = 0, climb = 0, mx = 0, my = 0, view = "home";
+const t0 = performance.now();
+
+function rnd(seed) { let s = seed; return () => ((s = (s * 16807) % 2147483647) / 2147483647); }
+function gauss(r) { return (r() + r() + r() - 1.5) / 1.5; }
+
+function limbY(x) { return CY - Math.sqrt(Math.max(0, R * R - (x - CX) ** 2)); }
+function resize() {
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * DPR; cv.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  R = Math.max(W * 1.5, 1500);
+  CX = W * 0.5;
+  const apex = W < 760 ? H * 0.86 : H * 0.79;
+  CY = apex + R;
+  const r = rnd(7);
+  stars = Array.from({ length: Math.round((W * H) / 4200) }, () => ({ x: r() * W, y: r() * H * 0.95, s: r() * 1.3 + 0.3, a: r() * 0.7 + 0.2, tw: r() * 6.28, z: r() * 0.8 + 0.2 }));
+  cities = AIRPORTS.map((a) => {
+    const x = XPOS[a.code] * W;
+    const depth = Math.min(1, Math.max(0, (a.lat - 22) / 32)); // 1 = far, near horizon
+    const ly = limbY(x);
+    const y = ly + 26 + (1 - depth) * Math.min(150, (H - ly) * 0.55);
+    const p = 0.55 + (1 - depth) * 0.7;
+    const rr = rnd(a.code.charCodeAt(0) * 13 + a.code.charCodeAt(2));
+    const dots = Array.from({ length: 70 }, () => ({ dx: gauss(rr) * 26 * p, dy: gauss(rr) * 7 * p, s: rr() * 1.4 + 0.5, a: rr() * 0.6 + 0.4, f: rr() * 6.28 }));
+    return { ...a, x, y, p, dots, baseY: y };
+  });
+  const rt = rnd(3);
+  towns = Array.from({ length: 520 }, () => {
+    const x = rt() * W, ly = limbY(x);
+    const y = ly + 8 + Math.pow(rt(), 1.4) * (H - ly + 40);
+    return { x, y, s: rt() * 1.1 + 0.3, a: rt() * 0.35 + 0.08 };
+  });
+  placeLabels();
+}
+
+function makeLabels() {
+  labels.innerHTML = AIRPORTS.map((a) => `<div class="city-label" data-code="${a.code}"><b>${a.code}</b><span>${a.city}</span><time></time></div>`).join("");
+}
+function placeLabels() {
+  const off = climb * H * 0.5 + (1 - ease(intro)) * H * 0.3;
+  for (const c of cities) {
+    const el = labels.querySelector(`[data-code="${c.code}"]`);
+    if (!el) continue;
+    el.style.transform = `translate(calc(${c.x}px - 50%), ${c.y + off + 12}px)`;
+    el.style.opacity = view === "home" ? Math.max(0, Math.min(1, intro * 1.4 - c.x / W * 0.4)) * (1 - climb * 1.6) : 0;
+    el.classList.toggle("is-on", c.code === route.from || c.code === route.to);
+  }
+}
+function ease(t) { return 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3); }
+
+function arcPoints(a, b, lift = 1) {
+  const dx = b.x - a.x, dist = Math.abs(dx);
+  const cx = (a.x + b.x) / 2, cy = Math.min(a.y, b.y) - (dist * 0.42 + 50) * lift;
+  return [a, { x: cx, y: cy }, b];
+}
+function bez([p0, p1, p2], t) {
+  const u = 1 - t;
+  return { x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x, y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y };
+}
+function strokeArc(pts, from, to, style, width) {
+  ctx.beginPath();
+  const N = 48;
+  for (let i = 0; i <= N; i++) {
+    const t = from + (to - from) * (i / N), p = bez(pts, t);
+    i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y);
+  }
+  ctx.strokeStyle = style; ctx.lineWidth = width; ctx.stroke();
+}
+
+function spawnAmbient() {
+  const pool = cities.filter((c) => c.code !== route.from || c.code !== route.to);
+  const a = pool[Math.floor(Math.random() * pool.length)];
+  let b = a; while (b === a) b = pool[Math.floor(Math.random() * pool.length)];
+  ambient.push({ a: a.code, b: b.code, t: 0, speed: 0.0028 + Math.random() * 0.002 });
+}
+
+function frame(now) {
+  const time = (now - t0) / 1000;
+  intro = reduce ? 1 : Math.min(1, time / 2.4);
+  const k = ease(intro);
+  const target = view === "home" ? Math.min(1, scrollY / (H * 1.1)) : 1;
+  climb += (target - climb) * (reduce ? 1 : 0.08);
+  const off = climb * H * 0.5 + (1 - k) * H * 0.3;
+  const px = mx * 10, py = my * 6;
+
+  ctx.clearRect(0, 0, W, H);
+  // sky gradient
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "oklch(0.11 0.03 268)");
+  g.addColorStop(0.6, "oklch(0.15 0.05 275)");
+  g.addColorStop(1, "oklch(0.2 0.07 290)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // stars
+  for (const s of stars) {
+    const a = s.a * (0.65 + 0.35 * Math.sin(time * 1.3 + s.tw)) * Math.min(1, intro * 2);
+    ctx.fillStyle = `oklch(0.95 0.02 260 / ${a})`;
+    const y = (s.y - climb * 60 * s.z + py * s.z + H) % H;
+    ctx.fillRect(s.x + px * s.z, y, s.s, s.s);
+  }
+  ctx.save();
+  ctx.translate(px * 0.4, off + py * 0.3);
+  // atmosphere and dusk glow
+  const atmo = ctx.createRadialGradient(CX, CY, R - 4, CX, CY, R + 160);
+  atmo.addColorStop(0, "oklch(0.82 0.11 215 / 0.55)");
+  atmo.addColorStop(0.08, "oklch(0.6 0.15 280 / 0.35)");
+  atmo.addColorStop(0.4, "oklch(0.4 0.12 300 / 0.12)");
+  atmo.addColorStop(1, "oklch(0.3 0.1 300 / 0)");
+  ctx.fillStyle = atmo;
+  ctx.fillRect(-50, CY - R - 200, W + 100, H + 400);
+  const dusk = ctx.createRadialGradient(W * 0.9, limbY(W * 0.9), 0, W * 0.9, limbY(W * 0.9), W * 0.55);
+  dusk.addColorStop(0, "oklch(0.74 0.16 45 / 0.55)");
+  dusk.addColorStop(0.35, "oklch(0.6 0.2 350 / 0.22)");
+  dusk.addColorStop(1, "oklch(0.5 0.2 330 / 0)");
+  ctx.fillStyle = dusk;
+  ctx.fillRect(0, CY - R - W * 0.55, W, W * 1.1);
+  // earth
+  ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2);
+  const eg = ctx.createLinearGradient(0, CY - R, 0, CY - R + 400);
+  eg.addColorStop(0, "oklch(0.2 0.05 265)");
+  eg.addColorStop(1, "oklch(0.09 0.025 265)");
+  ctx.fillStyle = eg; ctx.fill();
+  ctx.save(); ctx.clip();
+  // limb highlight line
+  ctx.beginPath(); ctx.arc(CX, CY, R - 1, Math.PI, Math.PI * 2);
+  ctx.strokeStyle = "oklch(0.9 0.08 210 / 0.8)"; ctx.lineWidth = 1.2; ctx.stroke();
+  // graticule
+  ctx.strokeStyle = "oklch(0.6 0.06 260 / 0.07)"; ctx.lineWidth = 1;
+  for (let i = 1; i < 7; i++) { ctx.beginPath(); ctx.arc(CX, CY, R - i * i * 9, Math.PI, Math.PI * 2); ctx.stroke(); }
+  // towns
+  const reveal = k * W * 1.3;
+  for (const t of towns) {
+    if (t.x > reveal) continue;
+    ctx.fillStyle = `oklch(0.85 0.13 75 / ${t.a})`;
+    ctx.fillRect(t.x, t.y, t.s, t.s);
+  }
+  // city clusters
+  for (const c of cities) {
+    if (c.x > reveal) continue;
+    const lit = c.code === route.from || c.code === route.to;
+    const halo = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, 40 * c.p);
+    halo.addColorStop(0, `oklch(0.84 0.15 76 / ${lit ? 0.5 : 0.25})`);
+    halo.addColorStop(1, "oklch(0.84 0.15 76 / 0)");
+    ctx.fillStyle = halo; ctx.fillRect(c.x - 50 * c.p, c.y - 50 * c.p, 100 * c.p, 100 * c.p);
+    for (const d of c.dots) {
+      const a = d.a * (0.8 + 0.2 * Math.sin(time * 2 + d.f));
+      ctx.fillStyle = `oklch(${lit ? 0.92 : 0.86} 0.14 ${lit ? 82 : 72} / ${a})`;
+      ctx.fillRect(c.x + d.dx, c.y + d.dy, d.s, d.s);
+    }
+  }
+  ctx.restore();
+
+  // ambient arcs
+  if (!reduce && intro > 0.7 && ambient.length < 4 && Math.random() < 0.02) spawnAmbient();
+  for (const r of ambient) {
+    r.t += r.speed;
+    const A = cities.find((c) => c.code === r.a), B = cities.find((c) => c.code === r.b);
+    const pts = arcPoints(A, B, 0.8);
+    const head = Math.min(1, r.t), tail = Math.max(0, r.t - 0.35);
+    const fade = r.t > 1 ? Math.max(0, 1 - (r.t - 1) * 3) : 1;
+    strokeArc(pts, tail, head, `oklch(0.82 0.11 215 / ${0.35 * fade})`, 1);
+    if (r.t < 1) { const p = bez(pts, head); ctx.fillStyle = "oklch(0.95 0.05 215)"; ctx.fillRect(p.x - 1, p.y - 1, 2.2, 2.2); }
+  }
+  ambient = ambient.filter((r) => r.t < 1.35);
+
+  // selected route
+  const A = cities.find((c) => c.code === route.from), B = cities.find((c) => c.code === route.to);
+  let planeOn = false;
+  if (A && B && A !== B && view === "home") {
+    const pts = arcPoints(A, B, 1);
+    routeT = reduce ? 1 : Math.min(1, routeT + 0.012);
+    const drawn = ease(routeT);
+    strokeArc(pts, 0, 1, "oklch(0.84 0.15 76 / 0.16)", 1);
+    ctx.setLineDash([]);
+    ctx.shadowColor = "oklch(0.84 0.15 76 / 0.9)"; ctx.shadowBlur = 12;
+    strokeArc(pts, 0, drawn * Math.min(1, intro * 1.3), "oklch(0.86 0.15 78 / 0.95)", 2);
+    ctx.shadowBlur = 0;
+    for (const [c, col] of [[A, "oklch(0.68 0.2 25)"], [B, "oklch(0.8 0.16 158)"]]) {
+      ctx.beginPath(); ctx.arc(c.x, c.y, 4.5, 0, 6.29); ctx.fillStyle = col; ctx.fill();
+      ctx.beginPath(); ctx.arc(c.x, c.y, 9 + 5 * Math.sin(time * 3), 0, 6.29); ctx.strokeStyle = col; ctx.globalAlpha = 0.35; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    // plane cruises along the arc
+    const cyc = reduce ? 0.55 : ((time * 0.09) % 1);
+    const tt = Math.min(drawn, 0.06 + cyc * 0.88);
+    const p = bez(pts, tt), q = bez(pts, Math.min(1, tt + 0.01));
+    const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 90;
+    plane.style.transform = `translate(${p.x + px * 0.4 - 11}px, ${p.y + off + py * 0.3 - 11}px) rotate(${ang}deg)`;
+    planeOn = intro > 0.6 && climb < 0.6;
+  }
+  plane.style.opacity = planeOn ? 1 - climb * 1.6 : 0;
+  ctx.restore();
+  placeLabels();
+  if (!reduce) requestAnimationFrame(frame);
+}
+
+addEventListener("resize", () => { resize(); if (reduce) frame(performance.now()); });
+addEventListener("pointermove", (e) => { mx = e.clientX / W - 0.5; my = e.clientY / H - 0.5; }, { passive: true });
+addEventListener("scroll", () => { $(".nav").classList.toggle("is-solid", scrollY > 40 || view !== "home"); if (reduce) frame(performance.now()); }, { passive: true });
+
+/* ---------------- headline entrance ---------------- */
+if (!reduce) {
+  $$(".hero h1 .w").forEach((w, i) => w.animate(
+    [{ opacity: 0, transform: "translateY(0.5em)", filter: "blur(10px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
+    { duration: 1100, delay: 250 + i * 90, easing: "cubic-bezier(0.16,1,0.3,1)", fill: "backwards" }));
+}
+
+/* ---------------- search form ---------------- */
+const form = $("#search");
+const opts = AIRPORTS.map((a) => `<option value="${a.code}">${a.city} (${a.code})</option>`).join("");
+form.from.innerHTML = opts; form.to.innerHTML = opts;
+form.from.value = "CAI"; form.to.value = "CDG";
+function showFields() {
+  const f = byCode(form.from.value), t = byCode(form.to.value);
+  $('[data-show="from"]').innerHTML = `${f.city}<small>${f.code}</small>`;
+  $('[data-show="to"]').innerHTML = `${t.city}<small>${t.code}</small>`;
+  $('[data-show="pax"]').textContent = form.pax.selectedOptions[0].text;
+  $('[data-show="cabin"]').textContent = form.cabin.value;
+  $('[data-clock-name="from"]').textContent = f.city;
+  $('[data-clock-name="to"]').textContent = t.city;
+  if (route.from !== f.code || route.to !== t.code) { route = { from: f.code, to: t.code }; routeT = 0; }
+  const note = $(".search-note span"), same = f.code === t.code;
+  note.textContent = same ? "Pick a destination different from where you fly from." : "Times are shown in each airport's local time.";
+  note.classList.toggle("err", same);
+  tick();
+}
+form.addEventListener("change", showFields);
+$(".swap").addEventListener("click", (e) => {
+  const a = form.from.value; form.from.value = form.to.value; form.to.value = a;
+  e.currentTarget.classList.toggle("spin"); showFields();
+});
+form.addEventListener("change", (e) => {
+  if (e.target.name === "type") $(".f-ret").classList.toggle("is-off", form.type.value === "oneway");
+});
+
+function tick() {
+  const now = new Date();
+  $('[data-clock="from"]').textContent = localTime(byCode(form.from.value).tz, now);
+  $('[data-clock="to"]').textContent = localTime(byCode(form.to.value).tz, now);
+  $$(".city-label").forEach((el) => { el.querySelector("time").textContent = localTime(byCode(el.dataset.code).tz, now); });
+  $$(".porthole").forEach((el) => paintPorthole(el, now));
+}
+
+/* ---------------- portholes ---------------- */
+function skyFor(h) {
+  if (h >= 7 && h < 17) return { sky: "linear-gradient(180deg, oklch(0.62 0.13 245), oklch(0.82 0.08 230))", sun: "oklch(0.97 0.05 95 / 0.7)", lights: "transparent", tm: "oklch(0.99 0 0)", word: "Daylight" };
+  if (h >= 17 && h < 20) return { sky: "linear-gradient(180deg, oklch(0.35 0.12 290), oklch(0.62 0.19 350) 60%, oklch(0.78 0.15 55))", sun: "oklch(0.85 0.16 60 / 0.9)", lights: "oklch(0.88 0.14 78)", tm: "oklch(0.99 0 0)", word: "Dusk" };
+  if (h >= 5 && h < 7) return { sky: "linear-gradient(180deg, oklch(0.32 0.08 260), oklch(0.62 0.12 300) 65%, oklch(0.86 0.1 70))", sun: "oklch(0.9 0.12 80 / 0.8)", lights: "oklch(0.88 0.14 78 / 0.6)", tm: "oklch(0.99 0 0)", word: "Dawn" };
+  return { sky: "linear-gradient(180deg, oklch(0.12 0.03 268), oklch(0.2 0.06 280))", sun: "oklch(0.5 0.1 280 / 0.3)", lights: "oklch(0.86 0.15 76)", tm: "oklch(0.96 0.012 262)", word: "Night" };
+}
+function paintPorthole(el, now) {
+  const a = byCode(el.dataset.code), s = skyFor(localHour(a.tz, now));
+  const pane = el.querySelector(".pane");
+  pane.style.setProperty("--sky", s.sky); pane.style.setProperty("--sun", s.sun);
+  pane.style.setProperty("--lights", s.lights); pane.style.setProperty("--tm", s.tm);
+  el.querySelector(".tm").textContent = localTime(a.tz, now);
+  el.querySelector(".ph-sky").textContent = s.word;
+}
+$(".portholes").innerHTML = AIRPORTS.map((a, i) => `
+  <button class="porthole rv" style="--d:${(i % 4) * 90}ms" data-code="${a.code}" type="button" aria-label="Fly to ${a.city}">
+    <span class="bezel"><span class="pane"><span class="glow"></span><span class="tm"></span><span class="ph-sky"></span><span class="ground"></span><span class="dots"></span></span><span class="shade"></span></span>
+    <span class="ph-meta"><span class="code">${a.code}</span><b>${a.city}</b><span>${a.sight}</span></span>
+  </button>`).join("");
+$$(".porthole").forEach((el) => el.addEventListener("click", () => {
+  if (el.dataset.code === form.from.value) form.from.value = form.to.value === "CAI" ? "DXB" : "CAI";
+  form.to.value = el.dataset.code; showFields();
+  form.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  setTimeout(() => form.to.focus({ preventScroll: true }), 500);
+}));
+
+/* ---------------- shared trips ---------------- */
+const TRIPS = [
+  { name: "Mariam A.", ini: "MA", col: "oklch(0.8 0.12 30)", title: "Four days in Tokyo on a student budget", meta: "Temples, ramen counters and one very early fish market", days: 4, total: "EGP 62,400" },
+  { name: "Youssef K.", ini: "YK", col: "oklch(0.82 0.12 160)", title: "Paris and Frankfurt by train, one long weekend", meta: "Two cities, one rail pass, the Louvre at opening time", days: 5, total: "EGP 48,900" },
+  { name: "Nour H.", ini: "NH", col: "oklch(0.82 0.1 240)", title: "Dubai with my parents: slow days, early dinners", meta: "Short walks, good views, everything booked ahead", days: 6, total: "EGP 71,250" },
+];
+$(".trips").innerHTML = TRIPS.map((t, i) => `<li class="rv" style="--d:${i * 100}ms"><a class="trip" href="#"><span class="avatar" style="background:${t.col}" aria-hidden="true">${t.ini}</span><div><h3>${t.title}</h3><p>${t.name} · ${t.meta}</p></div><div class="stat"><b>${t.total}</b>${t.days} days</div><span class="go" aria-hidden="true"><i class="ph ph-arrow-right"></i></span></a></li>`).join("");
+
+/* close ticker */
+const ticker = $(".ticker span");
+let ti = 0;
+if (!reduce) setInterval(() => {
+  ti = (ti + 1) % AIRPORTS.length;
+  ticker.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-100%)", opacity: 0 }], { duration: 350, easing: "ease-in" }).finished.then(() => {
+    ticker.textContent = AIRPORTS[ti].city;
+    ticker.animate([{ transform: "translateY(100%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 500, easing: "cubic-bezier(0.16,1,0.3,1)" });
+  });
+}, 2200);
+$("[data-focus-search]").addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); setTimeout(() => form.from.focus({ preventScroll: true }), 600); });
+
+/* reveal on scroll */
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });
+$$(".rv").forEach((el) => io.observe(el));
+
+/* ---------------- results ---------------- */
+const state = { list: [], sort: "best", stops: new Set([0, 1]), slots: new Set(), maxPrice: Infinity, carriers: null, picked: null };
+const slotOf = (m) => Math.floor((((m % 1440) + 1440) % 1440) / 360);
+
+function setView(v, push = true) {
+  view = v;
+  document.body.classList.toggle("view-results", v === "results");
+  $(".nav").classList.toggle("is-solid", v !== "home" || scrollY > 40);
+  if (push) history.pushState({ v }, "", v === "results" ? "#results" : "#");
+  scrollTo({ top: 0 });
+}
+addEventListener("popstate", (e) => setView(e.state?.v || "home", false));
+$$("[data-home]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); setView("home"); }));
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (form.from.value === form.to.value) { form.to.focus(); return; }
+  const btn = form.querySelector('[type="submit"]');
+  btn.disabled = true;
+  if (!reduce) {
+    // Climb out: the hero lifts away while the earth drops below.
+    await Promise.all([
+      $(".hero .wrap").animate([{ opacity: 1, transform: "none", filter: "blur(0)" }, { opacity: 0, transform: "translateY(-40px)", filter: "blur(8px)" }], { duration: 520, easing: "cubic-bezier(0.7,0,0.84,0)" }).finished,
+    ]);
+  }
+  btn.disabled = false;
+  setView("results");
+  runSearch();
+  if (!reduce) $(".results .wrap").animate([{ opacity: 0, transform: "translateY(40px)" }, { opacity: 1, transform: "none" }], { duration: 800, easing: "cubic-bezier(0.16,1,0.3,1)" });
+});
+
+function runSearch() {
+  const f = byCode(form.from.value), t = byCode(form.to.value);
+  const date = form.dep.value || "2026-12-18";
+  state.list = tagFlights(searchFlights(f.code, t.code, date, form.cabin.value));
+  state.picked = null; state.slots.clear(); state.stops = new Set([0, 1]);
+  const prices = state.list.map((x) => x.price);
+  const r = $("#maxp"); r.min = Math.min(...prices); r.max = Math.max(...prices); r.step = 1; r.value = r.max; state.maxPrice = +r.max;
+  state.carriers = new Set(state.list.map((x) => x.carrier));
+  $('[data-r="minp"]').textContent = money(+r.min);
+  $('[data-r="maxp"]').textContent = money(+r.max);
+  $('[data-r="from"]').textContent = f.code; $('[data-r="fromCity"]').textContent = f.city;
+  $('[data-r="to"]').textContent = t.code; $('[data-r="toCity"]').textContent = t.city;
+  const now = new Date();
+  $('[data-r="fromNow"]').textContent = `${localTime(f.tz, now)} now`;
+  $('[data-r="toNow"]').textContent = `${localTime(t.tz, now)} now`;
+  const d = new Date(`${date}T12:00:00Z`);
+  $('[data-r="date"]').innerHTML = `<i class="ph ph-calendar-blank" aria-hidden="true"></i>${d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })}`;
+  $('[data-r="pax"]').innerHTML = `<i class="ph ph-user" aria-hidden="true"></i>${form.pax.selectedOptions[0].text}`;
+  $('[data-r="cabin"]').innerHTML = `<i class="ph ph-seat" aria-hidden="true"></i>${form.cabin.value}`;
+  $('[data-r="carriers"]').innerHTML = [...state.carriers].map((c) => `<label class="check"><input type="checkbox" name="carrier" value="${c}" checked />${c}<span class="n">${state.list.filter((x) => x.carrier === c).length}</span></label>`).join("");
+  $$("input[name=stop]").forEach((i) => (i.checked = true));
+  $$(".tchip").forEach((b) => b.setAttribute("aria-pressed", "false"));
+  document.querySelector(".r-arc .lit").style.animation = "none"; document.querySelector(".r-arc .lit").offsetWidth; document.querySelector(".r-arc .lit").style.animation = "";
+  // brief loading state at the content's own geometry
+  $(".flist").innerHTML = Array.from({ length: 4 }, () => `<div class="skeleton"></div>`).join("");
+  setTimeout(renderList, reduce ? 0 : 650);
+}
+
+function filtered() {
+  return state.list.filter((f) => state.stops.has(f.stops) && f.price <= state.maxPrice && state.carriers.has(f.carrier) && (!state.slots.size || state.slots.has(slotOf(f.dep))));
+}
+function renderList() {
+  const list = filtered();
+  for (const n of [0, 1]) $(`[data-n="${n}"]`).textContent = state.list.filter((f) => f.stops === n).length;
+  for (const s of ["best", "cheapest", "fastest", "earliest"]) {
+    const top = sortFlights(list, s)[0];
+    $(`[data-s="${s}"]`).textContent = top ? (s === "fastest" ? fmtDur(top.duration) : s === "earliest" ? fmtTime(top.dep) : money(top.price)) : "None";
+  }
+  $$(".sort").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sort === state.sort)));
+  const sorted = sortFlights(list, state.sort);
+  const box = $(".flist");
+  if (!sorted.length) {
+    box.innerHTML = `<div class="empty"><i class="ph ph-airplane-tilt" aria-hidden="true"></i><b>No flights match these filters</b><p>Try more departure times or a higher price.</p><button class="btn btn-ghost" type="button" data-reset>Reset filters</button></div>`;
+    box.querySelector("[data-reset]").onclick = () => { state.stops = new Set([0, 1]); state.slots.clear(); state.maxPrice = +$("#maxp").max; $("#maxp").value = $("#maxp").max; state.carriers = new Set(state.list.map((x) => x.carrier)); $$("input[name=stop], input[name=carrier]").forEach((i) => (i.checked = true)); $$(".tchip").forEach((b) => b.setAttribute("aria-pressed", "false")); $('[data-r="maxp"]').textContent = money(state.maxPrice); renderList(); };
+    return;
+  }
+  const pax = +form.pax.value;
+  box.innerHTML = sorted.map((f, i) => `
+    <article class="flight${state.picked === f.id ? " is-picked" : ""}" data-id="${f.id}" style="--i:${i}">
+      <div class="carrier"><b>${f.carrier}</b><span>${f.flightNo}</span>
+        <div class="tags">${f.cheapest ? `<span class="tag cheap">Cheapest</span>` : ""}${f.fastest ? `<span class="tag fast">Fastest</span>` : ""}</div></div>
+      <div class="leg">
+        <div class="t"><b>${fmtTime(f.dep)}</b><span>${f.from}</span></div>
+        <div class="path"><span>${fmtDur(f.duration)}</span><div class="line"><i class="dep"></i>${f.stops ? `<span class="stop">${f.via}</span>` : ""}<i class="ph-fill ph-airplane plane" aria-hidden="true"></i><i class="arrv"></i></div><small>${f.stops ? `1 stop · ${fmtDur(f.layover)} in ${byCode(f.via).city}` : "Nonstop"}</small></div>
+        <div class="t arr"><b>${fmtTime(f.arr)}${f.dayShift ? `<sup>+${f.dayShift}</sup>` : ""}</b><span>${f.to}</span></div>
+      </div>
+      <div class="buy"><div><div class="price">${money(f.price * pax)}</div>${pax > 1 ? `<small style="color:var(--dim);font-size:13px">${money(f.price)} each</small>` : ""}</div>${f.seatsLeft <= 4 ? `<span class="seats">${f.seatsLeft} seats left at this price</span>` : ""}<button class="btn ${state.picked === f.id ? "btn-ghost" : "btn-amber"}" type="button" data-pick="${f.id}">${state.picked === f.id ? `<i class="ph ph-check" aria-hidden="true"></i>Selected` : "Select"}</button></div>
+    </article>`).join("");
+  if (!reduce) $$(".flight", box).forEach((el, i) => el.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: i * 60, easing: "cubic-bezier(0.16,1,0.3,1)", fill: "backwards" }));
+  $$("[data-pick]", box).forEach((b) => b.addEventListener("click", () => {
+    const f = state.list.find((x) => x.id === b.dataset.pick);
+    state.picked = state.picked === f.id ? null : f.id;
+    renderListQuiet();
+    if (state.picked) toast(`${f.flightNo} selected. Next: passenger details.`);
+  }));
+}
+function renderListQuiet() {
+  $$(".flight").forEach((el) => {
+    const on = el.dataset.id === state.picked;
+    el.classList.toggle("is-picked", on);
+    const b = el.querySelector("[data-pick]");
+    b.className = `btn ${on ? "btn-ghost" : "btn-amber"}`;
+    b.innerHTML = on ? `<i class="ph ph-check" aria-hidden="true"></i>Selected` : "Select";
+  });
+}
+let toastT;
+function toast(msg) { const t = $(".toast"); t.querySelector("span").textContent = msg; t.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("is-on"), 3200); }
+
+$$(".sort").forEach((b) => b.addEventListener("click", () => { state.sort = b.dataset.sort; renderList(); }));
+$("#filters").addEventListener("change", (e) => {
+  if (e.target.name === "stop") state.stops = new Set($$("input[name=stop]:checked").map((i) => +i.value));
+  if (e.target.name === "carrier") state.carriers = new Set($$("input[name=carrier]:checked").map((i) => i.value));
+  renderList();
+});
+$("#maxp").addEventListener("input", (e) => { state.maxPrice = +e.target.value; $('[data-r="maxp"]').textContent = money(state.maxPrice); renderList(); });
+$$(".tchip").forEach((b) => b.addEventListener("click", () => {
+  const s = +b.dataset.slot, on = b.getAttribute("aria-pressed") === "true";
+  b.setAttribute("aria-pressed", String(!on)); on ? state.slots.delete(s) : state.slots.add(s); renderList();
+}));
+$(".filters-toggle").addEventListener("click", (e) => { const open = $("#filters").classList.toggle("is-open"); e.currentTarget.setAttribute("aria-expanded", String(open)); });
+
+/* ---------------- boot ---------------- */
+makeLabels(); resize(); showFields();
+setInterval(tick, 15000);
+mountPlanner($("#planner"));
+requestAnimationFrame(frame);
+if (location.hash === "#results") { setView("results", false); runSearch(); }
+</script>
+</body>
+</html>
