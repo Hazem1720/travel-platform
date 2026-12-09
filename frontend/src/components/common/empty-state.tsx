@@ -31,7 +31,10 @@ export function EmptyState({
       )}
     >
       {livery && (
-        <span aria-hidden className="absolute inset-x-0 top-0 h-2 livery-band" />
+        <span
+          aria-hidden
+          className="absolute inset-x-0 top-0 h-2 livery-band"
+        />
       )}
       <span className="grid size-12 place-items-center rounded-full bg-secondary text-secondary-foreground">
         <Icon className="size-5" aria-hidden />
