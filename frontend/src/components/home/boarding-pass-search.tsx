@@ -39,6 +39,30 @@ function Code({ code }: { code: string }) {
  * tilts toward the pointer, and its stub tears off when you search. A plain
  * GET form to /flights underneath, so it works without JavaScript.
  */
+// The date fields open the browser's calendar on click (and on Space), so
+// the small native calendar icon can go: it made each date wider than its
+// column, and at four columns it sat on top of "1 adult". Typing still works.
+const dateInput =
+  "w-full min-w-0 cursor-pointer bg-transparent text-lg font-bold outline-none [&::-webkit-calendar-picker-indicator]:hidden";
+
+function openPicker(e: React.MouseEvent<HTMLInputElement>) {
+  try {
+    e.currentTarget.showPicker();
+  } catch {
+    // Not supported, or not allowed right now: the field still takes typing.
+  }
+}
+
+function openPickerOnSpace(e: React.KeyboardEvent<HTMLInputElement>) {
+  if (e.key !== " ") return;
+  e.preventDefault();
+  try {
+    e.currentTarget.showPicker();
+  } catch {
+    // As above.
+  }
+}
+
 export function BoardingPassSearch() {
   const router = useRouter();
   const reduce = useReducedMotion();
@@ -287,7 +311,9 @@ export function BoardingPassSearch() {
                     min={today || undefined}
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full cursor-pointer bg-transparent text-lg font-bold outline-none"
+                    onClick={openPicker}
+                    onKeyDown={openPickerOnSpace}
+                    className={dateInput}
                   />
                 ),
               },
@@ -302,7 +328,9 @@ export function BoardingPassSearch() {
                     min={date || today || undefined}
                     value={oneWay ? "" : returnDate}
                     onChange={(e) => setReturnDate(e.target.value)}
-                    className="w-full cursor-pointer bg-transparent text-lg font-bold outline-none"
+                    onClick={openPicker}
+                    onKeyDown={openPickerOnSpace}
+                    className={dateInput}
                   />
                 ),
               },
