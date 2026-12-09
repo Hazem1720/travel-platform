@@ -282,6 +282,8 @@ Chunky and confident, always bold Switzer.
 - **Empty state:** an empty ticket: paper fill, 20px corners, a 2px dashed edge, a `secondary` icon disc, a Switzer bold title and a muted line, with an optional action. Whole-page messages (not found, errors) add a livery cap.
 - **Page header:** the Panchang 800 headline (clamp(1.8rem, 3.4vw, 2.9rem)) with a muted 1.125rem lead held to 28rem, actions to the right on wide screens. It does not animate: it is on every page, and a fade would hide the title until JavaScript loads.
 - **Pagination:** outline Previous and Next buttons either side of a mono "Page 2 of 5" with tabular figures.
+- **Unread count:** a mono figure on an `accent` pill (20px tall, "99+" past 99), on the user-menu button and its Notifications item. On phones, where that menu sits inside the ☰ menu, the ☰ button carries a plain accent dot. Screen readers get the number as text.
+- **Notification list:** one paper card (20px corners) with dashed rules between rows. Unread rows have a light `secondary` tint, a `primary` dot and semibold text; read rows are muted. Times are mono with tabular figures. Above it, a mono "3 unread" (or "All read") and the Mark all as read button.
 - **Alert:** 12px corners, a 1px border and a small icon. `destructive` and `success` tint the box and colour the text; `warning` (something the visitor must act on, such as replacing a temporary password) tints the box at 15% but keeps the text `foreground`, because warning yellow is too light to read on paper. Its icon is the warning colour darkened toward `warning-foreground` in light mode and plain `warning` in dark.
 
 ### Inputs / Fields
