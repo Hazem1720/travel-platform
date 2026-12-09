@@ -241,18 +241,24 @@ On phones the homepage hero tightens: a one-line product statement replaces the 
 
 Depth is physical and soft: objects (the pass, result tickets, trip cards) cast long, low, tinted drop shadows as if lying on a desk, while bands and bars are flat colour. Shadows are tinted with the world's own ink through `color-mix`, never pure black, and lift on hover rather than sit heavy at rest. The pass also tilts toward the pointer (up to 4 degrees) inside a 1600px perspective, and its printer slot is recessed with an inset shadow mixed from `stub-ink`.
 
+The ink for shadows is `--shadow-ink`: the ink by day, the slot's near-black at night, because the night ink is pale and a shadow mixed from it glows. The stock Card and the overlays use it; the first four shadows below still mix from `--foreground` and move to `--shadow-ink` when their pages are restyled.
+
 ### Shadow Vocabulary
 - **Printed pass** (`drop-shadow(0 30px 40px color-mix(in oklch, var(--chrome-deep), transparent 45%))`): the boarding pass on the teal hero.
 - **Ticket on paper** (`drop-shadow(0 24px 30px color-mix(in oklch, var(--foreground), transparent 82%))`): the flights search form.
 - **Result ticket at rest** (`0 18px 30px -26px color-mix(in oklch, var(--foreground), transparent 35%)`): flight cards, which rise 2px on hover.
 - **Card lift** (`0 30px 50px -28px color-mix(in oklch, var(--foreground), transparent 45%)`): trip cards on hover, with a 6px rise and a 1 degree tilt.
+- **Card at rest** (`0 18px 30px -28px color-mix(in oklch, var(--shadow-ink), transparent 40%)`): the stock Card.
+- **Overlay** (`overlay-shadow`: a `0 24px 48px -20px` drop at 45% plus a `0 2px 6px -1px` contact shadow at 15%, both from `--shadow-ink`): dialogs, menus and toasts, which float above the page.
 
 ### Named Rules
-**The Object-Not-Panel Rule.** Only things that are objects in the world (tickets, tags, cards) cast shadows. Chrome bars, bands and fields are flat.
+**The Object-Not-Panel Rule.** Only things that are objects in the world (tickets, tags, cards, and the overlays that float over them) cast shadows. Chrome bars, bands and fields are flat.
+
+**The Night Shadow Rule.** Mix every new shadow from `--shadow-ink`, never `--foreground`. At night the ink is near-white, so a shadow mixed from it glows instead of falling.
 
 ## Shapes
 
-Generous, ticket-like corners: 22px on tickets, route banners and the stub button, 20px on trip cards and the filter bar, 18px on field tiles and buttons, 14px as the base radius. Where a stub meets its ticket, a 13px round notch is cut from top and bottom edges (`ticket-notch`, positioned with `--notch-x`: 100% on the main part, 0 on the stub) and a dashed 2.5px perforation runs between them. Luggage tags are a clipped silhouette (corners cut to an angled top, 18px top and 22px bottom radius) with a punched eyelet and a string. A 6–10px livery band caps the top edge of every ticket and sits above the footer and under the route banner. Swap controls and avatars are full circles.
+Generous, ticket-like corners: 22px on tickets, route banners and the stub button, 20px on trip cards and the filter bar, 18px on field tiles and buttons, 14px as the base radius. Where a stub meets its ticket, a 13px round notch is cut from top and bottom edges (`ticket-notch`, positioned with `--notch-x`: 100% on the main part, 0 on the stub) and a dashed 2.5px perforation runs between them. Luggage tags are a clipped silhouette (corners cut to an angled top, 18px top and 22px bottom radius) with a punched eyelet and a string. A 6–10px livery band caps the top edge of every ticket and sits above the footer and under the route banner. Swap controls and avatars are full circles. Rules are 1px in `border`, solid or dashed (`Separator`, with `variant="dashed"` for the dashed rule); only the perforation is thicker.
 
 ## Components
 
@@ -272,16 +278,24 @@ Chunky and confident, always bold Switzer.
 ### Cards / Containers
 - **Trip card:** 20px corners, card fill, 1px border; a coloured band header (route in Panchang, days in mono), body, and a dashed-rule footer with initials avatar and mono total. Lifts and tilts on hover.
 - **Flight result ticket:** a stock Card at 22px with no border, the main part carrying a 6px livery band, airline, and 24px bold mono times on a dotted flight line, with a later-day shift ("+1") in bold `primary`; the stub part in `muted` lists each cabin as a card row with a Panchang fare and Select. Notched and perforated from 768px.
+- **Skeleton:** loading placeholders are `muted` shapes at the radius of what they stand in for. They pulse, and hold still under reduced motion.
 
 ### Inputs / Fields
 - **On a pass (homepage and /flights):** fields are open cells divided by hairline and dashed rules, a mono label over an 18px bold value, no helper text; an optional field says so in its label ("Return · optional") and passenger counts carry short age hints. A focused cell turns its label `primary`.
 - **Airport codes:** the big Panchang codes are the inputs, with the city name beneath. On the homepage an invisible native select sits over each code; on /flights they are transparent text inputs, the To input set right-to-left so it stays flush right. A focused code block tints `secondary`. The flight-path arc, plane and swap button sit between them.
 - **Field tile:** outside a pass (the filter bar), fields are borderless `muted` tiles, 18px corners, 44px tall, semibold.
+- **Textarea:** the field tile for sentences (reviews, comments, report reasons): 96px at least, growing with its text, regular weight, resizable only in height.
 - **Disabled:** 35% opacity (the Return cell in one-way mode). Same-airport errors replace the stub note with an underlined bold message.
 
 ### Navigation
 - **Header:** sticky 64px `chrome-scope` bar: fin logo and Panchang wordmark, Switzer semibold links in `chrome-muted` that brighten to paper on hover, and a 3px mustard underline that slides between active links. On mobile the nav drops down as a height-animated panel with the active row in `secondary`.
 - **Footer:** `chrome-scope` with an 8px livery band on top, the fin logo, and semibold links.
+
+### Overlays
+Paper objects that float over the page, each with the overlay shadow. They open on `--ease-out` (cubic-bezier(0.22, 1, 0.36, 1), the curve MotionProvider uses, so CSS and motion components move alike) and close faster than they open. Under reduced motion they only fade.
+- **Confirm dialog** (`AlertDialog`, used through `common/confirm-dialog`): a paper ticket with 22px corners and an 8px livery cap over a `slot` scrim at 60%. The title is Switzer bold 1.25rem (Radix renders it as an h2, so the dialog opts out of Panchang) and the description 1rem muted. It fades in and scales up from 96% in 250ms and closes in 150ms. On phones the actions stack full width with the confirm on top.
+- **Menu** (`DropdownMenu`): a paper panel with 18px corners, 6px padding and 12px-cornered rows (a semibold label, medium items, 44px tall on touch screens); the highlighted row is `secondary` and Log out is `destructive`. It scales out of its trigger in 200ms and closes in 150ms; rows never animate.
+- **Toast** (Sonner, `ui/sonner`): Switzer 14px on a paper slip with 18px corners, top centre. Each type is a tint of its colour on paper (14% fill, 38% border) with its text pulled toward the ink in oklab, at 4.5:1 or more in both themes: success in `success`, error in `destructive`, info in `primary`, warning in `warning` (by day its text is the brown `warning-foreground`, because light amber turns olive when darkened). Its motion is Sonner's own.
 
 ### Boarding Pass (signature)
 The homepage search. A paper main part with a livery cap, a trip-type toggle, huge From and To codes with city names, a dashed flight arc with a flying plane and a rotating swap button, and four field cells; a mustard stub with the route, two local clocks, a route-seeded barcode and the Search button. It prints out of a dark slot on arrival, tilts toward the pointer, and on submit (desktop only) the stub tears off along the perforation before navigation. It is a plain GET form underneath and works without JavaScript. The /flights search is the same pass printed on paper: editable codes, ruled cells, and a stub with server-rendered LOCAL NOW / THERE clocks and city names, the route barcode (one shared generator, so a route has the same barcode everywhere) and Search. It has no print-out or tear motion.
@@ -315,3 +329,4 @@ A swept tail fin split into the three livery stripes over a runway line in `curr
 - **Don't** place a mono uppercase label above a headline as an eyebrow; mono labels name fields and data on tickets.
 - **Don't** add photography, stock imagery or invented ratings and testimonials; places are shown by code, city, sight and local time.
 - **Don't** cast shadows from bars, bands or fields; only objects lift.
+- **Don't** mix a shadow from `--foreground`; at night it glows. Use `--shadow-ink`.
