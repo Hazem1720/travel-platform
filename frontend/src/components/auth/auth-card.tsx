@@ -17,7 +17,7 @@ export function AuthCard({
 }) {
   return (
     <FadeIn className="w-full">
-      <div className="relative overflow-hidden rounded-[22px] border bg-card text-card-foreground shadow-[0_30px_50px_-34px_color-mix(in_oklch,var(--foreground),transparent_35%)]">
+      <div className="relative overflow-hidden rounded-[22px] border bg-card text-card-foreground shadow-[0_30px_50px_-34px_color-mix(in_oklch,var(--shadow-ink),transparent_35%)]">
         <div aria-hidden className="h-2.5 livery-band" />
         <div className="px-6 pt-7 pb-6 sm:px-8">
           <h1 className="text-[1.6rem] leading-tight font-extrabold">

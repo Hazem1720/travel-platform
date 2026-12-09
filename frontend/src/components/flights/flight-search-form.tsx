@@ -43,7 +43,7 @@ export function FlightSearchForm({
     <form
       action="/flights"
       method="get"
-      className="grid drop-shadow-[0_24px_30px_color-mix(in_oklch,var(--foreground),transparent_82%)] lg:grid-cols-[minmax(0,1fr)_240px]"
+      className="grid drop-shadow-[0_24px_30px_color-mix(in_oklch,var(--shadow-ink),transparent_82%)] lg:grid-cols-[minmax(0,1fr)_240px]"
     >
       <div className="relative grid gap-5 overflow-hidden rounded-t-[22px] bg-card p-6 pt-8 text-card-foreground lg:rounded-l-[22px] lg:rounded-tr-none lg:ticket-notch lg:[--notch-x:100%]">
         <div aria-hidden className="absolute inset-x-0 top-0 h-2 livery-band" />

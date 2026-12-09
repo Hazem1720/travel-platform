@@ -40,7 +40,7 @@ export default async function ProfilePage() {
       <PageHeader title="Profile" description="Your account details." />
       <div className="grid max-w-3xl gap-6">
         {/* A frequent-flyer style member card. */}
-        <div className="relative overflow-hidden rounded-[22px] bg-chrome text-chrome-foreground shadow-[0_24px_40px_-30px_color-mix(in_oklch,var(--foreground),transparent_30%)]">
+        <div className="relative overflow-hidden rounded-[22px] bg-chrome text-chrome-foreground shadow-[0_24px_40px_-30px_color-mix(in_oklch,var(--shadow-ink),transparent_30%)]">
           <div className="flex flex-wrap items-center gap-5 px-6 pt-6 pb-7 sm:px-8">
             <span
               aria-hidden

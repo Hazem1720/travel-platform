@@ -241,20 +241,20 @@ On phones the homepage hero tightens: a one-line product statement replaces the 
 
 Depth is physical and soft: objects (the pass, result tickets, trip cards) cast long, low, tinted drop shadows as if lying on a desk, while bands and bars are flat colour. Shadows are tinted with the world's own ink through `color-mix`, never pure black, and lift on hover rather than sit heavy at rest. The pass also tilts toward the pointer (up to 4 degrees) inside a 1600px perspective, and its printer slot is recessed with an inset shadow mixed from `stub-ink`.
 
-The ink for shadows is `--shadow-ink`: the ink by day, the slot's near-black at night, because the night ink is pale and a shadow mixed from it glows. The stock Card and the overlays use it; the first four shadows below still mix from `--foreground` and move to `--shadow-ink` when their pages are restyled.
+The ink for shadows is `--shadow-ink`: the ink by day, the slot's near-black at night, because the night ink is pale and a shadow mixed from it glows. Every ink shadow below mixes from it (the printed pass mixes from `chrome-deep`, which is dark in both themes). The one exception is the luggage-tag eyelet, a rim drawn in `--foreground` around the punched hole rather than a cast shadow.
 
 ### Shadow Vocabulary
 - **Printed pass** (`drop-shadow(0 30px 40px color-mix(in oklch, var(--chrome-deep), transparent 45%))`): the boarding pass on the teal hero.
-- **Ticket on paper** (`drop-shadow(0 24px 30px color-mix(in oklch, var(--foreground), transparent 82%))`): the flights search form.
-- **Result ticket at rest** (`0 18px 30px -26px color-mix(in oklch, var(--foreground), transparent 35%)`): flight cards, which rise 2px on hover.
-- **Card lift** (`0 30px 50px -28px color-mix(in oklch, var(--foreground), transparent 45%)`): trip cards on hover, with a 6px rise and a 1 degree tilt.
+- **Ticket on paper** (`drop-shadow(0 24px 30px color-mix(in oklch, var(--shadow-ink), transparent 82%))`): the flights search form.
+- **Result ticket at rest** (`0 18px 30px -26px color-mix(in oklch, var(--shadow-ink), transparent 35%)`): flight cards, which rise 2px on hover.
+- **Card lift** (`0 30px 50px -28px color-mix(in oklch, var(--shadow-ink), transparent 45%)`): trip cards on hover, with a 6px rise and a 1 degree tilt.
 - **Card at rest** (`0 18px 30px -28px color-mix(in oklch, var(--shadow-ink), transparent 40%)`): the stock Card.
 - **Overlay** (`overlay-shadow`: a `0 24px 48px -20px` drop at 45% plus a `0 2px 6px -1px` contact shadow at 15%, both from `--shadow-ink`): dialogs, menus and toasts, which float above the page.
 
 ### Named Rules
 **The Object-Not-Panel Rule.** Only things that are objects in the world (tickets, tags, cards, and the overlays that float over them) cast shadows. Chrome bars, bands and fields are flat.
 
-**The Night Shadow Rule.** Mix every new shadow from `--shadow-ink`, never `--foreground`. At night the ink is near-white, so a shadow mixed from it glows instead of falling.
+**The Night Shadow Rule.** Mix every shadow from `--shadow-ink`, never `--foreground`. At night the ink is near-white, so a shadow mixed from it glows instead of falling.
 
 ## Shapes
 
