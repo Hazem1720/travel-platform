@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCheck, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
+import { setUnreadCount } from "@/components/notifications/unread-count";
 import { Button } from "@/components/ui/button";
 import { api, errorMessage, unwrap } from "@/lib/api/client";
 import type { Schema } from "@/lib/api/types";
@@ -11,14 +12,29 @@ import { cn } from "@/lib/utils";
 
 type Notification = Schema<"NotificationDto">;
 
-// "2026-12-05T12:30:00.000Z" -> "5 Dec, 14:30" in the viewer's time zone.
-const timeFormat = new Intl.DateTimeFormat("en-GB", {
+// "2026-12-05T12:30:00.000Z" -> "5 Dec, 14:30" in the viewer's time zone,
+// with the year added when it is not this year ("5 Dec 2025, 14:30").
+const clock = {
   day: "numeric",
   month: "short",
   hour: "2-digit",
   minute: "2-digit",
   hourCycle: "h23",
+} as const;
+const thisYearFormat = new Intl.DateTimeFormat("en-GB", clock);
+const otherYearFormat = new Intl.DateTimeFormat("en-GB", {
+  ...clock,
+  year: "numeric",
 });
+
+function formatTime(iso: string): string {
+  const date = new Date(iso);
+  const format =
+    date.getFullYear() === new Date().getFullYear()
+      ? thisYearFormat
+      : otherYearFormat;
+  return format.format(date);
+}
 
 /**
  * GEN-01: one page of notifications with "Mark as read" and "Mark all as
@@ -26,12 +42,26 @@ const timeFormat = new Intl.DateTimeFormat("en-GB", {
  * request the rows update in place (no reload); a failed request shows a
  * toast and changes nothing (GEN-16).
  */
-export function NotificationList({ initial }: { initial: Notification[] }) {
+export function NotificationList({
+  initial,
+  initialUnread,
+}: {
+  initial: Notification[];
+  /** Unread across every page (GEN-01); null if the count request failed. */
+  initialUnread: number | null;
+}) {
   const [items, setItems] = useState(initial);
   // The id being marked, or "all" while "Mark all as read" runs.
   const [pending, setPending] = useState<string | null>(null);
+  // Without the server count, fall back to this page's unread rows.
+  const [unread, setUnread] = useState(
+    () => initialUnread ?? initial.filter((n) => n.readAt === null).length,
+  );
 
-  const hasUnread = items.some((n) => n.readAt === null);
+  // The header shows the same count; keep it in step with this page.
+  useEffect(() => {
+    setUnreadCount(unread);
+  }, [unread]);
 
   async function markRead(id: string) {
     setPending(id);
@@ -44,6 +74,7 @@ export function NotificationList({ initial }: { initial: Notification[] }) {
       setItems((list) =>
         list.map((n) => (n._id === id ? { ...n, readAt: updated.readAt } : n)),
       );
+      setUnread((u) => Math.max(0, u - 1));
     } catch (err) {
       toast.error(errorMessage(err));
     } finally {
@@ -57,6 +88,7 @@ export function NotificationList({ initial }: { initial: Notification[] }) {
       await unwrap(api.PATCH("/api/notifications/read-all"));
       const now = new Date().toISOString();
       setItems((list) => list.map((n) => ({ ...n, readAt: n.readAt ?? now })));
+      setUnread(0);
     } catch (err) {
       toast.error(errorMessage(err));
     } finally {
@@ -66,8 +98,15 @@ export function NotificationList({ initial }: { initial: Notification[] }) {
 
   return (
     <div className="space-y-4">
-      {hasUnread && (
-        <div className="flex justify-end">
+      <div className="flex min-h-9 flex-wrap items-center justify-between gap-3">
+        {/* Mono figures (Departures Board Rule); read out when it changes. */}
+        <p
+          aria-live="polite"
+          className="font-mono text-[13px] font-semibold text-muted-foreground tabular-nums"
+        >
+          {unread ? `${unread} unread` : "All read"}
+        </p>
+        {unread > 0 && (
           <Button
             variant="outline"
             size="sm"
@@ -81,17 +120,18 @@ export function NotificationList({ initial }: { initial: Notification[] }) {
             )}
             Mark all as read
           </Button>
-        </div>
-      )}
+        )}
+      </div>
 
-      <ul className="divide-y rounded-xl border">
+      {/* One paper card with dashed rules between rows, like the profile details. */}
+      <ul className="divide-y divide-dashed overflow-hidden rounded-[20px] border bg-card text-card-foreground">
         {items.map((n) => {
           const unread = n.readAt === null;
           return (
             <li
               key={n._id}
               className={cn(
-                "flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between",
+                "flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6",
                 unread && "bg-secondary/40",
               )}
             >
@@ -117,18 +157,19 @@ export function NotificationList({ initial }: { initial: Notification[] }) {
                       zones; the browser's (the viewer's) time wins. */}
                   <time
                     dateTime={n.createdAt}
-                    className="text-sm text-muted-foreground"
+                    className="font-mono text-[12px] font-semibold text-muted-foreground tabular-nums"
                     suppressHydrationWarning
                   >
-                    {timeFormat.format(new Date(n.createdAt))}
+                    {formatTime(n.createdAt)}
                   </time>
                 </div>
               </div>
+              {/* ml-2 on phones: the label lines up with the message above. */}
               {unread && (
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="self-start sm:self-center"
+                  className="ml-2 self-start sm:ml-0 sm:self-center"
                   onClick={() => markRead(n._id)}
                   disabled={pending !== null}
                 >

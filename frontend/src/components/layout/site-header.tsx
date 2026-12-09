@@ -6,6 +6,10 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 
+import {
+  useUnreadCount,
+  useUnreadCountSync,
+} from "@/components/notifications/unread-count";
 import { useSession } from "@/components/providers/session-provider";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -20,6 +24,9 @@ export function SiteHeader() {
   const { user } = useSession();
   const [open, setOpen] = useState(false);
   const links = mainNav(user?.role ?? null);
+  // GEN-01: one unread-count request per page view, shared by the user menu.
+  useUnreadCountSync();
+  const unread = useUnreadCount();
 
   const isActive = (href: string) =>
     pathname === href ||
@@ -58,12 +65,25 @@ export function SiteHeader() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
+            className="relative md:hidden"
+            aria-label={
+              open
+                ? "Close menu"
+                : unread
+                  ? `Open menu, ${unread} unread notifications`
+                  : "Open menu"
+            }
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
           >
             {open ? <X /> : <Menu />}
+            {/* On phones the user menu sits inside this menu, so the dot says something is waiting. */}
+            {!open && !!unread && (
+              <span
+                aria-hidden
+                className="absolute top-1.5 right-1.5 size-2.5 rounded-full bg-accent ring-2 ring-background"
+              />
+            )}
           </Button>
         </div>
       </div>

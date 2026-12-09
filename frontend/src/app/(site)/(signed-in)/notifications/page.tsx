@@ -31,9 +31,12 @@ export default async function NotificationsPage({
 }: PageProps<"/notifications">) {
   const page = parsePage((await searchParams).page);
   const api = await serverApi();
-  const { data, error, response } = await api.GET("/api/notifications", {
-    params: { query: { page } },
-  });
+  // The page and the unread count (GEN-01) in parallel. The count covers
+  // every page, so "Mark all as read" shows even when this page is all read.
+  const [{ data, error, response }, unread] = await Promise.all([
+    api.GET("/api/notifications", { params: { query: { page } } }),
+    api.GET("/api/notifications/unread-count"),
+  ]);
 
   return (
     <div>
@@ -70,7 +73,11 @@ export default async function NotificationsPage({
       ) : (
         <>
           {/* key: a new page starts the list fresh instead of keeping the old rows. */}
-          <NotificationList key={data.meta.page} initial={data.data} />
+          <NotificationList
+            key={data.meta.page}
+            initial={data.data}
+            initialUnread={unread.data?.count ?? null}
+          />
           <Pagination
             page={data.meta.page}
             totalPages={data.meta.totalPages}
