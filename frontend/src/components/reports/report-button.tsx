@@ -13,6 +13,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/common/form-field";
@@ -64,7 +65,14 @@ export function ReportButton({ targetType, targetId }: ReportButtonProps) {
       toast.success("Thanks, a moderator will review it");
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
+        // Nothing left to do in the dialog: close it.
+        setOpen(false);
+        setReason("");
         toast.error("You already reported this");
+      } else if (err instanceof ApiError && err.status === 404) {
+        setOpen(false);
+        setReason("");
+        toast.error(errorMessage(err));
       } else if (err instanceof ApiError && err.fieldErrors.reason?.length) {
         setReasonErrors(err.fieldErrors.reason);
       } else {
@@ -96,64 +104,55 @@ export function ReportButton({ targetType, targetId }: ReportButtonProps) {
   }
 
   return (
-    <>
-      <Button
-        type="button"
-        variant="ghost"
-        size="sm"
-        onClick={() => setOpen(true)}
-      >
-        <Flag aria-hidden />
-        Report
-      </Button>
+    // The button is the dialog's trigger, so focus returns to it on close.
+    <Dialog open={open} onOpenChange={closeDialog}>
+      <DialogTrigger asChild>
+        <Button type="button" variant="ghost" size="sm">
+          <Flag aria-hidden />
+          Report
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Report this content</DialogTitle>
+          <DialogDescription>
+            Tell us why you are reporting this content. A moderator will review
+            your report.
+          </DialogDescription>
+        </DialogHeader>
 
-      <Dialog open={open} onOpenChange={closeDialog}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Report this content</DialogTitle>
-            <DialogDescription>
-              Tell us why you are reporting this content. A moderator will
-              review your report.
-            </DialogDescription>
-          </DialogHeader>
+        <FormField label="Reason" htmlFor="report-reason" errors={reasonErrors}>
+          <Textarea
+            id="report-reason"
+            value={reason}
+            onChange={(event) => setReason(event.target.value)}
+            placeholder="Describe the issue..."
+            aria-invalid={reasonErrors.length > 0}
+            disabled={pending}
+            rows={4}
+          />
+        </FormField>
 
-          <FormField
-            label="Reason"
-            htmlFor="report-reason"
-            errors={reasonErrors}
+        <DialogFooter>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => closeDialog(false)}
+            disabled={pending}
           >
-            <Textarea
-              id="report-reason"
-              value={reason}
-              onChange={(event) => setReason(event.target.value)}
-              placeholder="Describe the issue..."
-              aria-invalid={reasonErrors.length > 0}
-              disabled={pending}
-              rows={4}
-            />
-          </FormField>
+            Cancel
+          </Button>
 
-          <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => closeDialog(false)}
-              disabled={pending}
-            >
-              Cancel
-            </Button>
-
-            <Button
-              type="button"
-              onClick={submitReport}
-              disabled={!reason.trim() || pending}
-            >
-              {pending && <Loader2 className="animate-spin" aria-hidden />}
-              Send
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </>
+          <Button
+            type="button"
+            onClick={submitReport}
+            disabled={!reason.trim() || pending}
+          >
+            {pending && <Loader2 className="animate-spin" aria-hidden />}
+            Send
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
