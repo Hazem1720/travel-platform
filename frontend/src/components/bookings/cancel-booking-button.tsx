@@ -195,7 +195,11 @@ export function CancelBookingButton({
             className={buttonVariants({ variant: "destructive" })}
           >
             {pending && <Loader2 className="animate-spin" />}
-            Cancel and refund {quote ? money(quote.refundAmount) : ""}
+            {!quote
+              ? "Cancel"
+              : quote.refundAmount > 0
+                ? `Cancel and refund ${money(quote.refundAmount)}`
+                : "Cancel without refund"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
