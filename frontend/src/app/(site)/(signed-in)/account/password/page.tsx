@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { ChangePasswordForm } from "@/components/account/change-password-form";
 import { PageHeader } from "@/components/common/page-header";
-import { Card, CardContent } from "@/components/ui/card";
 import { requireUser } from "@/lib/auth/session";
 
 // Rendering: Dynamic SSR (session). Also where a temporary password must be changed.
@@ -21,11 +20,13 @@ export default async function ChangePasswordPage() {
         title="Change password"
         description="Enter your current password, then choose a new one."
       />
-      <Card className="max-w-lg">
-        <CardContent>
+      {/* A paper ticket with a livery cap, like the login and sign-up cards. */}
+      <div className="relative max-w-lg overflow-hidden rounded-[22px] border bg-card text-card-foreground shadow-[0_30px_50px_-34px_color-mix(in_oklch,var(--shadow-ink),transparent_35%)]">
+        <div aria-hidden className="h-2.5 livery-band" />
+        <div className="px-6 py-7 sm:px-8">
           <ChangePasswordForm mustChangePassword={user.mustChangePassword} />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </>
   );
 }

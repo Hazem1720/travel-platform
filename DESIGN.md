@@ -282,6 +282,7 @@ Chunky and confident, always bold Switzer.
 - **Empty state:** an empty ticket: paper fill, 20px corners, a 2px dashed edge, a `secondary` icon disc, a Switzer bold title and a muted line, with an optional action. Whole-page messages (not found, errors) add a livery cap.
 - **Page header:** the Panchang 800 headline (clamp(1.8rem, 3.4vw, 2.9rem)) with a muted 1.125rem lead held to 28rem, actions to the right on wide screens. It does not animate: it is on every page, and a fade would hide the title until JavaScript loads.
 - **Pagination:** outline Previous and Next buttons either side of a mono "Page 2 of 5" with tabular figures.
+- **Alert:** 12px corners, a 1px border and a small icon. `destructive` and `success` tint the box and colour the text; `warning` (something the visitor must act on, such as replacing a temporary password) tints the box at 15% but keeps the text `foreground`, because warning yellow is too light to read on paper. Its icon is the warning colour darkened toward `warning-foreground` in light mode and plain `warning` in dark.
 
 ### Inputs / Fields
 - **On a pass (homepage and /flights):** fields are open cells divided by hairline and dashed rules, a mono label over an 18px bold value, no helper text; an optional field says so in its label ("Return · optional") and passenger counts carry short age hints. A focused cell turns its label `primary`.

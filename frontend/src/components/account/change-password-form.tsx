@@ -113,7 +113,7 @@ export function ChangePasswordForm({
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5">
       {mustChangePassword && (
-        <Alert>
+        <Alert variant="warning">
           <KeyRound />
           <AlertTitle>Please choose a new password</AlertTitle>
           <AlertDescription>
