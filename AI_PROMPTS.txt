@@ -1669,3 +1669,13 @@ Yes, start ACC-07 (the forgot password and reset password pages still said "Not 
 How the output was used:
 Claude built the two pages on the backend routes that already existed. Forgot password asks for an email, checks its shape before sending, and always answers "Check your email" so it does not reveal who has an account. Reset password reads the token from the emailed link, checks the password rule and the confirmation before sending, shows "Request a new link" for an incomplete, used or expired link, and on success sends the user to log in with a notice. The password rule hint moved to lib/auth/password.ts so the change password form and this one say the same. While typing the call, Claude found that two backend classes were both named ResetPasswordDto (admin and auth), so Swagger documented POST /api/auth/reset-password with the admin's temporaryPassword body; the admin class was renamed AdminResetPasswordDto and the OpenAPI file and frontend types regenerated. Checked in the running app with a TEST account whose reset token was set in the database: wrong inputs, a made-up link, the full reset, then the old password failing, the new one working and the link refusing a second use. The TEST account was deleted afterwards.
 ================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-16
+Prompt:
+yes and run the backend and frontend so i can see the website (yes to removing the page fade that the design review found)
+How the output was used:
+The design review found that every page was server-rendered at opacity 0 and shifted down until JavaScript loaded, because app/(site)/template.tsx wrapped each page in a motion fade; on a slow connection or without JavaScript the page stayed blank. DESIGN.md says the page header must not animate for exactly this reason. Claude used the animate skill's first question (should this animate at all): page changes happen many times per visit and the fade had no purpose beyond hiding the page, so it was removed rather than tuned. The template file was deleted, and the auth card, which holds the title and form of the login, register and password pages, no longer fades in either. The home page's own hero and scroll animations were left as they are. Checked against the dev server: the server HTML of /blog and /login had one hidden wrapper each before and none after, every other page except home has none, and moving between pages works with no new console errors.
+================================================
