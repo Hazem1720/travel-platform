@@ -1619,3 +1619,13 @@ fix them first (the setup issues the Impeccable design tool reported: /impeccabl
 How the output was used:
 Claude ran the Impeccable doctor and fixed what it reported. The design sidecar (.impeccable/design.json), which the design tool reads next to DESIGN.md, was out of date: its shadows were still mixed from --foreground (they glow in dark mode), and it lacked the Night Shadow Rule, the card-at-rest and overlay shadows, the dialog timing and a dialog sample; it was refreshed from DESIGN.md without changing DESIGN.md, and a broken "·" character in one sample was fixed. The project's build path was recorded as "code", which is how every page has been built. The design hook (which checks UI edits as they are made) was turned on for this computer only, and .claude/settings.local.json, where it is wired, was added to .gitignore so it cannot be committed. Not done, on purpose: shortening DESIGN.md into a map, because the team reads the full guide while building pages.
 ================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-13
+Prompt:
+see what the open pr of hasan has and see why it fails and fix and merge
+How the output was used:
+Claude found that PR #311 (Hasan's demo seed) failed the backend CI job on the GEN-13 test in src/common/backend-enforcement.spec.ts, which checks that every password write in the code is a bcrypt hash. The seed did hash with bcrypt, but kept the result in a variable named "hash" and wrote "passwordHash: hash", a form the check cannot verify. The variable was renamed to passwordHash and written with the shorthand form the check accepts, so the test was not weakened. Build, all unit tests and the read-only eslint check were run before the change was pushed to Hasan's branch.
+================================================

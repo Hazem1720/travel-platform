@@ -404,7 +404,10 @@ async function run() {
 
     // Travellers: a random password nobody knows, so nobody can log in.
     for (const a of AUTHORS) {
-      const hash = await bcrypt.hash(randomBytes(24).toString('hex'), 10);
+      const passwordHash = await bcrypt.hash(
+        randomBytes(24).toString('hex'),
+        10,
+      );
       await users.updateOne(
         { _id: oid(`user:${a.key}`) },
         {
@@ -417,7 +420,7 @@ async function run() {
             emailVerified: true,
           },
           $setOnInsert: {
-            passwordHash: hash,
+            passwordHash,
             acceptedTermsAt: new Date(),
             createdAt: new Date(Date.now() - 60 * DAY),
           },
