@@ -2463,10 +2463,12 @@ export interface components {
         };
         ResetPasswordDto: {
             /**
-             * @description Temporary password: at least 8 characters with a letter and a digit. The account must replace it at its next login.
-             * @example TempPass123
+             * @description The token from the emailed link
+             * @example 3f2b8c1e6a8d4e0f9b1a2c3d4e5f6a7b3f2b8c1e6a8d4e0f9b1a2c3d4e5f6a7b
              */
-            temporaryPassword: string;
+            token: string;
+            /** @example NewPassw0rd1 */
+            newPassword: string;
         };
         UpdateProfileDto: {
             /** @example Sara Ali */
@@ -5216,6 +5218,13 @@ export interface components {
         AccountPageDto: {
             data: components["schemas"]["AccountDto"][];
             meta: components["schemas"]["PageMetaDto"];
+        };
+        AdminResetPasswordDto: {
+            /**
+             * @description Temporary password: at least 8 characters with a letter and a digit. The account must replace it at its next login.
+             * @example TempPass123
+             */
+            temporaryPassword: string;
         };
         BookingUserDto: {
             /** @example 6735a1f4c1a2b3c4d5e6f001 */
@@ -12937,7 +12946,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ResetPasswordDto"];
+                "application/json": components["schemas"]["AdminResetPasswordDto"];
             };
         };
         responses: {
