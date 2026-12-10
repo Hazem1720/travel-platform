@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { KeyRound } from "lucide-react";
 
+import {
+  DeactivateAccount,
+  ProfileEditor,
+} from "@/components/account/profile-editor";
 import { PageHeader } from "@/components/common/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,7 +14,7 @@ import { requireUser } from "@/lib/auth/session";
 
 // Rendering: Dynamic SSR (session). Reference for a protected server page:
 // the user comes from GET /api/auth/me on the server with the visitor's
-// cookie. TODO(ACC-09, ACC-12): edit form and account deactivation.
+// cookie. Editing (ACC-09) and deactivation (ACC-12) are Client Components.
 export const metadata: Metadata = { title: "Profile" };
 
 export default async function ProfilePage() {
@@ -96,6 +100,17 @@ export default async function ProfilePage() {
             </div>
           ))}
         </dl>
+
+        <ProfileEditor
+          user={{
+            name: user.name,
+            phone: user.phone,
+            preferredCurrency: user.preferredCurrency,
+          }}
+        />
+
+        {/* ACC-12 is for travellers; staff accounts are managed by an admin. */}
+        {user.role === "user" && <DeactivateAccount />}
       </div>
     </>
   );

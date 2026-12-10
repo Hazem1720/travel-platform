@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { PageHeader } from "@/components/common/page-header";
 
@@ -165,10 +166,16 @@ export default function TermsAndPrivacyPage() {
           <section aria-labelledby="leaving" className="space-y-4">
             <h2 id="leaving">Leaving Wayfare</h2>
             <p>
-              You can deactivate your account, unless you still have an upcoming
-              confirmed booking. After that you cannot log in, your stories and
-              public trips are hidden, and your comments and reviews show as
-              &ldquo;Deleted user&rdquo;.
+              You can deactivate your account from your{" "}
+              <Link
+                href="/account"
+                className="font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                account page
+              </Link>
+              , unless you still have an upcoming confirmed booking. After that
+              you cannot log in, your stories and public trips are hidden, and
+              your comments and reviews show as &ldquo;Deleted user&rdquo;.
             </p>
           </section>
         </article>
