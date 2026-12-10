@@ -1719,3 +1719,13 @@ Prompt:
 How the output was used:
 Claude added a hold bar above the ticket on the flight and hotel booking pages while a hold is active: "Your seats are held for 9:53 · total $260.00" with a mustard "Pay now" that jumps to the payment panel. It stays pinned under the header while the page scrolls, turns red in the last minute, and tells screen readers at 5 minutes and at 1 minute (only those two moments, not every second). On the bookings list an unpaid hold now says "Pay within 9:37" instead of only "Awaiting payment", and "Hold ended" once it runs out. The countdown is one shared hook used by the payment panel too, and the ticking text skips React's hydration warning. Checked in the running app at phone size with a TEST traveller's flight hold: the bar is on the first screen, stays pinned after scrolling, "Pay now" lands on the payment panel just below it, and the list shows the time left with no console warnings. Typecheck, lint and the Impeccable detector are clean.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-15, GEN-17
+Prompt:
+5 major but dont stop for review (F3 and F4 of the signed-in pages critique: the hotel moderator's rooms page zoomed out sideways on phones, and tapping a flight on the airline moderator's bookings page seemed to do nothing on phones)
+How the output was used:
+F3: the night grid's sideways scroller on /moderator/hotel/rooms had no position, so the screen-reader text inside it (absolutely positioned) escaped it and made the page 453px wide on a 375px phone, which then zoomed out. Claude added relative to the scroller, and raised the night labels from 10px to DESIGN.md's smallest 11px label. F4: on /moderator/airline/bookings the chosen flight's details load under the whole list on phones, about 1,100px down, so a tap looked like nothing happened. Each flight link now jumps to the details (#flight-detail, kept clear of the sticky header). Checked in the running app at phone size with TEST moderators (deleted afterwards): the rooms page is exactly 375px wide at scale 1 with 11px labels, and tapping the fourth flight lands on its details 96px from the top. Typecheck, lint and the Impeccable detector are clean.
+================================================

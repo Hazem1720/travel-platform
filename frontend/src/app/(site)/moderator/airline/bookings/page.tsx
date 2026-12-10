@@ -112,7 +112,9 @@ export default async function AirlineBookingsPage({
                 return (
                   <li key={f._id}>
                     <Link
-                      href={href({ flight: f._id })}
+                      // On phones the details sit under the whole list, so
+                      // the link jumps to them (GEN-15).
+                      href={`${href({ flight: f._id })}#flight-detail`}
                       aria-current={on ? "page" : undefined}
                       className={cn(
                         "grid gap-1 rounded-2xl border-2 bg-card px-4 py-3 text-card-foreground transition-colors duration-150 ease-out focus-visible:ring-4 focus-visible:ring-ring/50 focus-visible:outline-none",
@@ -153,7 +155,11 @@ export default async function AirlineBookingsPage({
             )}
           </nav>
 
-          <section aria-label="The chosen flight" className="grid gap-5">
+          <section
+            id="flight-detail"
+            aria-label="The chosen flight"
+            className="grid scroll-mt-24 gap-5"
+          >
             {apiError && (
               <Alert variant="destructive">
                 <AlertTitle>{apiError.message}</AlertTitle>

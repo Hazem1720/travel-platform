@@ -177,7 +177,10 @@ export default async function RoomsPage({
             </div>
 
             {/* The nights: the only part that scrolls sideways on a phone. */}
-            <div className="-mx-1 overflow-x-auto px-1 pb-1">
+            {/* relative: the sr-only text inside is absolutely positioned;
+                without it, it escapes the scroller and widens the page on
+                phones, which then zoom out (GEN-15). */}
+            <div className="relative -mx-1 overflow-x-auto px-1 pb-1">
               <ol
                 className="grid w-max grid-flow-col gap-1"
                 aria-label={`Room ${room.name}, ${nights} nights from ${from}`}
@@ -191,7 +194,7 @@ export default async function RoomsPage({
                       key={n.date}
                       className="grid justify-items-center gap-1"
                     >
-                      <span className="font-mono text-[10px] font-semibold text-muted-foreground tabular-nums">
+                      <span className="font-mono text-[11px] font-semibold text-muted-foreground tabular-nums">
                         {weekday(n.date)}
                         <br />
                         {day}
