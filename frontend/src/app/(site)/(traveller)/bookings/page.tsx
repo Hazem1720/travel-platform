@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/common/empty-state";
 import { PageHeader } from "@/components/common/page-header";
 import { Pagination } from "@/components/common/pagination";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { HoldTimer } from "@/components/payments/hold-timer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ApiError, errorMessage } from "@/lib/api/errors";
@@ -195,6 +196,7 @@ function Row({
   reference,
   lines,
   status,
+  expiresAt,
   total,
   action,
 }: {
@@ -203,6 +205,7 @@ function Row({
   reference: string | null;
   lines: string[];
   status: string;
+  expiresAt?: string | null;
   total: number;
   action?: React.ReactNode;
 }) {
@@ -225,7 +228,11 @@ function Row({
       {/* Phones: a stub under a dashed tear line. Wider: a column on the right. */}
       <div className="flex w-full items-center gap-3 border-t border-dashed pt-3 sm:w-auto sm:border-0 sm:pt-0">
         <div className="flex flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 sm:grid sm:flex-none sm:justify-items-end sm:text-right">
-          <Badge variant={s.variant}>{s.label}</Badge>
+          {status === "PendingPayment" ? (
+            <HoldTimer expiresAt={expiresAt ?? null} />
+          ) : (
+            <Badge variant={s.variant}>{s.label}</Badge>
+          )}
           <p className="font-mono text-base font-semibold tabular-nums">
             {money(total)}
           </p>
@@ -276,6 +283,7 @@ function FlightRow({
         `${out.cabin} · ${b.passengers.map((p) => p.fullName).join(", ")}`,
       ]}
       status={b.status}
+      expiresAt={b.expiresAt}
       total={b.totalAmount}
     />
   );
@@ -297,6 +305,7 @@ function HotelRow({
         `${b.rooms.map((r) => r.name).join(", ")} · ${guests} guest${guests === 1 ? "" : "s"}`,
       ]}
       status={b.status}
+      expiresAt={b.expiresAt}
       total={b.totalAmount}
     />
   );

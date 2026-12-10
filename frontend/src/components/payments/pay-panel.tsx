@@ -16,6 +16,7 @@ import {
 import { ApiError, api, errorMessage, unwrap } from "@/lib/api/client";
 import type { Schema } from "@/lib/api/types";
 import { money } from "@/lib/flights/format";
+import { formatLeft, useSecondsLeft } from "@/lib/payments/countdown";
 import {
   loadStripe,
   type StripeElements,
@@ -39,16 +40,8 @@ function messageOf(err: unknown): string {
 
 /** "mm:ss" left until `until`, or null once it has passed. */
 function useCountdown(until: string | null): string | null {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, []);
-  if (!until) return null;
-  const left = Math.max(0, Date.parse(until) - now);
-  if (!left) return null;
-  const s = Math.floor(left / 1000);
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const left = useSecondsLeft(until);
+  return left === null ? null : formatLeft(left);
 }
 
 /**
@@ -194,7 +187,7 @@ export function PayPanel({
 
   if (!left) {
     return (
-      <Alert variant="destructive">
+      <Alert id="pay" variant="destructive" className="scroll-mt-40">
         <TimerReset />
         <AlertTitle>The 10-minute hold has ended</AlertTitle>
         <AlertDescription>
@@ -205,11 +198,14 @@ export function PayPanel({
   }
 
   return (
-    <Card className="border-2 border-accent">
+    <Card id="pay" className="scroll-mt-40 border-2 border-accent">
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center justify-between gap-2">
           <span>Complete your payment</span>
-          <span className="rounded-full bg-warning px-3 py-1 font-mono text-sm font-bold text-warning-foreground tabular-nums">
+          <span
+            suppressHydrationWarning
+            className="rounded-full bg-warning px-3 py-1 font-mono text-sm font-bold text-warning-foreground tabular-nums"
+          >
             {left} left
           </span>
         </CardTitle>

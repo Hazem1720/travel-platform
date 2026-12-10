@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/common/page-header";
 import { CancelBookingButton } from "@/components/bookings/cancel-booking-button";
 import { Barcode } from "@/components/flights/flight-pass";
 import { HotelPhoto } from "@/components/hotels/hotel-bits";
+import { HoldBar } from "@/components/payments/hold-bar";
 import { PayPanel } from "@/components/payments/pay-panel";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -101,6 +102,14 @@ export default async function HotelBookingPage({
             the details.
           </AlertDescription>
         </Alert>
+      )}
+
+      {pending && booking.expiresAt && (
+        <HoldBar
+          expiresAt={booking.expiresAt}
+          total={booking.totalAmount}
+          what="rooms"
+        />
       )}
 
       <StayPass booking={booking} />
