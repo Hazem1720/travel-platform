@@ -1629,3 +1629,13 @@ see what the open pr of hasan has and see why it fails and fix and merge
 How the output was used:
 Claude found that PR #311 (Hasan's demo seed) failed the backend CI job on the GEN-13 test in src/common/backend-enforcement.spec.ts, which checks that every password write in the code is a bcrypt hash. The seed did hash with bcrypt, but kept the result in a variable named "hash" and wrote "passwordHash: hash", a form the check cannot verify. The variable was renamed to passwordHash and written with the shorthand form the check accepts, so the test was not weakened. Build, all unit tests and the read-only eslint check were run before the change was pushed to Hasan's branch.
 ================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: ACC-10, GEN-02, GEN-03, GEN-04, GEN-05
+Prompt:
+Yes, go ahead (with the audit plan, including: mark ACC-10, GEN-02 and GEN-04 Done with the evidence and close their issues)
+How the output was used:
+Claude checked the open M2 requirements against develop and the running app. ACC-10 (a guest is sent to log in and back to the booking or the story editor), GEN-02 (messages under each form field) and GEN-04 (empty states on every list and search) were already built, so they are marked Done with the evidence. GEN-03 is In Review with #312, and GEN-05 stays In Progress with #313 added and the hotel room picker noted as the open question. The CSV was edited and the .xlsx updated from it with scripts/sync-tracker-xlsx.py, which also moved the Summary counts; only the team columns changed.
+================================================
