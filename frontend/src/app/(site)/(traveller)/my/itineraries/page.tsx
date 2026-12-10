@@ -12,7 +12,7 @@ import { loadPlaces } from "@/lib/hotels/places";
 import { initials, tripDate } from "@/lib/itineraries/public";
 
 // Rendering: Dynamic SSR (session).
-export const metadata: Metadata = { title: "My itineraries" };
+export const metadata: Metadata = { title: "My trips" };
 
 /**
  * ITN-01 / ITN-03: my trips, most recently updated first, and a new one.

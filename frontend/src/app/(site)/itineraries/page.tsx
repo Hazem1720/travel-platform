@@ -23,7 +23,7 @@ import {
 } from "@/lib/itineraries/public";
 
 // Rendering: Dynamic SSR: search depends on the URL.
-export const metadata: Metadata = { title: "Public itineraries" };
+export const metadata: Metadata = { title: "Shared trips" };
 
 const tile =
   "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";

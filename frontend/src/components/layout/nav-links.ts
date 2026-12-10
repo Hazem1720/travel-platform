@@ -22,13 +22,13 @@ export function mainNav(role: Role | null): NavLink[] {
       return [
         { href: "/moderator/hotel", label: "My hotel" },
         { href: "/moderator/hotel/rooms", label: "Rooms" },
-        { href: "/moderator/hotel/bookings", label: "Reservations" },
+        { href: "/moderator/hotel/bookings", label: "Bookings" },
       ];
     default:
       return [
         { href: "/flights", label: "Flights" },
         { href: "/hotels", label: "Hotels" },
-        { href: "/itineraries", label: "Itineraries" },
+        { href: "/itineraries", label: "Trips" },
         { href: "/blog", label: "Blog" },
       ];
   }
@@ -37,8 +37,8 @@ export function mainNav(role: Role | null): NavLink[] {
 /** The user menu (top right) for a logged-in traveller. */
 export const ACCOUNT_LINKS: NavLink[] = [
   { href: "/bookings", label: "My bookings" },
-  { href: "/my/itineraries", label: "My itineraries" },
-  { href: "/my/posts", label: "My posts" },
+  { href: "/my/itineraries", label: "My trips" },
+  { href: "/my/posts", label: "My stories" },
   { href: "/notifications", label: "Notifications" },
   { href: "/account", label: "Profile" },
 ];

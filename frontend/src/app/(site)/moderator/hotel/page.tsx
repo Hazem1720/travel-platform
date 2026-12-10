@@ -97,7 +97,7 @@ export default async function MyHotelPage() {
             </Button>
             <Button variant="outline" asChild>
               <Link href="/moderator/hotel/bookings">
-                <ClipboardList /> Reservations
+                <ClipboardList /> Bookings
               </Link>
             </Button>
             <Button variant="outline" asChild>
