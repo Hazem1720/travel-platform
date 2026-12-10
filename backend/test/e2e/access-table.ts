@@ -138,6 +138,7 @@ export const ACCESS: Record<string, Access> = {
   'GET /api/admin/audit-logs': 'admin',
   'GET /api/admin/bookings': 'admin',
   'GET /api/admin/content/:type/:id': 'admin',
+  'GET /api/admin/providers': 'admin',
   'GET /api/admin/reports': 'admin',
   'PATCH /api/admin/accounts/:id/reactivate': 'admin',
   'PATCH /api/admin/accounts/:id/suspend': 'admin',
