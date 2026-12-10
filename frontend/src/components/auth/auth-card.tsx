@@ -1,8 +1,8 @@
-import { FadeIn } from "@/components/motion";
-
 /**
  * The card for login, sign-up and password pages, drawn as a paper ticket:
- * livery cap, a wide headline and a perforated footer.
+ * livery cap, a wide headline and a perforated footer. It does not fade in:
+ * it holds the page title, and a fade would hide it until JavaScript loads
+ * (DESIGN.md, Page header).
  */
 export function AuthCard({
   title,
@@ -16,7 +16,7 @@ export function AuthCard({
   children: React.ReactNode;
 }) {
   return (
-    <FadeIn className="w-full">
+    <div className="w-full">
       <div className="relative overflow-hidden rounded-[22px] border bg-card text-card-foreground shadow-[0_30px_50px_-34px_color-mix(in_oklch,var(--shadow-ink),transparent_35%)]">
         <div aria-hidden className="h-2.5 livery-band" />
         <div className="px-6 pt-7 pb-6 sm:px-8">
@@ -34,6 +34,6 @@ export function AuthCard({
           </div>
         )}
       </div>
-    </FadeIn>
+    </div>
   );
 }
