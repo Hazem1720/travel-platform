@@ -1679,3 +1679,13 @@ yes and run the backend and frontend so i can see the website (yes to removing t
 How the output was used:
 The design review found that every page was server-rendered at opacity 0 and shifted down until JavaScript loaded, because app/(site)/template.tsx wrapped each page in a motion fade; on a slow connection or without JavaScript the page stayed blank. DESIGN.md says the page header must not animate for exactly this reason. Claude used the animate skill's first question (should this animate at all): page changes happen many times per visit and the fade had no purpose beyond hiding the page, so it was removed rather than tuned. The template file was deleted, and the auth card, which holds the title and form of the login, register and password pages, no longer fades in either. The home page's own hero and scroll animations were left as they are. Checked against the dev server: the server HTML of /blog and /login had one hidden wrapper each before and none after, every other page except home has none, and moving between pages works with no new console errors.
 ================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-15, GEN-14
+Prompt:
+Yes, go ahead (show the newest real shared trips on the home page instead of the hard-coded ones, and send the two itinerary buttons to My trips, with the home page regenerated every 5 minutes)
+How the output was used:
+The design review found that the home page's "Trips people shared" cards were typed into the code and did not match the real trips (for example 5 days where the real Paris and Frankfurt trip is 3), every card opened the list instead of its trip, and "Start an itinerary" and "Plan an itinerary" went to the read-only public list. Claude replaced the hard-coded list with the newest 3 public trips from GET /api/itineraries/public/search, drawn with TripCard exactly as the /itineraries page draws them, each linking to its own trip, and added "See all shared trips". Both buttons now go to /my/itineraries, which has "Plan a new trip". The home page is regenerated at most every 5 minutes; when the backend cannot be reached (as in CI's build) the section shows only the link. Checked in the running app (the 3 real trips, a card opening its trip, a guest sent to log in and back to My trips) and with a production build against an unreachable backend (the page builds, with the link and no cards). Typecheck, lint and the Impeccable detector are clean.
+================================================

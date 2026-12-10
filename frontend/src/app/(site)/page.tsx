@@ -7,12 +7,22 @@ import { PlannerDemo } from "@/components/home/planner-demo";
 import { TripCard } from "@/components/itineraries/trip-card";
 import { FadeIn, Stagger, StaggerItem } from "@/components/motion";
 import { Button } from "@/components/ui/button";
+import { publicApi } from "@/lib/api/server";
 import { DESTINATIONS } from "@/lib/destinations";
+import {
+  cityName,
+  initials,
+  routeCodes,
+  tripDate,
+  type PublicTripPage,
+} from "@/lib/itineraries/public";
 import { SITE } from "@/lib/site";
 
-// Rendering: static. Nothing here depends on the visitor, so it is
-// prerendered at build time and served from the CDN. Clocks, dates and
-// animations run in the browser.
+// Rendering: ISR, regenerated at most every 5 minutes, for the newest
+// shared trips. Everything else here is the same for every visitor; clocks,
+// dates and animations run in the browser. `next build` runs without the
+// backend, so the trips fall back to a link until the first regeneration.
+export const revalidate = 300;
 
 const PLAN_POINTS = [
   {
@@ -36,35 +46,17 @@ const PLAN_POINTS = [
 ];
 
 // Sample shared trips illustrating the feature (labelled on the page).
-const TRIPS = [
-  {
-    route: "CAI · HND",
-    days: 4,
-    title: "Four days in Tokyo on a student budget",
-    meta: "Temples, ramen counters and one very early fish market.",
-    name: "Mariam A.",
-    initials: "MA",
-    total: "EGP 62,400",
-  },
-  {
-    route: "CDG · FRA",
-    days: 5,
-    title: "Paris and Frankfurt by train in a long weekend",
-    meta: "Two cities, one rail pass, the Louvre at opening time.",
-    name: "Youssef K.",
-    initials: "YK",
-    total: "EGP 48,900",
-  },
-  {
-    route: "CAI · DXB",
-    days: 6,
-    title: "Dubai with my parents: slow days, early dinners",
-    meta: "Short walks, good views, everything booked ahead.",
-    name: "Nour H.",
-    initials: "NH",
-    total: "EGP 71,250",
-  },
-];
+/** The newest 3 public trips (most recently updated first), or none. */
+async function loadSharedTrips(): Promise<PublicTripPage["data"]> {
+  try {
+    const { data } = await publicApi.GET("/api/itineraries/public/search", {
+      params: { query: { page: 1, limit: 3 } },
+    });
+    return (data as unknown as PublicTripPage | undefined)?.data ?? [];
+  } catch {
+    return [];
+  }
+}
 
 /** The three livery stripes sweeping through a band. */
 function LiveryStripes() {
@@ -87,7 +79,8 @@ function LiveryStripes() {
   );
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const trips = await loadSharedTrips();
   const codes = DESTINATIONS.map((d) => d.code);
   return (
     // Full-bleed bands, edge to edge between the header and footer. cqw is
@@ -178,7 +171,7 @@ export default function HomePage() {
               ))}
             </Stagger>
             <Button asChild size="lg" className="mt-6 rounded-xl font-bold">
-              <Link href="/itineraries">
+              <Link href="/my/itineraries">
                 Start an itinerary <ArrowRight />
               </Link>
             </Button>
@@ -213,26 +206,35 @@ export default function HomePage() {
               </p>
             </FadeIn>
           </div>
-          <Stagger className="grid gap-6 md:grid-cols-3">
-            {TRIPS.map((t, i) => (
-              <StaggerItem key={t.title}>
-                <TripCard
-                  href="/itineraries"
-                  route={t.route}
-                  days={t.days}
-                  title={t.title}
-                  line={t.meta}
-                  author={t.name}
-                  initials={t.initials}
-                  figure={t.total}
-                  tone={i}
-                />
-              </StaggerItem>
-            ))}
-          </Stagger>
-          <p className="mt-4 font-mono text-xs text-muted-foreground">
-            Sample trips for this preview.
-          </p>
+          {trips.length > 0 && (
+            <Stagger className="grid gap-6 md:grid-cols-3">
+              {trips.map((trip, i) => (
+                <StaggerItem key={trip._id}>
+                  <TripCard
+                    href={`/itineraries/${trip._id}`}
+                    route={routeCodes(trip.cities)}
+                    days={trip.dayCount}
+                    title={trip.title}
+                    line={[...new Set(trip.cities)].map(cityName).join(", ")}
+                    author={trip.author.name}
+                    initials={initials(trip.author.name)}
+                    figure={tripDate(trip.startDate)}
+                    tone={i}
+                  />
+                </StaggerItem>
+              ))}
+            </Stagger>
+          )}
+          <Button
+            asChild
+            variant={trips.length ? "ghost" : "outline"}
+            size="lg"
+            className="mt-6 rounded-xl font-bold"
+          >
+            <Link href="/itineraries">
+              See all shared trips <ArrowRight />
+            </Link>
+          </Button>
         </div>
       </section>
 
@@ -283,7 +285,7 @@ export default function HomePage() {
                 variant="outline"
                 className="rounded-xl font-bold"
               >
-                <Link href="/itineraries">Plan an itinerary</Link>
+                <Link href="/my/itineraries">Plan an itinerary</Link>
               </Button>
             </div>
           </FadeIn>
