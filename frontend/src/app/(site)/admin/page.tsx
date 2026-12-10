@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/common/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { serverApi } from "@/lib/api/server";
+import type { Paginated } from "@/lib/api/types";
 import { requireUser } from "@/lib/auth/session";
 import { loadPlaces } from "@/lib/hotels/places";
 import { stayDate } from "@/lib/hotels/search";
@@ -49,6 +50,29 @@ function one(v: string | string[] | undefined): string {
  * ACC-17, GEN-10), and adding a hotel or airline with its moderator
  * (HTL-01, FLT-01, ACC-13).
  */
+type Provider = { providerId: string; name: string; active: boolean };
+
+// GET /api/admin/providers is paged at 10 (GEN-05); the moderator form needs
+// them all, so every page is loaded (at most 30).
+async function allProviders(
+  api: Awaited<ReturnType<typeof serverApi>>,
+  type: "hotel" | "airline",
+): Promise<Provider[]> {
+  const load = async (page: number) =>
+    (
+      await api.GET("/api/admin/providers", {
+        params: { query: { type, page, limit: 10 } },
+      })
+    ).data as unknown as Paginated<Provider> | undefined;
+  const first = await load(1);
+  if (!first) return [];
+  const pages = Math.min(first.meta.totalPages, 30);
+  const rest = await Promise.all(
+    Array.from({ length: pages - 1 }, (_, i) => load(i + 2)),
+  );
+  return [first, ...rest].flatMap((r) => r?.data ?? []);
+}
+
 export default async function AdminDashboardPage({
   searchParams,
 }: PageProps<"/admin">) {
@@ -58,12 +82,15 @@ export default async function AdminDashboardPage({
   const to = one(params.to);
 
   const api = await serverApi();
-  const [analyticsRes, reportsRes, places] = await Promise.all([
+  const [analyticsRes, reportsRes, places, providersRes] = await Promise.all([
     api.GET("/api/admin/analytics", {
       params: { query: { from: from || undefined, to: to || undefined } },
     }),
     api.GET("/api/admin/reports", { params: { query: { page: 1, limit: 1 } } }),
     loadPlaces(),
+    // ACC-13: every hotel and airline for the moderator form, not only the
+    // ones with bookings in the analytics period.
+    Promise.all([allProviders(api, "hotel"), allProviders(api, "airline")]),
   ]);
   const stats = analyticsRes.response.ok
     ? (analyticsRes.data as unknown as Analytics)
@@ -72,20 +99,21 @@ export default async function AdminDashboardPage({
     (reportsRes.data as unknown as { meta?: { total: number } } | undefined)
       ?.meta?.total ?? null;
 
-  const known = stats
-    ? [
-        ...stats.hotels.map((h) => ({
-          id: h.providerId,
-          name: h.name,
-          type: "hotel" as const,
-        })),
-        ...stats.airlines.map((a) => ({
-          id: a.providerId,
-          name: a.name,
-          type: "airline" as const,
-        })),
-      ]
-    : [];
+  const [hotels, airlines] = providersRes;
+  const known = [
+    ...hotels.map((h) => ({
+      id: h.providerId,
+      name: h.name,
+      active: h.active,
+      type: "hotel" as const,
+    })),
+    ...airlines.map((a) => ({
+      id: a.providerId,
+      name: a.name,
+      active: a.active,
+      type: "airline" as const,
+    })),
+  ];
   const cities = places.flatMap((c) =>
     c.cities.map((city) => ({
       id: city.id,

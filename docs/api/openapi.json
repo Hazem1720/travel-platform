@@ -15957,6 +15957,147 @@
         ]
       }
     },
+    "/api/admin/providers": {
+      "get": {
+        "operationId": "AdminProvidersController_providers",
+        "summary": "Every hotel or every airline, admin only (ACC-13)",
+        "description": "?type=hotel or ?type=airline, 10 per page, sorted by name: id, name (and IATA code for airlines) and whether it is active. Used to link a new moderator to its provider; unlike /admin/analytics it includes providers with no bookings.",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 10,
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "field:asc or field:desc",
+            "schema": {
+              "example": "createdAt:desc",
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "hotel",
+              "enum": [
+                "hotel",
+                "airline"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "data": [
+                      {
+                        "providerId": "6735a1f4c1a2b3c4d5e6f701",
+                        "name": "Nile Air",
+                        "code": "NP",
+                        "active": true
+                      }
+                    ],
+                    "meta": {
+                      "page": 1,
+                      "limit": 10,
+                      "total": 1,
+                      "totalPages": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "error": "Bad Request",
+                    "message": "Validation failed",
+                    "details": {
+                      "type": [
+                        "type must be hotel or airline"
+                      ]
+                    },
+                    "path": "/api/...",
+                    "timestamp": "2026-11-08T10:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No session, an expired or revoked access token, or 30 minutes without activity (ACC-06)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "error": "Unauthorized",
+                    "message": "Authentication required",
+                    "path": "/api/...",
+                    "timestamp": "2026-11-08T10:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You do not have permission for this action",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "error": "Forbidden",
+                    "message": "You do not have permission for this action",
+                    "path": "/api/...",
+                    "timestamp": "2026-11-08T10:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "access_token": []
+          }
+        ]
+      }
+    },
     "/api/reports": {
       "post": {
         "operationId": "ReportsController_create",

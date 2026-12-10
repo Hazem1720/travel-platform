@@ -8,7 +8,10 @@ import {
   HotelBooking,
   HotelBookingSchema,
 } from '../hotel-bookings/schemas/hotel-booking.schema';
-import { AdminAnalyticsController } from './admin-analytics.controller';
+import {
+  AdminAnalyticsController,
+  AdminProvidersController,
+} from './admin-analytics.controller';
 import { AdminAnalyticsService } from './admin-analytics.service';
 import { AdminBookingsController } from './admin-bookings.controller';
 import { AdminBookingsService } from './admin-bookings.service';
@@ -23,8 +26,12 @@ import { AdminBookingsService } from './admin-bookings.service';
       { name: HotelBooking.name, schema: HotelBookingSchema },
     ]),
   ],
-  // BON-01 (bonus): GET /admin/analytics.
-  controllers: [AdminBookingsController, AdminAnalyticsController],
+  // BON-01 (bonus): GET /admin/analytics. ACC-13: GET /admin/providers.
+  controllers: [
+    AdminBookingsController,
+    AdminAnalyticsController,
+    AdminProvidersController,
+  ],
   providers: [AdminBookingsService, AdminAnalyticsService],
 })
 export class AdminBookingsModule {}

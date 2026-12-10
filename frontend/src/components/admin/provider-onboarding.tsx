@@ -19,13 +19,14 @@ const card =
   "grid content-start gap-5 rounded-[20px] border bg-card p-5 text-card-foreground sm:p-6";
 
 type Kind = "hotel" | "airline";
-type Known = { id: string; name: string; type: Kind };
+type Known = { id: string; name: string; type: Kind; active?: boolean };
 type City = { id: string; name: string; countryCode: string };
 
 /**
  * HTL-01 / FLT-01 / ACC-13: add a hotel or an airline, then create the
  * moderator who runs it. A provider just added is picked for the moderator
- * form; any other is chosen from the ones with bookings or pasted by id.
+ * form; any other is chosen from every hotel and airline
+ * (GET /api/admin/providers), grouped by type.
  */
 export function ProviderOnboarding({
   known,
@@ -274,27 +275,23 @@ export function ProviderOnboarding({
             className={tile}
           >
             <option value="">Choose a hotel or airline</option>
-            {options.map((o) => (
-              <option key={o.id} value={o.id}>
-                {o.name} ({o.type})
-              </option>
+            {(["hotel", "airline"] as const).map((type) => (
+              <optgroup
+                key={type}
+                label={type === "hotel" ? "Hotels" : "Airlines"}
+              >
+                {options
+                  .filter((o) => o.type === type)
+                  .map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.name}
+                      {o.active === false ? " (inactive)" : ""}
+                    </option>
+                  ))}
+              </optgroup>
             ))}
           </NativeSelect>
         </FormField>
-        {!chosen && (
-          <FormField
-            label="Or paste its id"
-            htmlFor="m-provider-id"
-            hint={`Read as ${kind === "hotel" ? "a hotel" : "an airline"}, following the switch on the left.`}
-          >
-            <Input
-              id="m-provider-id"
-              value={m.providerId}
-              onChange={(e) => setM({ ...m, providerId: e.target.value })}
-              className={`${tile} font-mono`}
-            />
-          </FormField>
-        )}
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField label="Name" htmlFor="m-name" errors={errors.name}>
             <Input
