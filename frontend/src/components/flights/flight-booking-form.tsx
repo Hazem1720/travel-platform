@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Loader2, Lock, Minus, Plus } from "lucide-react";
 import { toast } from "sonner";
 
@@ -49,6 +49,61 @@ const TYPE_LABELS: Record<PassengerType, string> = {
   infant: "Infant (under 2)",
 };
 
+/** Whole years between a YYYY-MM-DD birth date and a YYYY-MM-DD day. */
+function ageOn(birth: string, day: string): number {
+  const [by, bm, bd] = birth.split("-").map(Number);
+  const [y, m, d] = day.split("-").map(Number);
+  return y - by - (m < bm || (m === bm && d < bd) ? 1 : 0);
+}
+
+const AGE_RULES: Record<
+  PassengerType,
+  [min: number, max: number, text: string]
+> = {
+  adult: [12, Infinity, "An adult is 12 or older"],
+  child: [2, 11, "A child is 2 to 11 years old"],
+  infant: [0, 1, "An infant is under 2"],
+};
+
+/**
+ * GEN-02: the same checks as the backend's PassengerDto, in plain words and
+ * before anything is sent, keyed like the backend's details
+ * ("passengers.0.fullName") so they land under the same fields.
+ */
+function checkPassengers(
+  passengers: PassengerInput[],
+  departureDate: string,
+): FieldErrors {
+  const out: FieldErrors = {};
+  passengers.forEach((p, i) => {
+    const key = (field: string) => `passengers.${i}.${field}`;
+    if (!p.fullName.trim()) {
+      out[key("fullName")] = ["Enter the name as it is on the passport."];
+    }
+    if (!p.dateOfBirth) {
+      out[key("dateOfBirth")] = ["Enter the date of birth."];
+    } else if (p.dateOfBirth > departureDate) {
+      out[key("dateOfBirth")] = ["The date of birth is after the flight."];
+    } else {
+      const age = ageOn(p.dateOfBirth, departureDate);
+      const [min, max, text] = AGE_RULES[p.type];
+      if (age < min || age > max) {
+        out[key("dateOfBirth")] = [
+          `${text} on the departure date. Check the date or the passenger type.`,
+        ];
+      }
+    }
+    if (!/^[A-Z0-9]{5,20}$/.test(p.passportNumber.trim().toUpperCase())) {
+      out[key("passportNumber")] = [
+        p.passportNumber.trim()
+          ? "Use 5 to 20 letters or digits, with no spaces or dashes."
+          : "Enter the passport or ID number.",
+      ];
+    }
+  });
+  return out;
+}
+
 function initialPassengers(counts: {
   adults: number;
   children: number;
@@ -93,6 +148,11 @@ export function FlightBookingForm({
   const [pending, setPending] = useState<"quote" | "hold" | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
+  // Moves focus to the error summary after a failed submit, so keyboard and
+  // screen-reader users land on what needs fixing.
+  const errorBox = useRef<HTMLDivElement>(null);
+  const focusErrors = () =>
+    requestAnimationFrame(() => errorBox.current?.focus());
 
   const flights = inbound ? [outbound, inbound] : [outbound];
   const cabins = flights.map((f) => f.cabins.find((c) => c.category === cabin));
@@ -104,6 +164,23 @@ export function FlightBookingForm({
 
   function update(index: number, change: Partial<PassengerInput>) {
     setQuote(null);
+    // A field's error goes as soon as it is edited, not at the next submit.
+    setFieldErrors((errors) => {
+      const prefix = `passengers.${index}.`;
+      const keep = Object.entries(errors).filter(
+        ([key]) =>
+          !key.startsWith(prefix) ||
+          !Object.keys(change).some(
+            (f) =>
+              key === `${prefix}${f}` ||
+              (f === "bags" && key.startsWith(`${prefix}extraBags`)) ||
+              (f === "type" && key === `${prefix}dateOfBirth`),
+          ),
+      );
+      return keep.length === Object.keys(errors).length
+        ? errors
+        : Object.fromEntries(keep);
+    });
     setPassengers((list) =>
       list.map((p, i) => (i === index ? { ...p, ...change } : p)),
     );
@@ -131,10 +208,18 @@ export function FlightBookingForm({
     } else {
       setFormError(errorMessage(err));
     }
+    focusErrors();
   }
 
   async function onReview(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const found = checkPassengers(passengers, outbound.departureDate);
+    if (Object.keys(found).length) {
+      setFieldErrors(found);
+      setFormError("Some details need fixing");
+      focusErrors();
+      return;
+    }
     setPending("quote");
     setFieldErrors({});
     setFormError(null);
@@ -176,9 +261,14 @@ export function FlightBookingForm({
     <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-start">
       <form onSubmit={onReview} noValidate className="grid gap-6">
         {formError && (
-          <Alert variant="destructive">
+          <Alert
+            ref={errorBox}
+            tabIndex={-1}
+            variant="destructive"
+            className="outline-none"
+          >
             <AlertTitle>{formError}</AlertTitle>
-            {generalErrors.length > 0 && (
+            {generalErrors.length > 0 ? (
               <AlertDescription>
                 <ul className="list-disc pl-4">
                   {generalErrors.map((m) => (
@@ -186,6 +276,12 @@ export function FlightBookingForm({
                   ))}
                 </ul>
               </AlertDescription>
+            ) : (
+              Object.keys(fieldErrors).length > 0 && (
+                <AlertDescription>
+                  Check the passenger details marked below.
+                </AlertDescription>
+              )
             )}
           </Alert>
         )}

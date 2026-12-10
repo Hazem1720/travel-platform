@@ -41,7 +41,17 @@ export function TripDetailsForm({
   const [pending, setPending] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
 
+  // A field's error goes as soon as it is edited (GEN-02).
+  const clear = (field: string) =>
+    setErrors((now) => {
+      if (!now[field]) return now;
+      const rest = { ...now };
+      delete rest[field];
+      return rest;
+    });
+
   function toggle(code: string) {
+    clear("countries");
     setPicked((now) =>
       now.includes(code) ? now.filter((c) => c !== code) : [...now, code],
     );
@@ -49,6 +59,24 @@ export function TripDetailsForm({
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
+    // GEN-02: the backend's rules, checked first and said plainly.
+    const found: FieldErrors = {};
+    if (!title.trim()) found.title = ["Give the trip a name."];
+    if (!startDate) found.startDate = ["Pick the day the trip starts."];
+    else if (!itineraryId && startDate < today) {
+      found.startDate = ["Pick today or a later day."];
+    }
+    if (!picked.length) found.countries = ["Pick at least one country."];
+    if (Object.keys(found).length) {
+      setErrors(found);
+      const first = found.title
+        ? "trip-title"
+        : found.startDate
+          ? "trip-start"
+          : null;
+      if (first) document.getElementById(first)?.focus();
+      return;
+    }
     setPending(true);
     setErrors({});
     const body = { title: title.trim(), countries: picked, startDate };
@@ -83,7 +111,10 @@ export function TripDetailsForm({
           <Input
             id="trip-title"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={(e) => {
+              clear("title");
+              setTitle(e.target.value);
+            }}
             maxLength={100}
             placeholder="Four days in Tokyo"
             required
@@ -101,7 +132,10 @@ export function TripDetailsForm({
             type="date"
             min={itineraryId ? undefined : today}
             value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
+            onChange={(e) => {
+              clear("startDate");
+              setStartDate(e.target.value);
+            }}
             required
             aria-invalid={!!errors.startDate}
             className={tile}
@@ -143,7 +177,9 @@ export function TripDetailsForm({
           })}
         </div>
         {errors.countries?.length ? (
-          <p className="text-sm text-destructive">{errors.countries[0]}</p>
+          <p className="text-sm text-destructive" role="alert">
+            {errors.countries[0]}
+          </p>
         ) : (
           <p className="text-sm text-muted-foreground">
             Pick at least one. Each day is then set to a city.

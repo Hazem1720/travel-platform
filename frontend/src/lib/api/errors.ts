@@ -67,10 +67,41 @@ export function fieldErrorsOf(body: ApiErrorBody | undefined): FieldErrors {
   }
   const out: FieldErrors = {};
   for (const [field, messages] of Object.entries(details)) {
-    if (Array.isArray(messages)) out[field] = messages.map(String);
-    else if (typeof messages === "string") out[field] = [messages];
+    const list = Array.isArray(messages)
+      ? messages.map(String)
+      : typeof messages === "string"
+        ? [messages]
+        : [];
+    if (list.length) out[field] = list.map((m) => plainFieldMessage(field, m));
   }
   return out;
+}
+
+// Common class-validator wordings, in the words a traveller would use.
+const PLAIN: [RegExp, string][] = [
+  [/^should not be empty$/i, "Fill this in."],
+  [/^must contain at least 1 elements?$/i, "Choose at least one."],
+  [/^must be a real date( written as YYYY-MM-DD)?$/i, "Enter a real date."],
+  [/^must look like \d{4}-\d{2}-\d{2}$/i, "Enter a real date."],
+  [/^must be an email$/i, "Enter an email like name@example.com."],
+];
+
+/**
+ * GEN-02: a message shows under its own field, so the backend's leading
+ * field name ("fullName should not be empty") is dropped and common wordings
+ * are made plain ("Fill this in."). Anything unknown keeps its text, starting
+ * with a capital.
+ */
+export function plainFieldMessage(field: string, message: string): string {
+  const name = field.split(".").pop() ?? field;
+  const rest = message.startsWith(`${name} `)
+    ? message.slice(name.length + 1)
+    : message;
+  const hit = PLAIN.find(([pattern]) => pattern.test(rest.trim()));
+  if (hit) return hit[1];
+  if (rest === message) return message;
+  const text = rest.charAt(0).toUpperCase() + rest.slice(1);
+  return /[.!?]$/.test(text) ? text : `${text}.`;
 }
 
 /** A message that is safe to show to the user for any thrown value. */
