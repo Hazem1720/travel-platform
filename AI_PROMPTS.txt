@@ -1629,3 +1629,13 @@ see what the open pr of hasan has and see why it fails and fix and merge
 How the output was used:
 Claude found that PR #311 (Hasan's demo seed) failed the backend CI job on the GEN-13 test in src/common/backend-enforcement.spec.ts, which checks that every password write in the code is a bcrypt hash. The seed did hash with bcrypt, but kept the result in a variable named "hash" and wrote "passwordHash: hash", a form the check cannot verify. The variable was renamed to passwordHash and written with the shorthand form the check accepts, so the test was not weakened. Build, all unit tests and the read-only eslint check were run before the change was pushed to Hasan's branch.
 ================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-03
+Prompt:
+Yes, go ahead (with the audit plan: ask before the four deletes that had no confirmation, page the hotel reviews and the author page, update the tracker, then review GEN-14 to GEN-17)
+How the output was used:
+Claude audited every delete and cancel call in the frontend against the shared ConfirmDialog. Four deleted at once with no question: a story photo, an activity photo, a transport cost and a hotel photo. Each is now wrapped in the existing ConfirmDialog with a title that names the thing and a line on what happens. Unlinking a booking from a trip was left alone: it deletes nothing and can be done again. Checked in the running app with a TEST account: Go back keeps the transport cost, Delete cost removes it. The TEST account and trip were deleted afterwards. Typecheck, lint and the Impeccable detector are clean on the changed files.
+================================================
