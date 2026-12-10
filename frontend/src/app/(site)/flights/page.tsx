@@ -13,6 +13,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api/errors";
 import { publicApi } from "@/lib/api/server";
+import { loadAirports } from "@/lib/flights/airports";
 import type { Schema } from "@/lib/api/types";
 import {
   duration,
@@ -34,25 +35,7 @@ import {
 // Rendering: Dynamic SSR: results depend on the search in the URL (?from=CAI&to=DXB&date=...).
 export const metadata: Metadata = { title: "Search flights" };
 
-type Airport = Schema<"AirportDto">;
 type FlightPage = Schema<"FlightOptionListDto">;
-
-/** Every airport for the "From" and "To" suggestions (10 per page). */
-async function loadAirports(): Promise<Airport[]> {
-  const first = await publicApi.GET("/api/airports", {
-    params: { query: { page: 1, limit: 10, sort: "code:asc" } },
-  });
-  if (!first.data) return [];
-  const pages = Math.min(first.data.meta.totalPages, 30);
-  const rest = await Promise.all(
-    Array.from({ length: pages - 1 }, (_, i) =>
-      publicApi.GET("/api/airports", {
-        params: { query: { page: i + 2, limit: 10, sort: "code:asc" } },
-      }),
-    ),
-  );
-  return [first, ...rest].flatMap((r) => r.data?.data ?? []);
-}
 
 export default async function SearchFlightsPage({
   searchParams,

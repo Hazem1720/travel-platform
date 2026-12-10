@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { ImagePlus, Loader2, Plus, Star, Trash2, X } from "lucide-react";
+import { ImagePlus, Loader2, Star, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { FormField } from "@/components/common/form-field";
@@ -15,6 +15,8 @@ import type { FieldErrors } from "@/lib/api/errors";
 import { amenityLabel } from "@/lib/hotels/search";
 import { badImage, uploadImages } from "@/lib/upload";
 import { cn } from "@/lib/utils";
+
+import { TiersEditor } from "./tiers-editor";
 
 const tile =
   "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
@@ -353,10 +355,6 @@ export function HotelPolicies({ hotel }: { hotel: Hotel }) {
   const [saving, setSaving] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
 
-  function setTier(i: number, key: "daysBefore" | "refundPercent", v: string) {
-    setTiers(tiers.map((t, j) => (j === i ? { ...t, [key]: Number(v) } : t)));
-  }
-
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
@@ -418,63 +416,12 @@ export function HotelPolicies({ hotel }: { hotel: Hotel }) {
         </FormField>
       </div>
 
-      <fieldset className="grid gap-3">
-        <legend className="mb-1 text-sm font-medium">
-          Refund when a guest cancels
-        </legend>
-        <p className="-mt-1 text-sm text-muted-foreground">
-          The tier with the most days that still fits applies. Later than every
-          tier, there is no refund.
-        </p>
-        {tiers.map((t, i) => (
-          <div key={i} className="flex flex-wrap items-center gap-2 text-sm">
-            <Input
-              aria-label="Days before check-in"
-              type="number"
-              min={0}
-              value={t.daysBefore}
-              onChange={(e) => setTier(i, "daysBefore", e.target.value)}
-              className={`${tile} w-20 tabular-nums`}
-            />
-            <span>or more days before check-in:</span>
-            <Input
-              aria-label="Refund percent"
-              type="number"
-              min={0}
-              max={100}
-              value={t.refundPercent}
-              onChange={(e) => setTier(i, "refundPercent", e.target.value)}
-              className={`${tile} w-20 tabular-nums`}
-            />
-            <span>% back</span>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="text-destructive"
-              aria-label="Remove this tier"
-              onClick={() => setTiers(tiers.filter((_, j) => j !== i))}
-            >
-              <Trash2 />
-            </Button>
-          </div>
-        ))}
-        {tierErrors.length > 0 && (
-          <p className="text-sm text-destructive">{tierErrors[0]}</p>
-        )}
-        <div>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() =>
-              setTiers([...tiers, { daysBefore: 0, refundPercent: 0 }])
-            }
-          >
-            <Plus /> Add a tier
-          </Button>
-        </div>
-      </fieldset>
+      <TiersEditor
+        tiers={tiers}
+        onChange={setTiers}
+        before="check-in"
+        error={tierErrors[0]}
+      />
 
       <div>
         <Button type="submit" disabled={saving} className="font-bold">
