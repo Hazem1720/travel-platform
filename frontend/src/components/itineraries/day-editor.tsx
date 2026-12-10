@@ -26,6 +26,7 @@ import {
 } from "@/lib/itineraries/public";
 import { formatAmount } from "@/lib/money";
 
+import { ActivityPhotos } from "./activity-photos";
 import { Reveal } from "./reveal";
 import { useMutate } from "./use-mutate";
 
@@ -236,6 +237,11 @@ export function DayEditor({
                       </ConfirmDialog>
                     </span>
                   </div>
+                  <ActivityPhotos
+                    activityId={a._id}
+                    name={a.name}
+                    images={a.images ?? []}
+                  />
                   <Reveal open={editingActivity === a._id}>
                     <ActivityForm
                       activity={a}

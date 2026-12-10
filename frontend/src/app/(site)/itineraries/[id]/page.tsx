@@ -269,6 +269,20 @@ function DayTicket({
                 <span className="font-mono text-sm tabular-nums">
                   {a.cost ? formatAmount(a.cost.amount, a.cost.currency) : ""}
                 </span>
+                {a.images.length > 0 && (
+                  <span className="col-span-3 flex gap-2 overflow-x-auto pl-[calc(3.5rem+0.75rem)]">
+                    {a.images.map((src) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        key={src}
+                        src={src}
+                        alt=""
+                        loading="lazy"
+                        className="aspect-[4/3] h-20 shrink-0 rounded-lg object-cover"
+                      />
+                    ))}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

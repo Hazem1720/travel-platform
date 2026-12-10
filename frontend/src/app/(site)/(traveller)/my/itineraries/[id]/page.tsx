@@ -5,7 +5,13 @@ import { ArrowLeft, CalendarPlus, TriangleAlert } from "lucide-react";
 
 import { EmptyState } from "@/components/common/empty-state";
 import { DayEditor } from "@/components/itineraries/day-editor";
+import {
+  LinkedBookings,
+  type BookingLink,
+  type Linkable,
+} from "@/components/itineraries/linked-bookings";
 import { TripActions } from "@/components/itineraries/trip-actions";
+import { TripFinder } from "@/components/itineraries/trip-finder";
 import {
   AddDayForm,
   TransportCosts,
@@ -14,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { serverApi } from "@/lib/api/server";
 import { requireUser } from "@/lib/auth/session";
 import { destinationByCity } from "@/lib/destinations";
+import { loadAirports } from "@/lib/flights/airports";
 import { loadPlaces } from "@/lib/hotels/places";
 import type { BudgetSummary } from "@/lib/itineraries/edit";
 import {
@@ -45,12 +52,33 @@ export default async function MyItineraryPage({
   const user = await requireUser(["user"]);
   const { id } = await params;
   const api = await serverApi();
-  const [{ data, response }, summaryRes, places] = await Promise.all([
+  const mine = (group: "upcoming" | "past") => ({
+    params: { query: { group, page: 1, limit: 10 } },
+  });
+  const [
+    { data, response },
+    summaryRes,
+    places,
+    airports,
+    linksRes,
+    flightsUp,
+    flightsPast,
+    hotelsUp,
+    hotelsPast,
+  ] = await Promise.all([
     api.GET("/api/itineraries/{id}", { params: { path: { id } } }),
     api.GET("/api/itineraries/{id}/budget-summary", {
       params: { path: { id } },
     }),
     loadPlaces(),
+    loadAirports(),
+    api.GET("/api/itineraries/{id}/bookings", {
+      params: { path: { id }, query: { page: 1, limit: 10 } },
+    }),
+    api.GET("/api/flight-bookings", mine("upcoming")),
+    api.GET("/api/flight-bookings", mine("past")),
+    api.GET("/api/hotel-bookings", mine("upcoming")),
+    api.GET("/api/hotel-bookings", mine("past")),
   ]);
   if (!response.ok || !data) notFound();
   const trip = data as unknown as MyTrip;
@@ -71,6 +99,33 @@ export default async function MyItineraryPage({
     (summary?.byDay ?? []).map((d) => [d.dayId, d.total] as const),
   );
   const today = new Date().toISOString().slice(0, 10);
+
+  // ITN-27: links on this trip, and my paid bookings that could be linked.
+  const links =
+    (linksRes.data as unknown as { data: BookingLink[] } | undefined)?.data ?? [];
+  const paid = (status: string) =>
+    status === "Confirmed" || status === "Completed";
+  const linkable: Linkable[] = [
+    ...[...(flightsUp.data?.data ?? []), ...(flightsPast.data?.data ?? [])]
+      .filter((b) => paid(b.status))
+      .map((b) => ({
+        type: "flight" as const,
+        id: b._id,
+        label: `${b.reference ?? "Flight"} · ${b.segments.map((g) => `${g.from} → ${g.to}`).join(", ")}`,
+      })),
+    ...[...(hotelsUp.data?.data ?? []), ...(hotelsPast.data?.data ?? [])]
+      .filter((b) => paid(b.status))
+      .map((b) => ({
+        type: "hotel" as const,
+        id: b._id,
+        label: `${b.reference ?? "Stay"} · ${b.hotelName}, ${b.checkIn} to ${b.checkOut}`,
+      })),
+  ];
+  const groups = (summary?.cityGroups ?? trip.cityGroups ?? []).map((g) => ({
+    cityId: g.cityId,
+    fromDay: g.fromDay,
+    toDay: g.toDay,
+  }));
   const categories = Object.keys(CATEGORY_LABELS) as BudgetCategory[];
 
   return (
@@ -151,6 +206,11 @@ export default async function MyItineraryPage({
             cities={cities}
             lastCityId={days.at(-1)?.cityId ?? null}
             dayCount={days.length}
+          />
+          <TripFinder
+            itineraryId={trip._id}
+            groups={groups}
+            airports={airports}
           />
         </section>
 
@@ -251,6 +311,13 @@ export default async function MyItineraryPage({
               </ul>
             </section>
           )}
+
+          <LinkedBookings
+            itineraryId={trip._id}
+            links={links}
+            linkable={linkable}
+            days={days.map((d) => ({ _id: d._id, number: d.number }))}
+          />
 
           <TransportCosts
             itineraryId={trip._id}
