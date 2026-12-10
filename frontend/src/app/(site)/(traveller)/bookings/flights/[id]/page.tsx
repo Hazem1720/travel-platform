@@ -8,6 +8,7 @@ import { CancelBookingButton } from "@/components/bookings/cancel-booking-button
 import { ETicketButton } from "@/components/flights/e-ticket-button";
 import { SeatPicker } from "@/components/flights/seat-picker";
 import { Barcode, FlightPass } from "@/components/flights/flight-pass";
+import { HoldBar } from "@/components/payments/hold-bar";
 import { PayPanel } from "@/components/payments/pay-panel";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -95,6 +96,14 @@ export default async function FlightBookingPage({
             the details. Download your e-ticket below.
           </AlertDescription>
         </Alert>
+      )}
+
+      {pending && (
+        <HoldBar
+          expiresAt={booking.expiresAt}
+          total={booking.totalAmount}
+          what="seats"
+        />
       )}
 
       <section aria-label="Flights" className="grid gap-5">

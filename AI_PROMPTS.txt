@@ -1709,3 +1709,13 @@ Prompt:
 How the output was used:
 Claude ran an Impeccable critique of the signed-in pages (a design review and a detector pass, with TEST accounts that were deleted afterwards) and then fixed F1. The flight booking form now checks every passenger before sending, with the same rules as the backend's PassengerDto said plainly (name, date of birth against the passenger type on the departure date, 5 to 20 letters or digits for the passport), keyed like the backend's details so the messages land under the same fields. The trip form checks the title, start date and countries the same way. In both forms an error clears as soon as its field is edited, and after a failed submit focus moves to the error summary or the first wrong field. Any message that still comes from the backend is shown without its leading field name, and common wordings ("should not be empty", "must contain at least 1 elements", date formats) are turned into plain words, for every form. Checked in the running app as a TEST traveller: an empty submit shows three plain errors and sends nothing, typing clears them, a 6-year-old marked as adult and a bad passport number are caught, and valid details still get a price. Typecheck, lint and the Impeccable detector are clean.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-16, PAY-01
+Prompt:
+5 major but dont stop for review (F2 of the signed-in pages critique: the 10-minute payment clock sat under the big ticket, off the first phone screen, and the bookings list never said how long was left)
+How the output was used:
+Claude added a hold bar above the ticket on the flight and hotel booking pages while a hold is active: "Your seats are held for 9:53 · total $260.00" with a mustard "Pay now" that jumps to the payment panel. It stays pinned under the header while the page scrolls, turns red in the last minute, and tells screen readers at 5 minutes and at 1 minute (only those two moments, not every second). On the bookings list an unpaid hold now says "Pay within 9:37" instead of only "Awaiting payment", and "Hold ended" once it runs out. The countdown is one shared hook used by the payment panel too, and the ticking text skips React's hydration warning. Checked in the running app at phone size with a TEST traveller's flight hold: the bar is on the first screen, stays pinned after scrolling, "Pay now" lands on the payment panel just below it, and the list shows the time left with no console warnings. Typecheck, lint and the Impeccable detector are clean.
+================================================
