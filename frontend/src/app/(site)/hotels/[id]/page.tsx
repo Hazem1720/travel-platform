@@ -31,6 +31,7 @@ import {
   amenityLabel,
   parseHotelSearch,
   plural,
+  roomsForGroup,
   stayDate,
   stayParams,
 } from "@/lib/hotels/search";
@@ -136,8 +137,12 @@ export default async function HotelDetailsPage({
   const dated = Boolean(hotel.checkIn && hotel.checkOut);
   const rooms = hotel.availableRooms;
   const nights = rooms[0]?.nights ?? 0;
-  const cheapest = rooms.length
-    ? Math.min(...rooms.map((r) => r.pricePerNight))
+  // The same "from" price as the search results: the cheapest room that can
+  // take this group. If none can on its own terms, any free room's price.
+  const fitting = roomsForGroup(rooms, stay.guests, stay.rooms);
+  const priced = fitting.length ? fitting : rooms;
+  const cheapest = priced.length
+    ? Math.min(...priced.map((r) => r.pricePerNight))
     : null;
   const tiers = [...hotel.cancellationTiers].sort(
     (a, b) => b.daysBefore - a.daysBefore,

@@ -1,7 +1,8 @@
 // The backend's error format (docs/api/conventions.md):
 // { statusCode, error, message, details?, path, timestamp }
 // Validation errors have message "Validation failed" and details keyed by
-// field, e.g. { email: ["email must be an email"] } (GEN-02).
+// field, e.g. { email: ["email must be an email"] } (GEN-02). ApiError shows
+// that message as "Some details need fixing" (see toErrorBody).
 export type ApiErrorBody = {
   statusCode: number;
   error: string;
@@ -31,13 +32,23 @@ export class ApiError extends Error {
   }
 }
 
+// The backend's fixed title for bad input (common/filters). Pages show an
+// error's message as its heading, so this one reads as plain words instead;
+// the details under each field are unchanged (GEN-02, GEN-15).
+const VALIDATION_FAILED = "Validation failed";
+const VALIDATION_TITLE = "Some details need fixing";
+
 function toErrorBody(status: number, body: unknown): ApiErrorBody {
   if (body && typeof body === "object" && "message" in body) {
-    return {
+    const parsed = {
       statusCode: status,
       error: "",
       ...(body as object),
     } as ApiErrorBody;
+    if (parsed.message === VALIDATION_FAILED) {
+      parsed.message = VALIDATION_TITLE;
+    }
+    return parsed;
   }
   return {
     statusCode: status,

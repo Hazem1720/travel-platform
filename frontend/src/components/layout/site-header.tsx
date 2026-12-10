@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 
@@ -23,10 +23,24 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { user } = useSession();
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const links = mainNav(user?.role ?? null);
   // GEN-01: one unread-count request per page view, shared by the user menu.
   useUnreadCountSync();
   const unread = useUnreadCount();
+
+  // GEN-15: Escape closes the phone menu and hands focus back to its button,
+  // the way a disclosure is expected to work from the keyboard.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const isActive = (href: string) =>
     pathname === href ||
@@ -42,6 +56,7 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
               className={cn(
                 "relative rounded-md px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground",
                 isActive(link.href) && "text-foreground",
@@ -63,6 +78,7 @@ export function SiteHeader() {
             <UserMenu />
           </div>
           <Button
+            ref={menuButton}
             variant="ghost"
             size="icon"
             className="relative md:hidden"
@@ -74,6 +90,7 @@ export function SiteHeader() {
                   : "Open menu"
             }
             aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
           >
             {open ? <X /> : <Menu />}
@@ -91,6 +108,7 @@ export function SiteHeader() {
       <AnimatePresence>
         {open && (
           <motion.nav
+            id="mobile-menu"
             aria-label="Mobile"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
@@ -103,8 +121,10 @@ export function SiteHeader() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
+                  aria-current={isActive(link.href) ? "page" : undefined}
                   className={cn(
-                    "rounded-md px-3 py-2 text-sm font-medium",
+                    // 44px rows: the usual smallest comfortable tap target.
+                    "flex min-h-11 items-center rounded-md px-3 text-sm font-medium",
                     isActive(link.href)
                       ? "bg-secondary text-secondary-foreground"
                       : "text-muted-foreground",
