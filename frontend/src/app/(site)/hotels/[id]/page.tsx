@@ -12,6 +12,7 @@ import {
 
 import { EmptyState } from "@/components/common/empty-state";
 import { FormField } from "@/components/common/form-field";
+import { Pagination } from "@/components/common/pagination";
 import {
   GuestRating,
   HotelPhoto,
@@ -84,6 +85,18 @@ async function loadHotel(
   notFound();
 }
 
+/**
+ * GEN-05: one page of the hotel's reviews, newest first, 10 at a time. Null
+ * when the call fails, and the page falls back to the latest reviews that
+ * come with the hotel.
+ */
+async function loadReviews(id: string, page: number) {
+  const { data } = await publicApi.GET("/api/hotels/{id}/reviews", {
+    params: { path: { id }, query: { page, limit: 10 } },
+  });
+  return data ?? null;
+}
+
 export async function generateMetadata({
   params,
 }: PageProps<"/hotels/[id]">): Promise<Metadata> {
@@ -100,11 +113,23 @@ export default async function HotelDetailsPage({
   searchParams,
 }: PageProps<"/hotels/[id]">) {
   const { id } = await params;
-  const stay = parseHotelSearch(await searchParams);
-  const [{ hotel, datesError }, countries] = await Promise.all([
+  const query = await searchParams;
+  const stay = parseHotelSearch(query);
+  const asked = Number(
+    Array.isArray(query.reviewsPage) ? query.reviewsPage[0] : query.reviewsPage,
+  );
+  const reviewsPage = Number.isInteger(asked) && asked > 1 ? asked : 1;
+  const [{ hotel, datesError }, countries, reviewPage] = await Promise.all([
     loadHotel(id, stay.checkIn, stay.checkOut),
     loadPlaces(),
+    loadReviews(id, reviewsPage),
   ]);
+  const reviews = reviewPage?.data ?? hotel.reviews;
+  const reviewsHref = (page: number) => {
+    const q = stayParams(stay);
+    if (page > 1) q.set("reviewsPage", String(page));
+    return `/hotels/${id}?${q}`;
+  };
   const today = new Date().toISOString().slice(0, 10);
   const city = placeName(countries, hotel.cityId) ?? hotel.cityId;
   const country = countryOf(countries, hotel.cityId) ?? hotel.countryCode;
@@ -389,9 +414,9 @@ export default async function HotelDetailsPage({
             count={hotel.ratingCount}
           />
         </div>
-        {hotel.reviews.length ? (
+        {reviews.length ? (
           <ul className="grid gap-4 md:grid-cols-2">
-            {hotel.reviews.map((review) => (
+            {reviews.map((review) => (
               <li
                 key={review._id}
                 className="grid gap-3 rounded-[20px] border bg-card p-5 text-card-foreground"
@@ -436,8 +461,27 @@ export default async function HotelDetailsPage({
           </ul>
         ) : (
           <EmptyState
-            title="No reviews yet"
-            description="Guests can review the hotel after their stay."
+            title={reviewsPage > 1 ? "No more reviews" : "No reviews yet"}
+            description={
+              reviewsPage > 1 ? (
+                <Link
+                  href={reviewsHref(1)}
+                  className="underline underline-offset-4"
+                >
+                  Back to the newest reviews
+                </Link>
+              ) : (
+                "Guests can review the hotel after their stay."
+              )
+            }
+          />
+        )}
+        {reviewPage && (
+          <Pagination
+            page={reviewPage.meta.page}
+            totalPages={reviewPage.meta.totalPages}
+            href={reviewsHref}
+            label="Review pages"
           />
         )}
       </section>
