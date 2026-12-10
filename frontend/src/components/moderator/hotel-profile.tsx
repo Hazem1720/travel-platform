@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { ImagePlus, Loader2, Star, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
+import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { FormField } from "@/components/common/form-field";
 import { NativeSelect } from "@/components/common/native-select";
 import { Button } from "@/components/ui/button";
@@ -297,15 +298,25 @@ export function HotelPhotos({ hotel }: { hotel: Hotel }) {
                 Cover
               </span>
             )}
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => remove(url)}
-              aria-label="Remove this photo"
-              className="absolute top-2 right-2 grid size-8 cursor-pointer place-items-center rounded-full bg-card/90 text-destructive shadow-sm"
+            <ConfirmDialog
+              title="Remove this photo?"
+              description={
+                i === 0 && hotel.images.length > 1
+                  ? "Guests stop seeing it, and the next photo becomes the cover. This cannot be undone."
+                  : "Guests stop seeing it on the hotel page. This cannot be undone."
+              }
+              confirmLabel="Remove photo"
+              onConfirm={() => remove(url)}
             >
-              <Trash2 className="size-4" />
-            </button>
+              <button
+                type="button"
+                disabled={busy}
+                aria-label="Remove this photo"
+                className="absolute top-2 right-2 grid size-8 cursor-pointer place-items-center rounded-full bg-card/90 text-destructive shadow-sm"
+              >
+                <Trash2 className="size-4" />
+              </button>
+            </ConfirmDialog>
           </div>
         ))}
         {room > 0 && (

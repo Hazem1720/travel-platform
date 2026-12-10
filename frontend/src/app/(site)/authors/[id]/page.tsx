@@ -1,23 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PostCard } from "@/components/blog/post-card";
+import { Pagination } from "@/components/common/pagination";
 import { TripCard } from "@/components/itineraries/trip-card";
 import { publicApi } from "@/lib/api/server";
 import { postDate, type PostSummary } from "@/lib/blog";
 import { initials, tripDate } from "@/lib/itineraries/public";
 
-// Rendering: ISR: regenerated every 5 minutes.
-// Generated on the first visit, then served from the cache and regenerated
-// in the background at most every 5 minutes. Nothing is prerendered at build
-// time, so `next build` never needs the backend. Fetched with publicApi (no
-// cookies) so the page can be cached. It shows the newest 10 of each list.
-export const revalidate = 300;
-export function generateStaticParams() {
-  return [];
-}
+// Rendering: Dynamic SSR: the page of stories and trips is in the URL
+// (?page=2). Fetched with publicApi (no cookies). GEN-05: the backend pages
+// both lists together, 10 of each per page, so one pager drives both.
 
-type Page<T> = { data: T[]; meta: { total: number } };
+type Page<T> = { data: T[]; meta: { total: number; totalPages: number } };
 
 type Profile = {
   author: { id: string; name: string; joinedAt: string };
@@ -31,9 +27,9 @@ type Profile = {
   }>;
 };
 
-async function loadProfile(id: string): Promise<Profile | null> {
+async function loadProfile(id: string, page = 1): Promise<Profile | null> {
   const { data, response } = await publicApi.GET("/api/authors/{id}", {
-    params: { path: { id }, query: { page: 1, limit: 10 } },
+    params: { path: { id }, query: { page, limit: 10 } },
   });
   return response.ok && data ? (data as unknown as Profile) : null;
 }
@@ -48,10 +44,19 @@ export async function generateMetadata({
 /** BLG-12: an author's name, join date, published stories and public trips. */
 export default async function AuthorPage({
   params,
+  searchParams,
 }: PageProps<"/authors/[id]">) {
-  const profile = await loadProfile((await params).id);
+  const { id } = await params;
+  const query = await searchParams;
+  const asked = Number(Array.isArray(query.page) ? query.page[0] : query.page);
+  const page = Number.isInteger(asked) && asked > 1 ? asked : 1;
+  const profile = await loadProfile(id, page);
   if (!profile) notFound();
   const { author, posts, itineraries } = profile;
+  const totalPages = Math.max(
+    posts.meta.totalPages,
+    itineraries.meta.totalPages,
+  );
 
   return (
     <div className="space-y-10">
@@ -107,7 +112,9 @@ export default async function AuthorPage({
           </ul>
         ) : (
           <p className="text-muted-foreground">
-            {author.name} has not published a story yet.
+            {posts.meta.total
+              ? `No more stories by ${author.name}.`
+              : `${author.name} has not published a story yet.`}
           </p>
         )}
       </section>
@@ -139,10 +146,29 @@ export default async function AuthorPage({
           </ul>
         ) : (
           <p className="text-muted-foreground">
-            {author.name} has not shared a trip yet.
+            {itineraries.meta.total
+              ? `No more trips by ${author.name}.`
+              : `${author.name} has not shared a trip yet.`}
           </p>
         )}
       </section>
+
+      {page > Math.max(totalPages, 1) && (
+        <p>
+          <Link
+            href={`/authors/${id}`}
+            className="font-semibold underline underline-offset-4"
+          >
+            Back to the first page
+          </Link>
+        </p>
+      )}
+      <Pagination
+        page={page}
+        totalPages={totalPages}
+        href={(p) => (p > 1 ? `/authors/${id}?page=${p}` : `/authors/${id}`)}
+        label="Pages of stories and trips"
+      />
     </div>
   );
 }
