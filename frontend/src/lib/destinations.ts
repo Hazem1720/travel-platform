@@ -84,6 +84,14 @@ export function destination(code: string): Destination | undefined {
   return DESTINATIONS.find((d) => d.code === code.toUpperCase());
 }
 
+/** The destination for a reference-data city id ("cairo", "new_york"). */
+export function destinationByCity(cityId: string): Destination | undefined {
+  const id = cityId.trim().toLowerCase();
+  return DESTINATIONS.find(
+    (d) => d.city.toLowerCase().replace(/\s+/g, "_") === id,
+  );
+}
+
 /** "14:05" in the airport's own time zone. */
 export function localClock(timeZone: string, at: Date = new Date()): string {
   return new Intl.DateTimeFormat("en-GB", {

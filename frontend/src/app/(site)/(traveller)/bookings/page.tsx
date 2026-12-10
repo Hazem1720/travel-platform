@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BedDouble, ChevronRight, Plane } from "lucide-react";
 
-import { CancelBookingButton } from "@/components/bookings/cancel-booking-button";
 import { EmptyState } from "@/components/common/empty-state";
 import { PageHeader } from "@/components/common/page-header";
 import { Pagination } from "@/components/common/pagination";
@@ -101,7 +100,7 @@ export default async function MyBookingsPage({
     <div className="space-y-6">
       <PageHeader
         title="My bookings"
-        description="Your flights and hotel stays. Open a flight for its details and e-ticket; cancel a paid stay right here."
+        description="Your flights and hotel stays. Open one for its details, payment, e-ticket or cancellation."
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -288,17 +287,11 @@ function HotelRow({
   booking: Schema<"HotelBookingSummaryDto">;
 }) {
   const guests = b.guests.adults + b.guests.children;
-  // No reservation details page yet, so the row is not a link and carries
-  // the cancellation itself (HTL-21).
   return (
     <Row
+      href={`/bookings/hotels/${b._id}`}
       title={b.hotelName}
       reference={b.reference}
-      action={
-        b.status === "Confirmed" ? (
-          <CancelBookingButton type="hotel" bookingId={b._id} compact />
-        ) : undefined
-      }
       lines={[
         `${localDate(b.checkIn)} to ${localDate(b.checkOut)} · ${b.nights} night${b.nights === 1 ? "" : "s"}`,
         `${b.rooms.map((r) => r.name).join(", ")} · ${guests} guest${guests === 1 ? "" : "s"}`,

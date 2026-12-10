@@ -207,6 +207,18 @@
         ],
         "createdAt": "2026-12-09T17:37:09.622Z",
         "reason": "agent: alternative-direction comparison preview; it intentionally does not follow the current DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sf pro text",
+        "createdAt": "2026-12-10T02:41:36.976Z",
+        "reason": "agent: Stageshow kit (frontend/src/components/stageshow/kit) draws iOS phone chrome in Apple's system face; the Wayfare demo never renders a Phone, and the kit is a vendored copy"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sf pro rounded",
+        "createdAt": "2026-12-10T02:41:36.992Z",
+        "reason": "agent: Stageshow kit Avatar's iOS monogram style; not rendered by the Wayfare demo, vendored kit"
       }
     ]
   },
