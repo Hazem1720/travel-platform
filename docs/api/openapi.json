@@ -15578,7 +15578,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ResetPasswordDto"
+                "$ref": "#/components/schemas/AdminResetPasswordDto"
               }
             }
           }
@@ -16852,14 +16852,19 @@
       "ResetPasswordDto": {
         "type": "object",
         "properties": {
-          "temporaryPassword": {
+          "token": {
             "type": "string",
-            "example": "TempPass123",
-            "description": "Temporary password: at least 8 characters with a letter and a digit. The account must replace it at its next login."
+            "example": "3f2b8c1e6a8d4e0f9b1a2c3d4e5f6a7b3f2b8c1e6a8d4e0f9b1a2c3d4e5f6a7b",
+            "description": "The token from the emailed link"
+          },
+          "newPassword": {
+            "type": "string",
+            "example": "NewPassw0rd1"
           }
         },
         "required": [
-          "temporaryPassword"
+          "token",
+          "newPassword"
         ]
       },
       "UpdateProfileDto": {
@@ -22837,6 +22842,19 @@
         "required": [
           "data",
           "meta"
+        ]
+      },
+      "AdminResetPasswordDto": {
+        "type": "object",
+        "properties": {
+          "temporaryPassword": {
+            "type": "string",
+            "example": "TempPass123",
+            "description": "Temporary password: at least 8 characters with a letter and a digit. The account must replace it at its next login."
+          }
+        },
+        "required": [
+          "temporaryPassword"
         ]
       },
       "BookingUserDto": {

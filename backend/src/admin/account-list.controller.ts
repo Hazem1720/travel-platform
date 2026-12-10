@@ -32,7 +32,7 @@ import { ACCOUNT_NOT_FOUND } from './admin-accounts.service';
 import { AccountPageDto } from './dto/account.dto';
 import { AccountQueryDto } from './dto/account-query.dto';
 import { ManagedAccountDto } from './dto/admin-responses.dto';
-import { ResetPasswordDto } from './dto/reset-password.dto';
+import { AdminResetPasswordDto } from './dto/reset-password.dto';
 
 // Memo's admin routes (ACC-14, ACC-07a). Admin only.
 @ApiTags('Admin: accounts')
@@ -123,7 +123,7 @@ export class AdminUsersController {
   resetPassword(
     @CurrentUser() admin: AuthUser,
     @Param('id') id: string,
-    @Body() dto: ResetPasswordDto,
+    @Body() dto: AdminResetPasswordDto,
   ) {
     return this.passwords.resetPassword(admin, id, dto);
   }

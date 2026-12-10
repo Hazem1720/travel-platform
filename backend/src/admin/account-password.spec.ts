@@ -17,7 +17,7 @@ import {
   ADMIN_PASSWORD_NOT_RESETTABLE,
 } from './account-password.service';
 import { ACCOUNT_NOT_FOUND } from './admin-accounts.service';
-import { ResetPasswordDto } from './dto/reset-password.dto';
+import { AdminResetPasswordDto } from './dto/reset-password.dto';
 
 // ACC-07a with mocked models (no database). The JWT guard's own tests cover
 // "mustChangePassword allows only change-password" and "an old sessionVersion
@@ -149,7 +149,9 @@ describe('Admin password reset (ACC-07a)', () => {
 
   describe('temporary password rules (400)', () => {
     const failed = async (body: object) => {
-      const errors = await validate(plainToInstance(ResetPasswordDto, body));
+      const errors = await validate(
+        plainToInstance(AdminResetPasswordDto, body),
+      );
       return errors.map((e) => e.property);
     };
 
