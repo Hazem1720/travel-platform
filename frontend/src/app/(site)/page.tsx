@@ -4,6 +4,7 @@ import { ArrowRight, BedDouble, Coins, PlaneLanding } from "lucide-react";
 import { BoardingPassSearch } from "@/components/home/boarding-pass-search";
 import { LuggageTags } from "@/components/home/luggage-tags";
 import { PlannerDemo } from "@/components/home/planner-demo";
+import { TripCard } from "@/components/itineraries/trip-card";
 import { FadeIn, Stagger, StaggerItem } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import { DESTINATIONS } from "@/lib/destinations";
@@ -39,34 +40,28 @@ const TRIPS = [
   {
     route: "CAI · HND",
     days: 4,
-    band: "bg-primary text-primary-foreground",
     title: "Four days in Tokyo on a student budget",
     meta: "Temples, ramen counters and one very early fish market.",
     name: "Mariam A.",
     initials: "MA",
-    avatar: "bg-livery-1 text-stub-ink",
     total: "EGP 62,400",
   },
   {
     route: "CDG · FRA",
     days: 5,
-    band: "bg-accent text-accent-foreground",
     title: "Paris and Frankfurt by train in a long weekend",
     meta: "Two cities, one rail pass, the Louvre at opening time.",
     name: "Youssef K.",
     initials: "YK",
-    avatar: "bg-secondary text-secondary-foreground",
     total: "EGP 48,900",
   },
   {
     route: "CAI · DXB",
     days: 6,
-    band: "bg-livery-1 text-stub-ink",
     title: "Dubai with my parents: slow days, early dinners",
     meta: "Short walks, good views, everything booked ahead.",
     name: "Nour H.",
     initials: "NH",
-    avatar: "bg-accent text-accent-foreground",
     total: "EGP 71,250",
   },
 ];
@@ -219,41 +214,19 @@ export default function HomePage() {
             </FadeIn>
           </div>
           <Stagger className="grid gap-6 md:grid-cols-3">
-            {TRIPS.map((t) => (
+            {TRIPS.map((t, i) => (
               <StaggerItem key={t.title}>
-                <Link
+                <TripCard
                   href="/itineraries"
-                  className="group grid h-full grid-rows-[auto_1fr_auto] overflow-hidden rounded-[20px] border bg-card text-card-foreground transition-[translate,rotate,box-shadow] duration-500 outline-none hover:-translate-y-1.5 hover:-rotate-1 hover:shadow-[0_30px_50px_-28px_color-mix(in_oklch,var(--shadow-ink),transparent_45%)] focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <span
-                    className={`flex items-center justify-between px-5 py-4 ${t.band}`}
-                  >
-                    <b className="font-heading text-xl font-extrabold">
-                      {t.route}
-                    </b>
-                    <span className="font-mono text-xs font-semibold tracking-[0.08em] uppercase">
-                      {t.days} days
-                    </span>
-                  </span>
-                  <span className="grid content-start gap-2 p-5">
-                    <span className="text-xl leading-snug font-bold">
-                      {t.title}
-                    </span>
-                    <span className="text-muted-foreground">{t.meta}</span>
-                  </span>
-                  <span className="flex items-center gap-2.5 border-t border-dashed px-5 py-3.5 text-sm font-semibold">
-                    <span
-                      aria-hidden
-                      className={`grid size-8 place-items-center rounded-full text-xs font-bold ${t.avatar}`}
-                    >
-                      {t.initials}
-                    </span>
-                    {t.name}
-                    <span className="ml-auto font-mono text-[13px] font-medium text-muted-foreground tabular-nums">
-                      {t.total}
-                    </span>
-                  </span>
-                </Link>
+                  route={t.route}
+                  days={t.days}
+                  title={t.title}
+                  line={t.meta}
+                  author={t.name}
+                  initials={t.initials}
+                  figure={t.total}
+                  tone={i}
+                />
               </StaggerItem>
             ))}
           </Stagger>
