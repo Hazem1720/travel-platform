@@ -8,11 +8,12 @@ import { safeNext } from "@/lib/auth/roles";
 
 export const metadata: Metadata = { title: "Log in" };
 
-// Dynamic: reads ?next= and ?registered= from the URL.
+// Dynamic: reads ?next=, ?registered= and ?reset= from the URL.
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const params = await searchParams;
   const next = safeNext(typeof params.next === "string" ? params.next : null);
   const registered = params.registered === "1";
+  const reset = params.reset === "1";
 
   return (
     <AuthCard
@@ -36,6 +37,13 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         <Alert variant="success" className="mb-5">
           <AlertDescription>
             Your account is ready. Log in to continue.
+          </AlertDescription>
+        </Alert>
+      )}
+      {reset && (
+        <Alert variant="success" className="mb-5">
+          <AlertDescription>
+            Your password is changed. Log in with the new one.
           </AlertDescription>
         </Alert>
       )}

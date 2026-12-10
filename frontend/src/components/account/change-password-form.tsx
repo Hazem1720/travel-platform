@@ -13,10 +13,7 @@ import { Input } from "@/components/ui/input";
 import { ApiError, api, errorMessage, unwrap } from "@/lib/api/client";
 import type { FieldErrors } from "@/lib/api/errors";
 import { homeFor } from "@/lib/auth/roles";
-
-// The backend's rule for new passwords (ACC-01, ACC-08), shown as a hint.
-const PASSWORD_RULE =
-  "8-72 characters, with at least one letter and one digit.";
+import { PASSWORD_RULE } from "@/lib/auth/password";
 
 // The backend answers these two 400s without a field; they belong under one.
 const FIELD_OF_MESSAGE: [RegExp, keyof Fields][] = [
