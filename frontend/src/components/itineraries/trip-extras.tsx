@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 
+import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { FormField } from "@/components/common/form-field";
 import { NativeSelect } from "@/components/common/native-select";
 import { Button } from "@/components/ui/button";
@@ -174,24 +175,30 @@ export function TransportCosts({
               <span className="font-mono tabular-nums">
                 {formatAmount(t.amount, t.currency)}
               </span>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="size-8 text-destructive"
-                aria-label={`Delete ${cityName(t.fromCityId)} to ${cityName(t.toCityId)}`}
-                disabled={pending}
-                onClick={() =>
-                  run(() =>
+              <ConfirmDialog
+                title={`Delete ${cityName(t.fromCityId)} to ${cityName(t.toCityId)}?`}
+                description="The cost comes off the trip's budget."
+                confirmLabel="Delete cost"
+                onConfirm={async () => {
+                  await run(() =>
                     unwrap(
                       api.DELETE("/api/transport-costs/{id}", {
                         params: { path: { id: t._id } },
                       }),
                     ),
-                  )
-                }
+                  );
+                }}
               >
-                <Trash2 />
-              </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="size-8 text-destructive"
+                  aria-label={`Delete ${cityName(t.fromCityId)} to ${cityName(t.toCityId)}`}
+                  disabled={pending}
+                >
+                  <Trash2 />
+                </Button>
+              </ConfirmDialog>
             </li>
           ))}
         </ul>
