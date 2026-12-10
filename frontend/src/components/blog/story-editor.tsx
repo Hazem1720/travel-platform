@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { ImagePlus, Loader2, Send, Save, X } from "lucide-react";
 import { toast } from "sonner";
 
+import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { FormField } from "@/components/common/form-field";
 import { NativeSelect } from "@/components/common/native-select";
 import { Button } from "@/components/ui/button";
@@ -251,14 +252,20 @@ export function StoryEditor({
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={url} alt="" className="size-full object-cover" />
-              <button
-                type="button"
-                onClick={() => removeImage(url)}
-                aria-label="Remove this photo"
-                className="absolute top-1 right-1 grid size-7 cursor-pointer place-items-center rounded-full bg-card/90 text-destructive shadow-sm"
+              <ConfirmDialog
+                title="Remove this photo?"
+                description="It comes off the story straight away, even if you do not save. This cannot be undone."
+                confirmLabel="Remove photo"
+                onConfirm={() => removeImage(url)}
               >
-                <X className="size-4" />
-              </button>
+                <button
+                  type="button"
+                  aria-label="Remove this photo"
+                  className="absolute top-1 right-1 grid size-7 cursor-pointer place-items-center rounded-full bg-card/90 text-destructive shadow-sm"
+                >
+                  <X className="size-4" />
+                </button>
+              </ConfirmDialog>
             </div>
           ))}
           {files.map((f, i) => (

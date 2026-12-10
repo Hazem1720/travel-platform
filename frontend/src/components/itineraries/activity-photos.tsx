@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ImagePlus, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 
+import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { useMutate } from "@/components/itineraries/use-mutate";
 import { api, errorMessage, unwrap } from "@/lib/api/client";
 import { badImage, uploadImages } from "@/lib/upload";
@@ -56,12 +57,12 @@ export function ActivityPhotos({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={url} alt="" className="size-full object-cover" />
-          <button
-            type="button"
-            disabled={pending}
-            aria-label={`Remove a photo of ${name}`}
-            onClick={() =>
-              run(() =>
+          <ConfirmDialog
+            title={`Remove this photo of ${name}?`}
+            description="This cannot be undone."
+            confirmLabel="Remove photo"
+            onConfirm={async () => {
+              await run(() =>
                 unwrap(
                   api.DELETE("/api/activities/{id}/images/{imageId}", {
                     params: {
@@ -69,12 +70,18 @@ export function ActivityPhotos({
                     },
                   }),
                 ),
-              )
-            }
-            className="absolute top-0.5 right-0.5 grid size-6 cursor-pointer place-items-center rounded-full bg-card/90 text-destructive shadow-sm"
+              );
+            }}
           >
-            <X className="size-3.5" />
-          </button>
+            <button
+              type="button"
+              disabled={pending}
+              aria-label={`Remove a photo of ${name}`}
+              className="absolute top-0.5 right-0.5 grid size-6 cursor-pointer place-items-center rounded-full bg-card/90 text-destructive shadow-sm"
+            >
+              <X className="size-3.5" />
+            </button>
+          </ConfirmDialog>
         </span>
       ))}
       {room > 0 && (
