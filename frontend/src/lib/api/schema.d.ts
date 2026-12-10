@@ -2301,6 +2301,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every hotel or every airline, admin only (ACC-13)
+         * @description ?type=hotel or ?type=airline, 10 per page, sorted by name: id, name (and IATA code for airlines) and whether it is active. Used to link a new moderator to its provider; unlike /admin/analytics it includes providers with no bookings.
+         */
+        get: operations["AdminProvidersController_providers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/reports": {
         parameters: {
             query?: never;
@@ -13077,6 +13097,58 @@ export interface operations {
                 };
             };
             /** @description Or a date that is not YYYY-MM-DD */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description No session, an expired or revoked access token, or 30 minutes without activity (ACC-06) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description You do not have permission for this action */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    AdminProvidersController_providers: {
+        parameters: {
+            query: {
+                page?: number;
+                limit?: number;
+                /** @description field:asc or field:desc */
+                sort?: string;
+                type: "hotel" | "airline";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation failed */
             400: {
                 headers: {
                     [name: string]: unknown;
