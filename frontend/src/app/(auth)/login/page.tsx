@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AuthCard } from "@/components/auth/auth-card";
 import { LoginForm } from "@/components/auth/login-form";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { loginReason } from "@/lib/auth/login-reason";
 import { safeNext } from "@/lib/auth/roles";
 
 export const metadata: Metadata = { title: "Log in" };
@@ -18,7 +19,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <AuthCard
       title="Welcome back"
-      description="Log in to book, plan and share your trips."
+      description={loginReason(next)}
       footer={
         <span>
           New here?{" "}

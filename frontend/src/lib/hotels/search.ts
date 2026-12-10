@@ -177,6 +177,30 @@ export function stayParams(
   return query;
 }
 
+/**
+ * HTL-12: the free rooms that can be part of a stay for these guests, the
+ * same rule as the backend's qualifyingRooms() behind the search results'
+ * "from" price (backend/src/hotel-bookings/hotel-search.service.ts). A room
+ * qualifies if it, plus the largest other free rooms up to `rooms` in all,
+ * sleeps every guest. Without it the hotel page could quote a single room
+ * too small for the group, cheaper than the price on the results card.
+ */
+export function roomsForGroup<
+  R extends { maxOccupancy: number; pricePerNight: number },
+>(freeRooms: R[], guests: number, rooms: number): R[] {
+  if (freeRooms.length < rooms) return [];
+  const bySize = freeRooms
+    .map((r, i) => ({ i, occ: r.maxOccupancy }))
+    .sort((a, b) => b.occ - a.occ);
+  return freeRooms.filter((room, i) => {
+    const others = bySize
+      .filter((o) => o.i !== i)
+      .slice(0, rooms - 1)
+      .reduce((sum, o) => sum + o.occ, 0);
+    return room.maxOccupancy + others >= guests;
+  });
+}
+
 /** "wifi" → "Wi-Fi", "free_parking" → "Free parking". */
 export function amenityLabel(amenity: string): string {
   const known: Record<string, string> = {
