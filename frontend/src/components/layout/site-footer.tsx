@@ -7,7 +7,7 @@ import { LogoMark } from "./logo";
 const LINKS = [
   { href: "/flights", label: "Flights" },
   { href: "/hotels", label: "Hotels" },
-  { href: "/itineraries", label: "Itineraries" },
+  { href: "/itineraries", label: "Trips" },
   { href: "/blog", label: "Blog" },
   { href: "/terms", label: "Terms" },
 ];

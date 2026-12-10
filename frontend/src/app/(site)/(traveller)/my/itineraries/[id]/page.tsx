@@ -34,7 +34,7 @@ import {
 import { formatAmount } from "@/lib/money";
 
 // Rendering: Dynamic SSR (session).
-export const metadata: Metadata = { title: "My itinerary" };
+export const metadata: Metadata = { title: "My trip" };
 
 type MyTrip = Omit<PublicTrip, "author" | "budget"> & {
   visibility: "Public" | "Private";

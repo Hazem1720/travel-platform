@@ -7,7 +7,7 @@ import { serverApi } from "@/lib/api/server";
 import { requireUser } from "@/lib/auth/session";
 
 // Rendering: Dynamic SSR + Client Components (editor).
-export const metadata: Metadata = { title: "My posts" };
+export const metadata: Metadata = { title: "My stories" };
 
 /**
  * BLG-01, BLG-03, BLG-04, BLG-08, BLG-10, BLG-13: my stories with drafts,

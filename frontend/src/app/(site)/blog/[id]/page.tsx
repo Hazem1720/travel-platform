@@ -33,7 +33,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/blog/[id]">): Promise<Metadata> {
   const post = await loadPost((await params).id);
-  return { title: post?.title ?? "Blog post" };
+  return { title: post?.title ?? "Story" };
 }
 
 /**
@@ -153,7 +153,7 @@ export default async function BlogPostPage({
               line="Open the day-by-day plan and its budget."
               author={post.author.name}
               initials={initials(post.author.name)}
-              figure="Itinerary"
+              figure="Trip"
             />
           </div>
         </section>

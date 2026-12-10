@@ -172,7 +172,7 @@ export default async function HomePage() {
             </Stagger>
             <Button asChild size="lg" className="mt-6 rounded-xl font-bold">
               <Link href="/my/itineraries">
-                Start an itinerary <ArrowRight />
+                Start a trip <ArrowRight />
               </Link>
             </Button>
           </div>
@@ -285,7 +285,7 @@ export default async function HomePage() {
                 variant="outline"
                 className="rounded-xl font-bold"
               >
-                <Link href="/my/itineraries">Plan an itinerary</Link>
+                <Link href="/my/itineraries">Plan a trip</Link>
               </Button>
             </div>
           </FadeIn>

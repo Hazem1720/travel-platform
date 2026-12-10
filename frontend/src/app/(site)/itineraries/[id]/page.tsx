@@ -47,7 +47,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/itineraries/[id]">): Promise<Metadata> {
   const trip = await loadTrip((await params).id);
-  return { title: trip?.title ?? "Itinerary" };
+  return { title: trip?.title ?? "Trip" };
 }
 
 /**

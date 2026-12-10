@@ -1739,3 +1739,13 @@ Prompt:
 How the output was used:
 Claude confirmed the cause in the backend: the form's list came from GET /api/admin/analytics, which groups paid bookings, so Falcon Air and Hotel Rive Gauche were missing. It added GET /api/admin/providers?type=hotel|airline (admin only, in Memo's admin analytics controller): every hotel or airline by name with its IATA code and whether it is active, 10 per page like every other list (GEN-05; a first version without pages was caught by the pagination test and changed to follow docs/api/conventions.md). It has a query DTO (type must be hotel or airline), Swagger examples for 200, 400, 401 and 403, an entry in the pagination test and two unit tests. The admin dashboard loads every page of both types and the form groups them under Hotels and Airlines, marking inactive ones; the paste-an-id field is gone. openapi.json and the frontend types were regenerated (additions only). Checked against the running backend as a TEST admin: 401 for guests, 403 for a traveller, 400 for type=train or limit=50, and the form lists all 5 hotels and 3 airlines. Backend build, all 1165 tests and eslint pass; frontend typecheck, lint and the Impeccable detector are clean.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-14, GEN-17
+Prompt:
+Trips, Stories, Bookings (Recommended) — the answer to "The site calls the same things by different names (F9). Which words should be the official ones?" from the critique of the signed-in pages, with "5 major but dont stop for review".
+How the output was used:
+Claude found every visible place that used a second name for the same thing and changed only the words, never the addresses: the menu and footer say Trips, My trips and My stories instead of Itineraries, My itineraries and My posts; the page titles of My trips, one trip, My stories and the shared trips page match their headings; the home page buttons say Start a trip and Plan a trip; a story's linked trip and a missing story's tab title say Trip and Story; the hotel moderator's Reservations page, menu entry, count and empty state say Bookings, like the airline moderator's and the admin's. Checked in the running app as a TEST traveller and a TEST hotel moderator. Frontend typecheck, eslint and the Impeccable detector are clean.
+================================================

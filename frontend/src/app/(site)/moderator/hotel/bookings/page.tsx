@@ -19,7 +19,7 @@ import { plural, stayDate } from "@/lib/hotels/search";
 import { formatCents } from "@/lib/money";
 
 // Rendering: Dynamic SSR (session).
-export const metadata: Metadata = { title: "Reservations" };
+export const metadata: Metadata = { title: "Bookings" };
 
 const tile =
   "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
@@ -87,7 +87,7 @@ export default async function ReservationsPage({
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Reservations"
+        title="Bookings"
         description="Paid stays at your hotel, by check-in date. Holds waiting for payment are not shown."
       />
 
@@ -151,9 +151,9 @@ export default async function ReservationsPage({
 
       {data &&
         (data.data.length ? (
-          <section aria-label="Reservations" className="space-y-4">
+          <section aria-label="Bookings" className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              {plural(data.meta.total, "reservation")}
+              {plural(data.meta.total, "booking")}
               {filtered ? " match" : ""}.
             </p>
             {/* The table scrolls sideways on its own on a phone. */}
@@ -254,7 +254,7 @@ export default async function ReservationsPage({
         ) : (
           <EmptyState
             icon={ClipboardList}
-            title={filtered ? "No reservations match" : "No reservations yet"}
+            title={filtered ? "No bookings match" : "No bookings yet"}
             description={
               filtered
                 ? "Try another status or a wider date range."
