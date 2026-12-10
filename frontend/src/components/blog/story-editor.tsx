@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ApiError, api, errorMessage, unwrap } from "@/lib/api/client";
 import type { FieldErrors } from "@/lib/api/errors";
+import { badImage, uploadImages } from "@/lib/upload";
 import { cn } from "@/lib/utils";
 
 const tile =
@@ -20,7 +21,6 @@ const tile =
 const MAX_TAGS = 5;
 const MAX_TAG = 30;
 const MAX_IMAGES = 5;
-const MAX_BYTES = 5 * 1024 * 1024;
 
 export type EditablePost = {
   _id: string;
@@ -31,19 +31,6 @@ export type EditablePost = {
   status: "Draft" | "Published";
   itineraryId?: string | null;
 };
-
-/** The upload route takes multipart files (GEN-08), so it uses fetch. */
-async function uploadImages(postId: string, files: File[]) {
-  const form = new FormData();
-  for (const f of files) form.append("images", f);
-  const res = await fetch(`/api/posts/${postId}/images`, {
-    method: "POST",
-    body: form,
-  });
-  if (!res.ok) {
-    throw new ApiError(res.status, await res.json().catch(() => null));
-  }
-}
 
 /**
  * BLG-01, BLG-04, BLG-08, BLG-10, BLG-13: write or edit a story. Title and
@@ -82,12 +69,9 @@ export function StoryEditor({
 
   function pickFiles(list: FileList | null) {
     const picked = Array.from(list ?? []);
-    const bad = picked.find(
-      (f) =>
-        !["image/jpeg", "image/png"].includes(f.type) || f.size > MAX_BYTES,
-    );
+    const bad = badImage(picked);
     if (bad) {
-      toast.error(`${bad.name}: use a JPG or PNG up to 5 MB.`);
+      toast.error(bad);
       return;
     }
     setFiles((now) => [...now, ...picked].slice(0, MAX_IMAGES - images.length));
@@ -126,7 +110,9 @@ export function StoryEditor({
           )
         : await unwrap(api.POST("/api/posts", { body: payload }));
       const postId = (saved as unknown as { _id: string })._id;
-      if (files.length) await uploadImages(postId, files);
+      if (files.length) {
+        await uploadImages(`/api/posts/${postId}/images`, files);
+      }
       if ((post?.itineraryId ?? "") !== tripId) {
         await unwrap(
           api.PATCH("/api/posts/{id}/itinerary", {
