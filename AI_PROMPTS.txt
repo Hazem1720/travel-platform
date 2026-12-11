@@ -1933,3 +1933,26 @@ ok i think the homepage is two short what do u think adn make sure the demo anim
 How the output was used:
 Claude agreed the homepage was short (about four screens, five sections) and that hotels and the blog were missing from it. It added two sections fed by real data on the same 5-minute ISR as the shared trips: "Places to stay" (each course city searched for one night two weeks out for two guests, best-rated hotel per city, top three shown, TEST data left out) drawn with a new StayCard cut like the destination postcards (ring, dashed perforation, no shadow, Fraunces price), and "Stories from the road" reusing the blog's PostCard for the three newest stories. Both fall back to a link when the backend is unreachable. A hotel without a photo shows the shorter chrome city placeholder and the stub drops the repeated city. Checked at 1440px in both themes and at 375px (no sideways scroll); typecheck, eslint and the Impeccable detector (only the existing decorative marquee) are clean. DESIGN.md and the home page brief describe the sections. The planner demo fix is a separate PR.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-12
+Prompt:
+(seeding the SP1 Final Evaluation Seed List) yes and add the luxor since they say that
+(asked whether to seed the shared database or a separate one) Yes, separate database
+How the output was used:
+Claude wrote the final-evaluation scripts in backend/src/seed/evaluation (npm run eval:seed, eval:reset, eval:slot, eval:check, eval:files, eval:start). They only ever use a separate database: EVAL_MONGODB_URI, or MONGODB_URI renamed to wayfare-eval on the same cluster; any database whose name lacks "eval", or that equals the shared one, is refused, so the shared database is never touched. eval:seed creates every Seed List row relative to the evaluation date D (--date YYYY-MM-DD) through the real services, in EGP with email off, and pays the bookings with real Stripe test payments; it writes evaluation/output/handout.md (every login, ids and live inputs) and ids.json, and keeps the passwords in credentials.json so a reset gives the same logins (evaluation/output is git-ignored). eval:reset clears every collection except the reference data and cached rates and seeds again. eval:slot re-applies the rows that expire just before the slot (U4's 15-minute lock, U2 idle for 31 minutes, the HOLD-F5 10-minute hold, today's FX rates). eval:check reads every row and reports whether it is ready (70/74, the 4 missing being the eval:slot rows). eval:files makes the IMG upload files (valid JPG/PNG, a PDF, an image over 5 MB, 6 images, a logo). Seeding in EGP is what found the hard-coded USD flight price fixed in PAY-04. Tested with D = 2026-12-20: reset and seed ran end to end on wayfare-eval.
+================================================
+================================================
+Date: 2026-12-11
+Student: Hasan Saeid
+Tool: Claude Code
+Related Requirement: GEN-12
+Prompt:
+(given Mohamad's handover of the final-evaluation prep) mohamad was working and gave me this to continue on his work ... Yes, start
+(then) please do everything to finish the handover, you have access to everything work until you are done
+How the output was used:
+Claude checked the five open PRs (#335-#339: mergeable, CI green, none merged) and the pushed evaluation-seed branch, then finished the branch: an AI_PROMPTS entry for Mohamad's seed scripts and evaluation/README.md, the runbook for the evaluation. The README covers which database the scripts use (wayfare-eval, never the shared one), the backend/.env and frontend/.env.local values they need, each eval:* command, what evaluation/output holds and that it must never be committed, the day setup from the instructor's email (stripe listen forwarding to localhost:3000/api/payments/webhook with its whsec_ in STRIPE_WEBHOOK_SECRET, the frontend with NEXT_PUBLIC_PLATFORM_CURRENCY=EGP, Swagger at /api/docs, the Stripe dashboard and a DB viewer open) and a checklist for the day before and just before the slot. Backend build, eslint and all 1180 unit tests pass on the branch.
+Claude ran the runbook end to end on this machine with a stand-in date (D = 2026-12-20): eval:reset seeded wayfare-eval, every seeded login worked through the API (U3 refused as suspended), U1's bookings showed in EGP in the browser, and eval:files made the upload files. eval:check then stopped at 73/74 because FX1 could never pass: the scripts read the exchangerates collection while the rates are stored in exchange_rates, so eval:check never found them and eval:reset did not keep them. Claude fixed the name in both; after eval:slot, eval:check reports 74/74. The frontend next build output was saved to evaluation/output for the BUILD row, and the README says how to make it.
+================================================
