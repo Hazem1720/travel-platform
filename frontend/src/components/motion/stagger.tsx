@@ -1,10 +1,17 @@
 "use client";
 
-import { motion, type HTMLMotionProps, type Variants } from "motion/react";
+import {
+  motion,
+  stagger,
+  type HTMLMotionProps,
+  type Variants,
+} from "motion/react";
 
+// The gaps shrink as the group goes on (the delays follow the site's
+// ease-out), so three cards arrive as one wave, not a metronome.
 const container: Variants = {
   hidden: {},
-  shown: { transition: { staggerChildren: 0.06 } },
+  shown: { transition: { delayChildren: stagger(0.08, { ease: "easeOut" }) } },
 };
 
 const item: Variants = {
@@ -17,13 +24,21 @@ const item: Variants = {
  *   <Stagger className="grid gap-4">
  *     {flights.map((f) => <StaggerItem key={f.id}>...</StaggerItem>)}
  *   </Stagger>
+ * `inView` waits until the list is scrolled to (homepage sections); without
+ * it the list plays on mount. Motion inside an item that uses the same
+ * "hidden" / "shown" variants (WipeBand, FlipCode) plays with its item.
  */
-export function Stagger(props: HTMLMotionProps<"div">) {
+export function Stagger({
+  inView = false,
+  ...props
+}: HTMLMotionProps<"div"> & { inView?: boolean }) {
   return (
     <motion.div
       variants={container}
       initial="hidden"
-      animate="shown"
+      {...(inView
+        ? { whileInView: "shown", viewport: { once: true, margin: "-60px" } }
+        : { animate: "shown" })}
       {...props}
     />
   );

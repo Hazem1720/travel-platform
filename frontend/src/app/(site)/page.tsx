@@ -7,7 +7,13 @@ import { PlannerDemo } from "@/components/home/planner-demo";
 import { StayCard } from "@/components/home/stay-card";
 import { PostCard } from "@/components/blog/post-card";
 import { TripCard } from "@/components/itineraries/trip-card";
-import { FadeIn, Stagger, StaggerItem } from "@/components/motion";
+import {
+  FadeIn,
+  FlyBy,
+  LiveryRule,
+  Stagger,
+  StaggerItem,
+} from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import { publicApi } from "@/lib/api/server";
 import type { Schema } from "@/lib/api/types";
@@ -210,7 +216,7 @@ export default async function HomePage() {
                 Book it, and it&apos;s already in the plan
               </h2>
             </FadeIn>
-            <Stagger className="mt-8 grid">
+            <Stagger inView className="mt-8 grid">
               {PLAN_POINTS.map((p) => (
                 <StaggerItem
                   key={p.title}
@@ -264,7 +270,7 @@ export default async function HomePage() {
             </FadeIn>
           </div>
           {trips.length > 0 && (
-            <Stagger className="grid gap-6 md:grid-cols-3">
+            <Stagger inView className="grid gap-6 md:grid-cols-3">
               {trips.map((trip, i) => (
                 <StaggerItem key={trip._id}>
                   <TripCard
@@ -295,9 +301,12 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* The teal band that breaks up the paper middle of the page. Plain
+          chrome, not chrome-scope: the stay cards inside keep their paper
+          tokens (DESIGN.md, Do's). Only the link under them is remapped. */}
       <section
         aria-labelledby="stays-title"
-        className="bg-muted py-24 lg:py-28"
+        className="relative bg-chrome pt-24 pb-[calc(6rem+10px)] text-chrome-foreground lg:pt-28 lg:pb-[calc(7rem+10px)]"
       >
         <div className="container-page">
           <div className="mb-10">
@@ -311,25 +320,28 @@ export default async function HomePage() {
             </FadeIn>
           </div>
           {stays.length > 0 && (
-            <Stagger className="grid gap-6 md:grid-cols-3">
+            <Stagger inView className="grid gap-6 md:grid-cols-3">
               {stays.map(({ hotel, city }) => (
                 <StaggerItem key={hotel.id}>
-                  <StayCard hotel={hotel} city={city} />
+                  <StayCard hotel={hotel} city={city} onChrome />
                 </StaggerItem>
               ))}
             </Stagger>
           )}
-          <Button
-            asChild
-            variant={stays.length ? "ghost" : "outline"}
-            size="lg"
-            className="mt-6 rounded-xl font-bold"
-          >
-            <Link href="/hotels">
-              Search all hotels <ArrowRight />
-            </Link>
-          </Button>
+          <div className="mt-6 w-fit chrome-scope">
+            <Button
+              asChild
+              variant={stays.length ? "ghost" : "outline"}
+              size="lg"
+              className="rounded-xl font-bold"
+            >
+              <Link href="/hotels">
+                Search all hotels <ArrowRight />
+              </Link>
+            </Button>
+          </div>
         </div>
+        <LiveryRule className="absolute inset-x-0 bottom-0" />
       </section>
 
       <section aria-labelledby="stories-title" className="py-24 lg:py-28">
@@ -345,7 +357,7 @@ export default async function HomePage() {
             </FadeIn>
           </div>
           {stories.length > 0 && (
-            <Stagger className="grid gap-6 md:grid-cols-3">
+            <Stagger inView className="grid gap-6 md:grid-cols-3">
               {stories.map((post) => (
                 <StaggerItem key={post._id}>
                   <PostCard post={post} />
@@ -370,6 +382,8 @@ export default async function HomePage() {
         aria-labelledby="close-title"
         className="relative overflow-hidden chrome-scope pt-24 pb-28 text-center"
       >
+        <LiveryRule className="absolute inset-x-0 top-0" />
+        <FlyBy className="top-11" />
         <div
           aria-hidden
           className="mb-10 flex w-max animate-marquee gap-10 font-heading text-[clamp(2.75rem,8vw,5.5rem)] leading-none font-bold tracking-[-0.03em] whitespace-nowrap motion-reduce:animate-none"

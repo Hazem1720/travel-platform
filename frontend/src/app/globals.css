@@ -271,12 +271,20 @@
       transform: scaleY(0);
     }
   }
+  /* The plane on the homepage pass: it fades in at take-off and out at
+     landing, so the jump back to the start of the loop is never seen. */
   @keyframes fly {
     from {
       offset-distance: 0%;
+      opacity: 0;
+    }
+    12%,
+    88% {
+      opacity: 1;
     }
     to {
       offset-distance: 100%;
+      opacity: 0;
     }
   }
   @keyframes marquee {

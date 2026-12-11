@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { WipeBand } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
 // The band and avatar fills cycle through the livery (DESIGN.md, Trip card),
@@ -19,7 +20,8 @@ const AVATARS = [
  * A shared trip (DESIGN.md, Trip card): a coloured band with the route and
  * days, the title and a line, then the author and a mono figure under a
  * dashed rule. Lifts and tilts on hover. Used on the homepage and the
- * public itineraries list.
+ * public itineraries list. On the homepage the band wipes in as the card
+ * rises (`WipeBand`).
  */
 export function TripCard({
   href,
@@ -53,7 +55,7 @@ export function TripCard({
         className,
       )}
     >
-      <span
+      <WipeBand
         className={`flex items-center justify-between gap-3 px-5 py-4 ${BANDS[i]}`}
       >
         <b className="min-w-0 font-heading text-xl leading-tight font-bold text-balance">
@@ -62,7 +64,7 @@ export function TripCard({
         <span className="shrink-0 font-mono text-xs font-semibold tracking-[0.08em] uppercase">
           {days} day{days === 1 ? "" : "s"}
         </span>
-      </span>
+      </WipeBand>
       <span className="grid content-start gap-2 p-5">
         <span className="text-xl leading-snug font-bold text-balance">
           {title}

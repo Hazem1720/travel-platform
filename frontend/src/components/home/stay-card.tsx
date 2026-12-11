@@ -16,20 +16,29 @@ type HotelResult = Schema<"HotelSearchResultDto">;
  * One hotel on the homepage, cut like the destination postcards: the photo
  * over a ticket stub with the stars, name, city, guest rating and the
  * cheapest room's nightly price. Links to the hotel page.
+ * `onChrome`: the card sits on the teal "Places to stay" band, so a hotel
+ * with no photo gets the deeper teal stamp (the band's own teal would swallow
+ * it) and hover rings in mustard (a teal ring would not show on teal).
  */
 export function StayCard({
   hotel,
   city,
+  onChrome = false,
 }: {
   hotel: HotelResult;
   city: string;
+  onChrome?: boolean;
 }) {
   // Without a photo the placeholder already names the city, smaller.
   const photo = hotel.images[0];
   return (
     <Link
       href={`/hotels/${hotel.id}`}
-      className="group flex h-full flex-col overflow-hidden rounded-[22px] bg-card text-card-foreground ring-1 ring-border transition-[box-shadow] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)_and_(pointer:fine)]:hover:ring-2 [@media(hover:hover)_and_(pointer:fine)]:hover:ring-primary dark:[@media(hover:hover)_and_(pointer:fine)]:hover:ring-accent"
+      className={cn(
+        "group flex h-full flex-col overflow-hidden rounded-[22px] bg-card text-card-foreground ring-1 ring-border transition-[box-shadow] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)_and_(pointer:fine)]:hover:ring-2 [@media(hover:hover)_and_(pointer:fine)]:hover:ring-primary dark:[@media(hover:hover)_and_(pointer:fine)]:hover:ring-accent",
+        onChrome &&
+          "focus-visible:ring-accent [@media(hover:hover)_and_(pointer:fine)]:hover:ring-accent",
+      )}
     >
       <span
         className={cn(
@@ -40,7 +49,10 @@ export function StayCard({
         <HotelPhoto
           cityId={hotel.cityId}
           src={photo}
-          className="size-full transition-transform duration-500 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]"
+          className={cn(
+            "size-full transition-transform duration-500 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]",
+            onChrome && "bg-chrome-deep",
+          )}
         />
       </span>
       <span className="flex flex-1 flex-col gap-2 border-t-[2.5px] border-dashed border-border px-5 pt-4 pb-5">

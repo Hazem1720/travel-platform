@@ -66,6 +66,7 @@ export default async function SearchFlightsPage({
         <h1 className="sr-only">Search flights</h1>
       ) : (
         <PageHeader
+          band
           title="Search flights"
           description="Times are always shown in each airport's local time."
         />
