@@ -11,6 +11,7 @@ import { BookingStatus } from '../common/enums/booking-status.enum';
 import { assertOwner } from '../common/helpers/ownership';
 import { AuthUser } from '../common/types/auth-user.type';
 import { Flight, FlightDocument } from '../flights/schemas/flight.schema';
+import { Airport } from '../reference/schemas/reference.schemas';
 import { NotificationType } from '../notifications/schemas/notification.schema';
 import { NotificationsService } from '../notifications/notifications.service';
 import {
@@ -24,6 +25,7 @@ import { ChangeFlightDto } from './dto/change-flight.dto';
 import { BOOKING_NOT_FOUND } from './flight-confirmation.service';
 import { FlightHoldService, HOLD_MINUTES } from './flight-hold.service';
 import { FlightQuote, FlightQuoteService } from './flight-quote.service';
+import { localDepartureDate } from './local-departure-date';
 import {
   BookingSegment,
   FlightBooking,
@@ -92,6 +94,7 @@ export class FlightChangeService implements PaymentHandler {
     private readonly holds: FlightHoldService,
     private readonly payments: PaymentsService,
     private readonly notifications: NotificationsService,
+    @InjectModel(Airport.name) private readonly airports: Model<Airport>,
   ) {}
 
   // PATCH /flight-bookings/:id/change-flight
@@ -423,15 +426,15 @@ export class FlightChangeService implements PaymentHandler {
       .findById(c.bookingId, { reference: 1 })
       .lean<{ reference: string | null }>();
     const label = b?.reference ?? String(c.bookingId);
-    const trip = c.changed
-      .map((i) => {
+    // GEN-06: each departure airport's local date, not the UTC one.
+    const parts = await Promise.all(
+      c.changed.map(async (i) => {
         const s = c.segments[i];
-        return (
-          `${s.flightNumber} ${s.from} → ${s.to} on ` +
-          new Date(s.departureAt).toISOString().slice(0, 10)
-        );
-      })
-      .join(' and ');
+        const day = await localDepartureDate(this.airports, s);
+        return `${s.flightNumber} ${s.from} → ${s.to} on ${day}`;
+      }),
+    );
+    const trip = parts.join(' and ');
     const money =
       c.difference > 0
         ? `You paid the fare difference of ${usd(c.difference)}.`

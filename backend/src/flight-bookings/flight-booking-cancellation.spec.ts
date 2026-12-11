@@ -241,6 +241,13 @@ describe('Cancel my flight booking (FLT-26)', () => {
         expect.stringContaining('$468.01 (75%)'),
         expect.objectContaining({ refundAmount: 46801 }),
       );
+      // GEN-06: 23:30 UTC on 5 Dec is 6 Dec in Cairo; the message says 6 Dec.
+      expect(notifications.create).toHaveBeenCalledWith(
+        booking.userId,
+        NotificationType.BOOKING_CANCELLED,
+        expect.stringContaining('departing 2026-12-06)'),
+        expect.anything(),
+      );
       expect(result).toMatchObject({
         status: BookingStatus.CANCELLED,
         refundPercent: 75,

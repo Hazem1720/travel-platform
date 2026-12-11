@@ -1799,3 +1799,13 @@ check if anything was done new if not tell me what u will do next and do it
 How the output was used:
 Claude found Hasan's four design-review PRs (#324 to #327) merged and the release PR #328 open, rebuilt and restarted both servers on the latest develop, and smoke-tested the release with TEST accounts (deleted afterwards): every signed-in page loads for a traveller, an admin and both moderators; a TEST flight hold showed the pinned clock, the policy tick note ("Tick the box above to accept the policies first.") and the release confirmation. It found that the "Search this route again" link (F32) only appeared in the minute between the hold running out and the server marking the booking Expired: after that, and straight after "Release the hold", the page showed only an Expired badge with no way back. It changed the flight and hotel booking pages to show the "The hold has ended" message and link for Expired bookings too, and checked it on the released TEST booking. Frontend typecheck, eslint and the Impeccable detector are clean.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-06
+Prompt:
+not now i need u to test first on everything / Yes, fix all three
+How the output was used:
+During the full release test a TEST airline cancelled a TEST flight leaving New York at 21:00 on 28 Dec, and the passenger's notification said the flight was "on 2026-12-29": the UTC date. Four places built a flight's date with toISOString().slice(0, 10): the airline-cancellation notice, the traveller-cancellation notice, the flight-change notice and the passenger CSV file name. Claude added local-departure-date.ts (looks up the departure airport's time zone and uses the shared localDate helper, the same way flight-confirmation.service.ts already does), used it in the traveller-cancellation and flight-change notices, and used the departureDate that FlightsService.toViews already gives (the airport's local date) for the airline cancellation and the CSV name. The specs' mocks now give a time zone; the traveller-cancellation spec checks that a flight leaving Cairo at 23:30 UTC on 5 Dec is described as 6 Dec, and that check fails on the old code. Backend build, eslint and all unit tests pass.
+================================================
