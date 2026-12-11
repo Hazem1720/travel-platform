@@ -180,9 +180,18 @@ export default async function HomePage() {
               where the margin is wide enough for 64px. A fixed 64px ran
               past the page edge below about 1350px. */}
           <FadeIn inView from="right" className="lg:-mr-4 2xl:-mr-16">
-            <PlannerDemo />
+            {/* GEN-14: its tabs and buttons look clickable, so the whole
+                illustration is a way in: it opens your own trips. */}
+            <Link
+              href="/my/itineraries"
+              aria-label="Illustration of the trip planner. Start your own trip"
+              className="block rounded-[22px] outline-none focus-visible:ring-4 focus-visible:ring-ring/50"
+            >
+              <PlannerDemo />
+            </Link>
             <p className="mt-3 text-right text-xs font-semibold text-muted-foreground">
-              Illustration with sample trips and prices.
+              Illustration with sample trips and prices. Click it to start
+              your own.
             </p>
           </FadeIn>
         </div>
@@ -277,6 +286,16 @@ export default async function HomePage() {
               <Button asChild size="lg" className="rounded-xl font-bold">
                 <Link href="/flights">
                   Search flights <ArrowRight />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="rounded-xl font-bold"
+              >
+                <Link href="/hotels">
+                  <BedDouble /> Find a room
                 </Link>
               </Button>
               <Button

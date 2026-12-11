@@ -2365,7 +2365,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List open content reports, admin only (GEN-10) */
+        /**
+         * List content reports, admin only (GEN-10)
+         * @description Open reports by default, newest first. ?status=closed lists the dismissed and resolved ones (with resolution, resolvedBy and resolvedAt), most recently closed first.
+         */
         get: operations["AdminReportsController_list"];
         put?: never;
         post?: never;
@@ -13350,6 +13353,8 @@ export interface operations {
                 limit?: number;
                 /** @description field:asc or field:desc */
                 sort?: string;
+                /** @description open: waiting for a decision, newest first. closed: dismissed or resolved, most recently closed first. */
+                status?: "open" | "closed";
             };
             header?: never;
             path?: never;
@@ -13357,7 +13362,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Paginated open reports */
+            /** @description Paginated reports */
             200: {
                 headers: {
                     [name: string]: unknown;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BedDouble, ClipboardList, Eye, MapPin } from "lucide-react";
+import { Eye, MapPin } from "lucide-react";
 
 import { EmptyState } from "@/components/common/empty-state";
 import { GuestRating, StarClass } from "@/components/hotels/hotel-bits";
@@ -89,17 +89,9 @@ export default async function MyHotelPage() {
               className="[&_span:last-child]:text-chrome-muted"
             />
           </div>
+          {/* F29: Rooms and Bookings are in the header; only what the header
+              does not offer stays here. */}
           <div className="flex flex-wrap gap-2">
-            <Button asChild>
-              <Link href="/moderator/hotel/rooms">
-                <BedDouble /> Rooms
-              </Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link href="/moderator/hotel/bookings">
-                <ClipboardList /> Bookings
-              </Link>
-            </Button>
             <Button variant="outline" asChild>
               <Link href={`/hotels/${hotel._id}`}>
                 <Eye /> Guest view

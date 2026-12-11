@@ -222,28 +222,35 @@ export default async function UsersPage({
                       <span className="font-mono text-xs text-muted-foreground">
                         Joined {postDate(a.createdAt)}
                       </span>
-                      {provider && (
-                        <span className="basis-full text-muted-foreground">
-                          {a.role === "hotel_moderator" ? "Hotel" : "Airline"}:{" "}
-                          <span className="font-semibold text-foreground">
-                            {provider.name}
+                      {/* F31: the hotel or airline and its own switch sit
+                          together, apart from the person's account actions. */}
+                      {provider && a.assignedProviderId && (
+                        <span className="flex basis-full flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-dashed px-3 py-1.5 text-muted-foreground">
+                          <span className="min-w-0">
+                            {a.role === "hotel_moderator" ? "Hotel" : "Airline"}
+                            :{" "}
+                            <span className="font-semibold text-foreground">
+                              {provider.name}
+                            </span>
+                            {!provider.active && " (deactivated)"}
                           </span>
-                          {!provider.active && " (deactivated)"}
+                          <span className="ml-auto">
+                            <ProviderToggle
+                              type={
+                                a.role === "hotel_moderator"
+                                  ? "hotel"
+                                  : "airline"
+                              }
+                              id={a.assignedProviderId}
+                              name={provider.name}
+                              active={provider.active}
+                            />
+                          </span>
                         </span>
                       )}
                     </div>
                     <div className="grid justify-items-end gap-2">
                       <AccountActions account={a} />
-                      {provider && a.assignedProviderId && (
-                        <ProviderToggle
-                          type={
-                            a.role === "hotel_moderator" ? "hotel" : "airline"
-                          }
-                          id={a.assignedProviderId}
-                          name={provider.name}
-                          active={provider.active}
-                        />
-                      )}
                     </div>
                   </li>
                 );

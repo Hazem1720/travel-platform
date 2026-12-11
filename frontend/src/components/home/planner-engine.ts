@@ -176,12 +176,12 @@ export function mountPlanner(host: HTMLElement, icons: Icons): () => void {
   host.innerHTML = `<div class="pl-frame"><div class="pl-stage" aria-hidden="true">
     <div class="pl-window">
       <div class="pl-top">
-        <div class="pl-tabs">${TRIPS.map((t, i) => `<button class="pl-tab${i ? "" : " is-on"}" tabindex="-1">${t.tab}</button>`).join("")}</div>
+        <div class="pl-tabs">${TRIPS.map((t, i) => `<span class="pl-tab${i ? "" : " is-on"}">${t.tab}</span>`).join("")}</div>
         <div class="pl-budget">
           <div class="pl-budget-row"><span class="pl-budget-label">Left to spend</span><span class="pl-budget-val"><small>EGP</small><span class="pl-roll"></span></span></div>
           <div class="pl-meter"><i></i></div>
         </div>
-        <button class="pl-share" tabindex="-1"></button>
+        <span class="pl-share"></span>
       </div>
       <div class="pl-body">
         <div class="pl-main">
@@ -265,7 +265,7 @@ export function mountPlanner(host: HTMLElement, icons: Icons): () => void {
         if (i === 1)
           items += done
             ? itemHTML("sight", trip.sight)
-            : `<button class="pl-add" tabindex="-1">${ic("plus")}Add a place</button>`;
+            : `<span class="pl-add">${ic("plus")}Add a place</span>`;
         return `<div class="pl-day"><div class="pl-dlabel"><b>${n}</b><span>${d}</span></div><div class="pl-items">${items}</div></div>`;
       })
       .join("");

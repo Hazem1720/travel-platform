@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Plane, Ticket } from "lucide-react";
 
 import { EmptyState } from "@/components/common/empty-state";
 import { AirlineLogo } from "@/components/flights/flight-card";
@@ -10,7 +8,6 @@ import {
   CancellationPolicyForm,
 } from "@/components/moderator/airline-profile";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { serverApi } from "@/lib/api/server";
 import { requireUser } from "@/lib/auth/session";
 
@@ -74,18 +71,6 @@ export default async function MyAirlinePage() {
             <h1 className="text-[clamp(1.8rem,3.4vw,2.9rem)] leading-[1.05] font-extrabold text-balance">
               {airline.name}
             </h1>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button asChild>
-              <Link href="/moderator/airline/flights">
-                <Plane /> Flights
-              </Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link href="/moderator/airline/bookings">
-                <Ticket /> Bookings
-              </Link>
-            </Button>
           </div>
         </div>
         <div aria-hidden className="h-2.5 livery-band" />

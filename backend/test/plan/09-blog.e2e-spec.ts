@@ -484,6 +484,16 @@ describe('Test plan Part 9: blog, comments & reports', () => {
         'report closed',
         open,
       );
+      // F39: closed reports stay findable as history, with how they ended.
+      const closed = await adm.agent.get('/api/admin/reports?status=closed');
+      const mine = (closed.body?.data ?? []).find(
+        (x: { _id: string }) => x._id === idOf(rep.body),
+      );
+      check(
+        closed.status === 200 && mine?.resolution === 'dismissed',
+        'the dismissed report is in the closed history',
+        closed,
+      );
     });
 
     await tc('9.16', async () => {
