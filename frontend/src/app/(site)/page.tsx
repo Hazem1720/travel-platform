@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BedDouble, Coins, PlaneLanding } from "lucide-react";
 
 import { BoardingPassSearch } from "@/components/home/boarding-pass-search";
-import { DeparturesBoard } from "@/components/home/departures-board";
+import { DestinationPostcards } from "@/components/home/destination-postcards";
 import { PlannerDemo } from "@/components/home/planner-demo";
 import { TripCard } from "@/components/itineraries/trip-card";
 import { FadeIn, Stagger, StaggerItem } from "@/components/motion";
@@ -137,7 +137,7 @@ export default async function HomePage() {
               </p>
             </FadeIn>
           </div>
-          <DeparturesBoard />
+          <DestinationPostcards />
         </div>
       </section>
 

@@ -243,8 +243,9 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-marquee: marquee 40s linear infinite;
-  --animate-flap: flap 300ms var(--ease-out) both;
-  --animate-flap-fade: flap-fade 300ms var(--ease-out) both;
+  --animate-card-rise: card-rise 320ms var(--ease-out) both;
+  --animate-card-fade: card-fade 320ms var(--ease-out) both;
+  --animate-photo-settle: photo-settle 900ms var(--ease-out) both;
 
   --animate-stripe-in: stripe-in 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;
   --animate-flip-in: flip-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
@@ -283,17 +284,23 @@
       transform: translateX(-50%);
     }
   }
-  /* A split-flap character falling into place on the departures board. */
-  @keyframes flap {
+  /* A destination postcard rising into place on the homepage. */
+  @keyframes card-rise {
     from {
-      transform: rotateX(-90deg);
-      opacity: 0.2;
+      transform: translateY(16px);
+      opacity: 0;
     }
   }
-  /* The reduced-motion flap: the character fades in, nothing turns. */
-  @keyframes flap-fade {
+  /* The reduced-motion postcard: it fades in, nothing moves. */
+  @keyframes card-fade {
     from {
-      opacity: 0.2;
+      opacity: 0;
+    }
+  }
+  /* The postcard photo settling from a slight zoom as its card rises. */
+  @keyframes photo-settle {
+    from {
+      transform: scale(1.08);
     }
   }
 }
