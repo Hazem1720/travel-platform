@@ -77,6 +77,21 @@ export function RoomActions({
     }
   }
 
+  function setActive(isActive: boolean) {
+    return run(
+      () =>
+        unwrap(
+          api.PATCH("/api/hotels/{id}/rooms/{roomId}", {
+            params: { path },
+            body: { isActive },
+          }),
+        ),
+      isActive
+        ? `Room ${room.name} is bookable again`
+        : `Room ${room.name} deactivated`,
+    );
+  }
+
   async function saveRange(e: React.FormEvent) {
     e.preventDefault();
     const dates = { from: range.from, to: range.to };
@@ -139,27 +154,29 @@ export function RoomActions({
         >
           Unblock
         </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          disabled={pending}
-          onClick={() =>
-            run(
-              () =>
-                unwrap(
-                  api.PATCH("/api/hotels/{id}/rooms/{roomId}", {
-                    params: { path },
-                    body: { isActive: !room.isActive },
-                  }),
-                ),
-              room.isActive
-                ? `Room ${room.name} deactivated`
-                : `Room ${room.name} is bookable again`,
-            )
-          }
-        >
-          <Power /> {room.isActive ? "Deactivate" : "Reactivate"}
-        </Button>
+        {room.isActive ? (
+          <ConfirmDialog
+            title={`Deactivate room ${room.name}?`}
+            description="Travellers can no longer book it. Reservations it already has are kept, and you can reactivate it at any time."
+            confirmLabel="Deactivate room"
+            onConfirm={async () => {
+              await setActive(false);
+            }}
+          >
+            <Button variant="ghost" size="sm" disabled={pending}>
+              <Power /> Deactivate
+            </Button>
+          </ConfirmDialog>
+        ) : (
+          <Button
+            variant="ghost"
+            size="sm"
+            disabled={pending}
+            onClick={() => setActive(true)}
+          >
+            <Power /> Reactivate
+          </Button>
+        )}
         <ConfirmDialog
           title={`Delete room ${room.name}?`}
           description="Only a room that was never reserved can be deleted. Deactivate it instead to keep its history."

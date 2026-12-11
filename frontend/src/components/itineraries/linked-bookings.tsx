@@ -50,6 +50,14 @@ export function LinkedBookings({
   const [pick, setPick] = useState("");
   const [dayId, setDayId] = useState(days[0]?._id ?? "");
   const chosen = free.find((b) => `${b.type}:${b.id}` === pick) ?? free[0];
+  // F36: say why Link is off instead of leaving a dead button.
+  const blocked = !days.length
+    ? "Add a day to the trip first."
+    : !linkable.length
+      ? "Only paid bookings can be linked."
+      : !free.length
+        ? "All your paid bookings are linked."
+        : null;
 
   return (
     <section
@@ -67,12 +75,18 @@ export function LinkedBookings({
           variant="outline"
           size="sm"
           aria-expanded={open}
-          disabled={!free.length || !days.length}
+          aria-describedby={blocked ? "links-blocked" : undefined}
+          disabled={!!blocked}
           onClick={() => setOpen((o) => !o)}
         >
           <Plus /> Link
         </Button>
       </div>
+      {blocked && links.length > 0 && (
+        <p id="links-blocked" className="mt-1 text-sm text-muted-foreground">
+          {blocked}
+        </p>
+      )}
 
       {links.length ? (
         <ul className="mt-3 divide-y divide-dashed text-sm">
@@ -115,10 +129,15 @@ export function LinkedBookings({
           })}
         </ul>
       ) : (
-        <p className="mt-2 text-sm text-muted-foreground">
-          {linkable.length
-            ? "Link a paid flight or stay to a day and it counts in the budget."
-            : "Book a flight or a hotel, then link it here."}
+        <p
+          id="links-blocked"
+          className="mt-2 text-sm text-muted-foreground"
+        >
+          {!days.length
+            ? "Add a day to the trip first, then link a paid flight or stay to it."
+            : linkable.length
+              ? "Link a paid flight or stay to a day and it counts in the budget."
+              : "Only paid bookings can be linked. Book and pay for a flight or a hotel, then link it here."}
         </p>
       )}
 

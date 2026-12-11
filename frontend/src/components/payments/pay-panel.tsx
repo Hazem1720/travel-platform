@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CreditCard, Loader2, ShieldCheck, TimerReset } from "lucide-react";
@@ -16,6 +17,7 @@ import {
 import { ApiError, api, errorMessage, unwrap } from "@/lib/api/client";
 import type { Schema } from "@/lib/api/types";
 import { money } from "@/lib/flights/format";
+import { cn } from "@/lib/utils";
 import { formatLeft, useSecondsLeft } from "@/lib/payments/countdown";
 import {
   loadStripe,
@@ -58,6 +60,7 @@ export function PayPanel({
   expiresAt,
   policies,
   statusPath,
+  again,
 }: {
   type: BookingType;
   bookingId: string;
@@ -66,11 +69,14 @@ export function PayPanel({
   policies: Policies | null;
   /** GET path that returns the booking with its status, polled after paying. */
   statusPath: string;
+  /** Where to book again once the hold has ended (F32). */
+  again: { href: string; label: string };
 }) {
   const router = useRouter();
   const left = useCountdown(expiresAt);
   const [accepted, setAccepted] = useState(policies?.accepted ?? false);
   const [ticked, setTicked] = useState(false);
+  const [nudge, setNudge] = useState(false);
   const [step, setStep] = useState<
     | "idle"
     | "accepting"
@@ -191,7 +197,13 @@ export function PayPanel({
         <TimerReset />
         <AlertTitle>The 10-minute hold has ended</AlertTitle>
         <AlertDescription>
-          The seats or rooms were released. Search again to book.
+          {type === "flight" ? "The seats were" : "The rooms were"} released.{" "}
+          <Link
+            href={again.href}
+            className="font-semibold underline underline-offset-4"
+          >
+            {again.label}
+          </Link>
         </AlertDescription>
       </Alert>
     );
@@ -234,19 +246,41 @@ export function PayPanel({
         {!accepted ? (
           <div className="grid gap-4">
             <PoliciesSummary policies={policies} />
-            <label className="flex items-start gap-3 text-sm">
+            <label
+              className={cn(
+                "flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3.5 text-sm transition-colors has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50",
+                ticked
+                  ? "border-primary bg-primary/5"
+                  : nudge
+                    ? "border-destructive"
+                    : "border-border",
+              )}
+            >
               <input
                 type="checkbox"
-                className="mt-0.5 size-4 accent-primary"
+                className="mt-px size-5 shrink-0 cursor-pointer accent-primary outline-none"
                 checked={ticked}
-                onChange={(e) => setTicked(e.target.checked)}
+                aria-invalid={nudge && !ticked}
+                aria-describedby={nudge && !ticked ? "policy-nudge" : undefined}
+                onChange={(e) => {
+                  setTicked(e.target.checked);
+                  setNudge(false);
+                }}
               />
               <span>
                 I have read and accept the cancellation and other policies
                 above.
               </span>
             </label>
-            <Button onClick={accept} disabled={!ticked || step === "accepting"}>
+            {nudge && !ticked && (
+              <p id="policy-nudge" className="-mt-2 text-sm text-destructive">
+                Tick the box above to accept the policies first.
+              </p>
+            )}
+            <Button
+              onClick={() => (ticked ? accept() : setNudge(true))}
+              disabled={step === "accepting"}
+            >
               {step === "accepting" ? (
                 <Loader2 className="animate-spin" />
               ) : (
