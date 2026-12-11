@@ -13,6 +13,7 @@ import {
 } from '../common/swagger/api-error.decorator';
 import { AdminAnalyticsService } from './admin-analytics.service';
 import { AnalyticsQueryDto } from './dto/analytics-query.dto';
+import { ProvidersQueryDto } from './dto/providers-query.dto';
 
 // BON-01 (bonus): the admin analytics dashboard's data.
 @ApiTags('Admin')
@@ -83,5 +84,51 @@ export class AdminAnalyticsController {
   )
   summary(@Query() q: AnalyticsQueryDto) {
     return this.analytics.summary(q);
+  }
+}
+
+// ACC-13: the providers a new moderator can be linked to.
+@ApiTags('Admin')
+@ApiCookieAuth('access_token')
+@Roles(Role.ADMIN)
+@Controller('admin/providers')
+export class AdminProvidersController {
+  constructor(private readonly analytics: AdminAnalyticsService) {}
+
+  @Get()
+  @ApiOperation({
+    summary: 'Every hotel or every airline, admin only (ACC-13)',
+    description:
+      '?type=hotel or ?type=airline, 10 per page, sorted by name: id, name ' +
+      '(and IATA code for airlines) and whether it is active. Used to link ' +
+      'a new moderator to its provider; unlike /admin/analytics it includes ' +
+      'providers with no bookings.',
+  })
+  @ApiOkResponse({
+    schema: {
+      example: {
+        data: [
+          {
+            providerId: '6735a1f4c1a2b3c4d5e6f701',
+            name: 'Nile Air',
+            code: 'NP',
+            active: true,
+          },
+        ],
+        meta: { page: 1, limit: 10, total: 1, totalPages: 1 },
+      },
+    },
+  })
+  @ApiErrors(
+    {
+      status: 400,
+      message: 'Validation failed',
+      details: { type: ['type must be hotel or airline'] },
+    },
+    UNAUTHENTICATED,
+    { status: 403, message: 'You do not have permission for this action' },
+  )
+  providers(@Query() q: ProvidersQueryDto) {
+    return this.analytics.providers(q);
   }
 }

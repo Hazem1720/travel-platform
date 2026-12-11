@@ -1477,3 +1477,325 @@ make sure AI_PROMPTS.txt dosent have any bad info or something thats not suppose
 How the output was used:
 Claude scanned the whole log for secrets (connection strings, Stripe keys, tokens, .env values), personal data, local paths, merge conflict markers and tone, and found none. A script that checks every entry's fields found one block where a merge had run five 2026-11-19 entries together (ITN-27, FLT-28, ITN-28, GEN-01-B and the ownerId fix), losing four Date lines, some Student and Tool lines and the separators, and one label typo ("Related Requirements:" in Emad's entry). Claude found each entry's author and date in git history, checked that no text was lost, and restored the missing headers and separators without changing any entry's words. The log now has 133 complete entries.
 ================================================
+================================================
+Date: 2026-12-04
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: Milestone 2 setup; ACC-04, ACC-06, ACC-10, ACC-19, GEN-02 to GEN-05, GEN-14 to GEN-17
+Prompt:
+i want to do the setup for the frontend -> also i want good and professional ui and to be able to add animation
+How the output was used:
+Claude created frontend/ with Next.js 16 (App Router, TypeScript), Tailwind CSS 4, shadcn/ui components written into src/components/ui (the shadcn registry was unreachable from its environment), Motion for animations and dark mode. Requests go to /api on the frontend and next.config.ts forwards them to the backend, so the backend's httpOnly cookies are set on the frontend origin and Server Components can call the API as the user; no CORS or cookie change was needed in the backend. The API client is typed from Swagger: a new backend script (npm run openapi:export) writes docs/api/openapi.json without a database, and openapi-typescript generates frontend/src/lib/api/schema.d.ts. Claude added the session handling (automatic token refresh on 401, redirect to login and back, role guards per folder, a temporary-password redirect), login, sign-up, logout and a read-only profile page as references, placeholder pages for every other route with their requirement IDs and rendering strategy, a frontend CI job, and the README sections. Checked with lint, type-check and a production build, and with a Playwright run of login, field errors, silent refresh, logout and the open-redirect guard against a fake backend that sets the same cookies (no MongoDB was available in Claude's environment).
+================================================
+================================================
+Date: 2026-12-09
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+ok lets take them part by part ui parts first for example and i want u to also use the skills i downlpoaded today -> wiat a second not onlty the impecible there is 6 skills or more -> Yes, go ahead
+How the output was used:
+Claude restyled the six shared parts in frontend/src/components/ui that Hasan's Wayfare design (DESIGN.md) had not covered yet, following that design rather than inventing a new one, with the impeccable, animate, review-animations, unslop and pick-ui-library skills. The confirm dialog became a paper ticket with 22px corners, a livery cap and a slot-coloured scrim, with a Switzer title (Radix renders the title as an h2, which the base layer set in Panchang). The menu got 18px corners and 12px rows, 44px tall on touch screens. Toasts now use Switzer and the theme colours instead of Sonner's system font, greys, black shadow and green/red; mixing the colours in oklch had turned error text purple and warning text olive at 3.8:1, so the mix is in oklab and light-mode warnings use the brown warning ink, and every type measured 6.2:1 to 17:1 in both themes. The separator gained a dashed variant, the textarea became the same field tile as the input, and the skeleton holds still under reduced motion. globals.css gained --shadow-ink (the ink by day, near-black at night, because shadows mixed from the pale night ink glowed), an overlay-shadow utility, one --ease-out curve shared with MotionProvider, and a reduced-motion rule so tw-animate-css dialogs and menus only fade; the card shadow moved to --shadow-ink. Dialogs open in 250ms and menus in 200ms, and both close in 150ms. DESIGN.md documents the overlays, the shadow ink and two new rules. Checked on a temporary demo page (not committed) in light and dark mode and at 375px, and with lint, typecheck and a production build. Left for the next batches: the page shadows that still mix from --foreground, and the remaining pages.
+================================================
+================================================
+Date: 2026-12-09
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+do step 1 and 2 now and also u can merge urself
+How the output was used:
+Step 2 was the dark-mode shadows on Hasan's Wayfare pages. Claude found nine shadows mixed from --foreground, which is near-white at night, so they showed as a pale glow under the login card, the account banner, flight result tickets, both flight search passes, homepage trip cards on hover and two planner-demo surfaces. Eight were switched to --shadow-ink (near-black at night, unchanged by day). The luggage-tag eyelet was left alone because it is a rim drawn around the punched hole, not a cast shadow. DESIGN.md's shadow list now names --shadow-ink, and the Night Shadow rule covers every shadow. Checked in dark mode in the browser (the login card and the /flights search pass now cast near-black shadows; there were no flight results in the shared database to check the result tickets on screen) and with lint, typecheck and a production build.
+================================================
+================================================
+Date: 2026-12-09
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+yes do the shared now do u think we need to split them or u do them all at once -> and also as u know u use the skills and the design we are using hasans
+How the output was used:
+Claude restyled the remaining shared pieces to Hasan's Wayfare design in one PR, using the impeccable, unslop and review-animations skills. Before building it measured what was wrong: the page header title was Panchang at weight 600 instead of the 800 headline in DESIGN.md, and the empty-state title was an h2 and so rendered in Panchang, against the design's Wide Face rule. The page header now uses the DESIGN.md headline and lead, and no longer fades in (its fade started at opacity 0, so the title was invisible until JavaScript loaded, on every page). The empty state became an empty ticket (paper fill, 20px corners, 2px dashed edge, Switzer bold title) with an optional livery cap that the 404 and error screens use. Pagination shows its page count in mono with tabular figures; the loading screen uses 20px card placeholders; the user-menu loading placeholder takes the header's translucent secondary colour instead of paper grey on teal. Form field and native select already matched and were left unchanged. DESIGN.md documents the pieces. Checked in the browser in light and dark mode and at 375px (no sideways scroll), with Impeccable's detector (no findings), lint, typecheck and a production build. The logged-in user menu was not checked on screen, because only its loading placeholder changed and its colour was measured in the header instead of creating a test account.
+================================================
+================================================
+Date: 2026-12-07
+Student: Ziad Moharam
+Tool: Claude Code
+Related Requirement: PAY-04, ITN-18 (money formatting helper and Price component)
+Prompt:
+my milestone 2 part is the money formatting helper and Price component -> lets do it step by step together i am your mentor and you come back to me for approvals -> Approved, go
+How the output was used:
+I found my Milestone 2 task in the team plan and set how the work was done: five steps (plan, helper, component, checks, PR), each stopping for my review and approval before the next. I set the rules for the work: only my own files change, the component goes in components/common with Tailwind token classes and no raw colours, prettier only on my files, no .env or secrets anywhere, and Hazem's shared lib/flights/format.ts is left for him to switch over. I used Claude as an assistant to draft the code under these rules. It drafted frontend/src/lib/money.ts, with formatCents for booking prices, payments and refunds that the backend sends as integer USD cents (PAY-04) and formatAmount for itinerary budget amounts in any supported currency (ITN-18), both using Intl.NumberFormat with one cached formatter per currency. It also drafted frontend/src/components/common/price.tsx, a <Price cents={...} /> component with tabular-nums so prices line up in lists. I reviewed and approved both files and checked the outputs ($1,234.50, $0.00, $0.99, $98.80, €90.00, EGP 500.00). Before the PR, lint, typecheck and a production build all pass. I had <Price cents={20000} /> put on the home page for a moment, confirmed it showed $200.00 with tabular-nums in the browser, and had the line removed so it was never committed. No shared files were changed.
+================================================
+
+================================================
+Date: 2026-12-06
+Student: Rawda
+Tool: Claude Code
+Related Requirement: ACC-08, ACC-07a
+Prompt:
+do my part well and 100/100 correct and fullfuling the requriements (rawda) (with the Milestone 2 team plan PDF attached)
+How the output was used:
+Claude read my Milestone 2 chapter (Change password page) and changed only my two files. page.tsx replaces ComingSoon with a PageHeader and a Card holding the form, keeps the "Rendering: Dynamic SSR (session)" comment, and passes mustChangePassword from requireUser() (cached, no second request) so the notice shows without a flicker. change-password-form.tsx is a Client Component copied from login-form.tsx: current, new and confirm password FormFields, a spinner on the button while sending, PATCH /api/auth/change-password through the typed api client. "Confirm" must equal "new" and empty fields are caught in the browser without calling the backend; the backend's field errors (the password rule) show under the field, and its two field-less 400s ("Current password is incorrect", "New password must be different") are shown under the matching field; anything else goes to a toast with errorMessage(err). When the account must change a temporary password (ACC-07a) an Alert explains why. On success: toast "Password changed", reload() the session, router.replace(homeFor(role)) and router.refresh(). lint, typecheck and build pass, and every "Test when done" item was checked in a browser against a throwaway local MongoDB, including an admin reset with POST /api/admin/users/:id/reset-password.
+================================================
+================================================
+Date: 2026-12-09
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: ACC-08, ACC-07a, GEN-17
+Prompt:
+yes start with this and as u are doing use the skills and the design we are on -> make sure u give each pr and whats done in it its time dont do it fast or bad do it as if its not done
+How the output was used:
+Claude reviewed Rawda's change-password PR (#300) as the reviewing leader before merging it. It checked the form against the backend: the route, the password rule text, the two field-less 400 messages it maps to fields, the fresh session after a change, and that the forced-change redirect cannot loop. It then tested every path in the browser with a TEST account (empty form, mismatched confirmation, wrong current password, same password, weak password, success, and the forced change after an admin reset, set directly on the TEST account). Kept Rawda's form unchanged except one line. Changes: the page now holds the form in a paper ticket with a livery cap like the login and sign-up cards (Wayfare design, DESIGN.md) instead of a plain card; the admin-reset notice uses a new warning Alert variant (tinted box, foreground text, measured at 5.8:1 or better in light and dark) because the plain notice looked like part of the form; and the profile page gets a "Change password" button, because nothing linked to the page, so a user could only reach it by typing the address. The profile header was limited to the cards' width so the button lines up with them on wide screens. DESIGN.md documents the Alert variants. Also fixed a missing comma in the GEN-17 tracker note. Checked in light and dark, at 375px and 1280px, with Impeccable's detector (no findings), lint, typecheck and a production build.
+================================================
+================================================
+Date: 2026-12-07
+Student: Mostafa Abuelabbas
+Tool: Claude (Claude app, connected to my local copy of the repo)
+Related Requirement: GEN-01, GEN-04
+Prompt:
+i want to do mil 2 but i want you to explain to me what changed in the github repo from mil 1 or last time we worked to now and then expain to me my part and then we do togther the mil2 -> i want you to write and i review but before writing give me the plan that you will do and the plan should include testing the code u wrote before making a PR so that it makes no mistakes in the proj and in anyones work -> dont make a commit or a pull req before making ur tests and being 100% confidence in you work -> you take control and test them
+How the output was used:
+Claude explained what changed on develop since Milestone 1 and my chapter of the Milestone 2 team plan, then wrote a plan that I approved. Claude wrote both files: the notifications page (Server Component, dynamic SSR with serverApi(), safe ?page= parsing, the empty state for GEN-04, a "Nothing on this page" state for a page after the last one, an error alert, and the shared Pagination component) and notification-list.tsx (Client Component with Mark as read and Mark all as read, rows updated in place, toasts on failure, buttons disabled while a request runs). It found that the backend marks unread notifications with readAt: null, not a "read" field as the plan says, and used readAt. I reviewed the code in VS Code. Checks: only these two files changed; npm run lint, typecheck and build passed in Claude's copy and on my PC; on my PC with the real backend, the logged-out redirect and return after login, the empty state for a new account, bad ?page values, and the three notification routes through the frontend proxy. Because Stripe was not set up on my PC, the list itself was tested in Claude's environment against a fake backend that answers like ours (13 notifications): mark one and mark all (state kept after reload, a double click sends one request), Next and Previous, ?page=999, error toasts with the backend down, phone width and dark mode, 36 checks in total. A real paid booking creating a notification was not tested end to end.
+================================================
+================================================
+Date: 2026-12-09
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-01, GEN-05, GEN-17
+Prompt:
+make sure u give each pr and whats done in it its time dont do it fast or bad do it as if its not done -> (after Claude's plan for Aabsy's notifications PR #302) Yes, go ahead
+How the output was used:
+Claude reviewed Aabsy's notifications PR (#302) as the reviewing leader. His list, mark as read and error handling were kept. Claude found that GEN-01 asks for an unread count that nothing showed, that "Mark all as read" hid itself on a page with no unread rows even when other pages had some, that moderators receive provider-suspended notifications but had no link to them, and that the shared Pagination stacked the arrow above the text on a disabled button (Aabsy's report). Changes: a shared unread count (components/notifications/unread-count.ts, one request per page view, no timer) shown on the user-menu button, beside its Notifications item and as a dot on the phone menu button; the page shows "N unread" across all pages and keeps the header in step; moderators get the Notifications link; the Pagination wrapper removed; the list restyled to the Wayfare design (paper card, dashed rules, mono times, year shown for older dates). Tested in the browser with 13 TEST notifications on a TEST account: counts, mark one, mark all from a page with none unread, reload, paging, the old-year date, the moderator menu (role changed on the TEST account and restored), phone and dark mode. A real paid booking creating a notification was not tested (Stripe not set up), as in Aabsy's PR. Impeccable's detector found nothing; lint, typecheck and build pass.
+================================================
+
+================================================
+Date: 2026-12-06
+Student: Emad Ahmed Zakaria
+Tool: ChatGPT
+Related Requirement: GEN-09 (Report Button)
+Prompt:
+Help me implement the GEN-09 report button in the Next.js frontend. Follow the existing frontend patterns, use the POST /api/reports endpoint, support posts, comments, reviews and itineraries, handle duplicate reports, require a reason, and redirect logged-out users to login. Do not change the backend.
+How the output was used:
+Implemented a reusable ReportButton component with a reason dialog, API submission, success and duplicate-report notifications, and a login redirect for logged-out users. Added the shared dialog UI component. Verified successful submission (201) and duplicate submission handling (409) against the backend. Frontend lint, typecheck and production build passed.
+================================================
+================================================
+Date: 2026-12-09
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-09, GEN-17
+Prompt:
+yes go ahead and also make develop the default and no one can directly commit to develop (continuing the one-PR-at-a-time review: "do it as if its not done")
+How the output was used:
+Claude reviewed Emad's report button PR (#299) as the reviewing leader. Emad's request, validation and login redirect were kept. Claude checked it against the backend (POST /api/reports: 404 for content the reporter cannot see, 409 for a second report) and tested it in the browser on a temporary page (not committed) against a private TEST itinerary owned by a TEST account: empty and spaces-only reason, a sent report, a second report, a missing item, logged out (link to login and back), phone and dark mode. Changes: the new Dialog component was stock shadcn, so it now matches the Wayfare confirm dialog (paper ticket, livery cap, slot scrim, Switzer title instead of Panchang, same timing, phone layout); after the dialog closed, keyboard focus fell to the top of the page, so the Report button is now the DialogTrigger and focus returns to it; after "already reported" or "not found" the dialog closes, since nothing is left to do, while other errors keep it open so the reason can be sent again. The TEST report and the temporary page were deleted. DESIGN.md documents the Dialog. Note: no page uses the button yet; the blog, comment, review and itinerary pages are still to be built.
+================================================
+================================================
+Date: 2026-12-09
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: FLT-25, FLT-26, HTL-20, HTL-21, PAY-03, GEN-05
+Prompt:
+Finish it (Hazem's draft PR #298, My bookings; continuing the one-PR-at-a-time review: "do it as if its not done")
+How the output was used:
+Claude finished Hazem's draft My bookings PR (#298) as the reviewing leader, keeping his page structure, filters, pagination and refund-preview cancel dialog. It was checked against the backend (GET /api/flight-bookings and /api/hotel-bookings with group and page; the cancellation quote and POST cancel with refundAmount, 409 when the amount changed) and tested in the browser with a TEST account: a TEST round-trip flight booking and a TEST hotel reservation, both paid with Stripe's test card in test mode, then cancelled. Changes: flight times in the list were shown in UTC and now use the departure airport's time zone like the rest of the site; hotel rows linked to /bookings/hotels/:id, which does not exist, so they are no longer links and carry the Cancel button themselves; a bad ?page= (e.g. 1.5) was sent to the backend and failed, so it now falls back to page 1; a failed load now says why; the filters were a half-built ARIA tab list, so they are links with aria-current; the rows, refund box and filters follow the Wayfare design (paper ticket rows, mono reference and totals, a dashed stub on phones); money() now uses Moharm's formatCents; after a cancel the header's unread count updates at once; with no refund the button said "Cancel and refund $0.00" and now says "Cancel without refund". DESIGN.md documents the booking row. The TEST bookings were deleted afterwards.
+================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+Homepage bugs first (the sideways scroll on the homepage and the calendar icon covering "1 adult" in the flight search card)
+How the output was used:
+Claude measured the homepage at 375, 768, 1024, 1280 and 1600 px in the browser, light and dark, before and after the scroll-in animations. Sideways scroll: the full-bleed bands used 100vw, which includes the scrollbar on Windows, so the page was a scrollbar wider than the screen and the bands sat off-centre; the site layout is now a CSS container and the bands use 100cqw. Two more causes it uncovered: the planner demo leaned 64px into a 32px margin below about 1350 px (now 16px until 2xl), and entrance animations that start 16px to the side widened the page until they played (the bands now clip sideways). The luggage tag row opened scrolled by 24px because snapping ignored its padding (scroll padding added). Calendar icon: a native date field cannot shrink below about 157px and spilled into the next column; the fields now fit their column, the native calendar icon is gone, and a click or Space opens the date picker (typing still works). Kept: all of Hasan's homepage design. Checked: typecheck, eslint, Prettier, next build, impeccable detector.
+================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+fix them first (the setup issues the Impeccable design tool reported: /impeccable doctor)
+How the output was used:
+Claude ran the Impeccable doctor and fixed what it reported. The design sidecar (.impeccable/design.json), which the design tool reads next to DESIGN.md, was out of date: its shadows were still mixed from --foreground (they glow in dark mode), and it lacked the Night Shadow Rule, the card-at-rest and overlay shadows, the dialog timing and a dialog sample; it was refreshed from DESIGN.md without changing DESIGN.md, and a broken "·" character in one sample was fixed. The project's build path was recorded as "code", which is how every page has been built. The design hook (which checks UI edits as they are made) was turned on for this computer only, and .claude/settings.local.json, where it is wired, was added to .gitignore so it cannot be committed. Not done, on purpose: shortening DESIGN.md into a map, because the team reads the full guide while building pages.
+================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-13
+Prompt:
+see what the open pr of hasan has and see why it fails and fix and merge
+How the output was used:
+Claude found that PR #311 (Hasan's demo seed) failed the backend CI job on the GEN-13 test in src/common/backend-enforcement.spec.ts, which checks that every password write in the code is a bcrypt hash. The seed did hash with bcrypt, but kept the result in a variable named "hash" and wrote "passwordHash: hash", a form the check cannot verify. The variable was renamed to passwordHash and written with the shorthand form the check accepts, so the test was not weakened. Build, all unit tests and the read-only eslint check were run before the change was pushed to Hasan's branch.
+================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-03
+Prompt:
+Yes, go ahead (with the audit plan: ask before the four deletes that had no confirmation, page the hotel reviews and the author page, update the tracker, then review GEN-14 to GEN-17)
+How the output was used:
+Claude audited every delete and cancel call in the frontend against the shared ConfirmDialog. Four deleted at once with no question: a story photo, an activity photo, a transport cost and a hotel photo. Each is now wrapped in the existing ConfirmDialog with a title that names the thing and a line on what happens. Unlinking a booking from a trip was left alone: it deletes nothing and can be done again. Checked in the running app with a TEST account: Go back keeps the transport cost, Delete cost removes it. The TEST account and trip were deleted afterwards. Typecheck, lint and the Impeccable detector are clean on the changed files.
+================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-05
+Prompt:
+Yes, go ahead (with the audit plan: page the hotel reviews and the author page, which stopped at 10 rows with no way to see more)
+How the output was used:
+Claude found two lists that showed only the first 10 rows: the hotel page's reviews (the hotel details carry the latest 10) and the author page's stories and trips. The hotel page now reads its reviews from the paged GET /api/hotels/{id}/reviews with the page in the URL (?reviewsPage=), and falls back to the latest 10 if that call fails. The author page reads ?page= and shows the shared Pagination under both lists, because the backend pages them together; it is now rendered per request instead of cached for 5 minutes. Past the last page both show a "no more" message with a link back. Checked in the running app: page 1 is unchanged, page 2 shows the messages and the link back. No hotel or author has more than 10 rows yet, so the pager itself was not seen with real data. Typecheck, lint and the Impeccable detector are clean.
+================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: ACC-10, GEN-02, GEN-03, GEN-04, GEN-05
+Prompt:
+Yes, go ahead (with the audit plan, including: mark ACC-10, GEN-02 and GEN-04 Done with the evidence and close their issues)
+How the output was used:
+Claude checked the open M2 requirements against develop and the running app. ACC-10 (a guest is sent to log in and back to the booking or the story editor), GEN-02 (messages under each form field) and GEN-04 (empty states on every list and search) were already built, so they are marked Done with the evidence. GEN-03 is In Review with #312, and GEN-05 stays In Progress with #313 added and the hotel room picker noted as the open question. The CSV was edited and the .xlsx updated from it with scripts/sync-tracker-xlsx.py, which also moved the Summary counts; only the team columns changed.
+================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: ACC-07
+Prompt:
+Yes, start ACC-07 (the forgot password and reset password pages still said "Not built yet", although ACC-07 is Done in the tracker)
+How the output was used:
+Claude built the two pages on the backend routes that already existed. Forgot password asks for an email, checks its shape before sending, and always answers "Check your email" so it does not reveal who has an account. Reset password reads the token from the emailed link, checks the password rule and the confirmation before sending, shows "Request a new link" for an incomplete, used or expired link, and on success sends the user to log in with a notice. The password rule hint moved to lib/auth/password.ts so the change password form and this one say the same. While typing the call, Claude found that two backend classes were both named ResetPasswordDto (admin and auth), so Swagger documented POST /api/auth/reset-password with the admin's temporaryPassword body; the admin class was renamed AdminResetPasswordDto and the OpenAPI file and frontend types regenerated. Checked in the running app with a TEST account whose reset token was set in the database: wrong inputs, a made-up link, the full reset, then the old password failing, the new one working and the link refusing a second use. The TEST account was deleted afterwards.
+================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-16
+Prompt:
+yes and run the backend and frontend so i can see the website (yes to removing the page fade that the design review found)
+How the output was used:
+The design review found that every page was server-rendered at opacity 0 and shifted down until JavaScript loaded, because app/(site)/template.tsx wrapped each page in a motion fade; on a slow connection or without JavaScript the page stayed blank. DESIGN.md says the page header must not animate for exactly this reason. Claude used the animate skill's first question (should this animate at all): page changes happen many times per visit and the fade had no purpose beyond hiding the page, so it was removed rather than tuned. The template file was deleted, and the auth card, which holds the title and form of the login, register and password pages, no longer fades in either. The home page's own hero and scroll animations were left as they are. Checked against the dev server: the server HTML of /blog and /login had one hidden wrapper each before and none after, every other page except home has none, and moving between pages works with no new console errors.
+================================================
+================================================
+Date: 2026-12-10
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-15, GEN-14
+Prompt:
+Yes, go ahead (show the newest real shared trips on the home page instead of the hard-coded ones, and send the two itinerary buttons to My trips, with the home page regenerated every 5 minutes)
+How the output was used:
+The design review found that the home page's "Trips people shared" cards were typed into the code and did not match the real trips (for example 5 days where the real Paris and Frankfurt trip is 3), every card opened the list instead of its trip, and "Start an itinerary" and "Plan an itinerary" went to the read-only public list. Claude replaced the hard-coded list with the newest 3 public trips from GET /api/itineraries/public/search, drawn with TripCard exactly as the /itineraries page draws them, each linking to its own trip, and added "See all shared trips". Both buttons now go to /my/itineraries, which has "Plan a new trip". The home page is regenerated at most every 5 minutes; when the backend cannot be reached (as in CI's build) the section shows only the link. Checked in the running app (the 3 real trips, a card opening its trip, a guest sent to log in and back to My trips) and with a production build against an unreachable backend (the page builds, with the link and no cards). Typecheck, lint and the Impeccable detector are clean.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-15, GEN-14, GEN-16
+Prompt:
+ok fix and use all 8 skills if needed and i think they are (five fixes from the design review: the hotel "from" price that differed between the results and the hotel page, a login page that says why you are there, a plain heading instead of "Validation failed", the 404 page without the site header, and the phone menu's Escape key and 44px rows)
+How the output was used:
+Claude first checked each problem in the code with file and line and waited for approval, then built the five fixes. The hotel page now quotes the cheapest room that can take the group, the same rule as the backend's qualifyingRooms() behind the results card, so Hotel Rive Gauche shows $160 for 2 guests on both pages and $110 for 1. The login page reads ?next= and says why the guest is there (booking a flight, booking rooms, planning a trip, writing a story, copying or reporting a trip, liking or commenting on a story), with the old line for anything else. ApiError turns the backend's "Validation failed" into "Some details need fixing", so the 11 error boxes that use the message as their heading read plainly; the details under it are unchanged, and so are the backend and the agreed error format. The 404 page now has the site header and footer for unknown addresses; a first attempt drew two headers when a page inside the site called notFound(), so the site got its own not-found page and both share one panel. The phone menu's rows are 44px, Escape closes it and returns focus to its button, and both menus mark the current page with aria-current. Skills used: impeccable (craft floor and detector), unslop (wording), review-animations and animate (the phone menu's open animation was left as it is), pick-ui-library (no new library needed for a disclosure menu). Checked in the running app at phone and desktop sizes. Typecheck, lint and the Impeccable detector are clean.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-02, GEN-15
+Prompt:
+5 major but dont stop for review (fix the five major findings of the signed-in pages critique, starting with F1: the booking and trip forms show raw validation text such as "fullName should not be empty")
+How the output was used:
+Claude ran an Impeccable critique of the signed-in pages (a design review and a detector pass, with TEST accounts that were deleted afterwards) and then fixed F1. The flight booking form now checks every passenger before sending, with the same rules as the backend's PassengerDto said plainly (name, date of birth against the passenger type on the departure date, 5 to 20 letters or digits for the passport), keyed like the backend's details so the messages land under the same fields. The trip form checks the title, start date and countries the same way. In both forms an error clears as soon as its field is edited, and after a failed submit focus moves to the error summary or the first wrong field. Any message that still comes from the backend is shown without its leading field name, and common wordings ("should not be empty", "must contain at least 1 elements", date formats) are turned into plain words, for every form. Checked in the running app as a TEST traveller: an empty submit shows three plain errors and sends nothing, typing clears them, a 6-year-old marked as adult and a bad passport number are caught, and valid details still get a price. Typecheck, lint and the Impeccable detector are clean.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-16, PAY-01
+Prompt:
+5 major but dont stop for review (F2 of the signed-in pages critique: the 10-minute payment clock sat under the big ticket, off the first phone screen, and the bookings list never said how long was left)
+How the output was used:
+Claude added a hold bar above the ticket on the flight and hotel booking pages while a hold is active: "Your seats are held for 9:53 · total $260.00" with a mustard "Pay now" that jumps to the payment panel. It stays pinned under the header while the page scrolls, turns red in the last minute, and tells screen readers at 5 minutes and at 1 minute (only those two moments, not every second). On the bookings list an unpaid hold now says "Pay within 9:37" instead of only "Awaiting payment", and "Hold ended" once it runs out. The countdown is one shared hook used by the payment panel too, and the ticking text skips React's hydration warning. Checked in the running app at phone size with a TEST traveller's flight hold: the bar is on the first screen, stays pinned after scrolling, "Pay now" lands on the payment panel just below it, and the list shows the time left with no console warnings. Typecheck, lint and the Impeccable detector are clean.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-15, GEN-17
+Prompt:
+5 major but dont stop for review (F3 and F4 of the signed-in pages critique: the hotel moderator's rooms page zoomed out sideways on phones, and tapping a flight on the airline moderator's bookings page seemed to do nothing on phones)
+How the output was used:
+F3: the night grid's sideways scroller on /moderator/hotel/rooms had no position, so the screen-reader text inside it (absolutely positioned) escaped it and made the page 453px wide on a 375px phone, which then zoomed out. Claude added relative to the scroller, and raised the night labels from 10px to DESIGN.md's smallest 11px label. F4: on /moderator/airline/bookings the chosen flight's details load under the whole list on phones, about 1,100px down, so a tap looked like nothing happened. Each flight link now jumps to the details (#flight-detail, kept clear of the sticky header). Checked in the running app at phone size with TEST moderators (deleted afterwards): the rooms page is exactly 375px wide at scale 1 with 11px labels, and tapping the fourth flight lands on its details 96px from the top. Typecheck, lint and the Impeccable detector are clean.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: ACC-13, GEN-05
+Prompt:
+5 major but dont stop for review (F5 of the signed-in pages critique: the admin's "Create a moderator" form only offered hotels and airlines that had bookings in the analytics period, with a "paste its id" fallback)
+How the output was used:
+Claude confirmed the cause in the backend: the form's list came from GET /api/admin/analytics, which groups paid bookings, so Falcon Air and Hotel Rive Gauche were missing. It added GET /api/admin/providers?type=hotel|airline (admin only, in Memo's admin analytics controller): every hotel or airline by name with its IATA code and whether it is active, 10 per page like every other list (GEN-05; a first version without pages was caught by the pagination test and changed to follow docs/api/conventions.md). It has a query DTO (type must be hotel or airline), Swagger examples for 200, 400, 401 and 403, an entry in the pagination test and two unit tests. The admin dashboard loads every page of both types and the form groups them under Hotels and Airlines, marking inactive ones; the paste-an-id field is gone. openapi.json and the frontend types were regenerated (additions only). Checked against the running backend as a TEST admin: 401 for guests, 403 for a traveller, 400 for type=train or limit=50, and the form lists all 5 hotels and 3 airlines. Backend build, all 1165 tests and eslint pass; frontend typecheck, lint and the Impeccable detector are clean.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-14, GEN-17
+Prompt:
+Trips, Stories, Bookings (Recommended) — the answer to "The site calls the same things by different names (F9). Which words should be the official ones?" from the critique of the signed-in pages, with "5 major but dont stop for review".
+How the output was used:
+Claude found every visible place that used a second name for the same thing and changed only the words, never the addresses: the menu and footer say Trips, My trips and My stories instead of Itineraries, My itineraries and My posts; the page titles of My trips, one trip, My stories and the shared trips page match their headings; the home page buttons say Start a trip and Plan a trip; a story's linked trip and a missing story's tab title say Trip and Story; the hotel moderator's Reservations page, menu entry, count and empty state say Bookings, like the airline moderator's and the admin's. Checked in the running app as a TEST traveller and a TEST hotel moderator. Frontend typecheck, eslint and the Impeccable detector are clean.
+================================================
+================================================
+Date: 2026-12-11
+Student: Hasan Saeid
+Tool: Claude Code
+Related Requirement: GEN-16, GEN-05
+Prompt:
+The design-review hand-off list (what is left under GEN-14 to GEN-17), choosing "Feedback (GEN-16)" as the first group and "accept and document" for the unpaged hotel room picker (GEN-05).
+How the output was used:
+Claude fixed the six Feedback items on one branch. F18: Deactivate on a hotel room now asks first, like Delete, and says that existing reservations are kept; Reactivate stays one click. F32: when a 10-minute hold ends, the message links back to the same flight search (route and date) or to the hotel's rooms instead of only saying "Search again". F36: the trip's Link button says why it is off (add a day first, only paid bookings can be linked, or all are linked). F43: the change-password page has a back link to Account (hidden while an admin-reset password must be replaced), a Show / Hide button on each password field (new shared PasswordInput), and the shared FormField now keeps its hint under an error message instead of replacing it. F44: day notes say "Saved when you click away", then "Saving…" and "Saved". F33: the payment policy tick is a larger box inside a bordered row, and the Accept button is no longer greyed out; pressing it without the tick shows a red note under the box. In the tracker GEN-05 is Done with the room picker written down as an accepted exception, and GEN-16 is In Progress with what is done and what is left; scripts/sync-tracker-xlsx.py --apply updated the .xlsx. Checked in the running app with a TEST traveller and a TEST hotel moderator (@example.test, deleted afterwards with their TEST trip): the password toggle, back link and errors, the Link reasons before and after adding a day, the "Saved" note, and the Deactivate dialog (cancelled, nothing changed). The policy tick and the ended-hold link were not checked live, because that needs a real held booking on the shared database. Frontend typecheck and eslint are clean.
+================================================
+================================================
+Date: 2026-12-11
+Student: Hasan Saeid
+Tool: Claude Code
+Related Requirement: GEN-15, GEN-16, FLT-03, FLT-22, HTL-18
+Prompt:
+Start GEN-15 (the "Ease of use" group of the design-review hand-off list: F11, F12, F13, F16, F19, F20, F23, F24, F25, F35, F38 and the flight search filter bar on phones).
+How the output was used:
+Claude built the branch on top of the GEN-16 branch, because F19 rewrites the same room buttons as F18. F24: the shared Button is 44px tall on phones (default, sm and icon sizes; the compact sizes stay from the sm breakpoint up), the small trip icon buttons follow, and seats are 36px on phones and 40px on larger screens. F38: the seat map says where the front of the plane is, labels the columns with Window and Aisle, and puts window or aisle in each seat's screen-reader name. F25: the admin bookings list is a card per booking on phones (amount and status always visible) and the table from md up. F23: on phones the ☰ panel lists My bookings, My trips, My stories, Notifications, Profile and Log out directly (one tap instead of three). F19: each room has Edit and one "Nights" menu (open, block, unblock) with Deactivate and Delete set apart. F16: the room nights are buttons, so tapping or tabbing to one writes its date, status and reservation under the strip (new NightStrip). F20: GET /api/airlines/:id/flights takes ?number (flight number prefix), ?from, ?to and ?date, validated in FlightQueryDto (codes uppercased, regex characters and impossible dates refused), with Swagger docs, unit tests and regenerated openapi.json and frontend types; the airline flights page has a Find form that keeps the status tab. F11 to F13: the flight booking form shows "Review the price" as the one primary button until there is a price, then the total with "Hold seats and continue" right under the passengers on phones; the trip summary counts the passenger types as they change (1 adult, 1 infant). The flight search filters fold behind a "Filter and sort" row on phones and open by themselves when a filter is set or wrong. F35: new POST /api/bookings/:type/:id/release (own PendingPayment booking only) reuses the hold-expiry path in PaymentsService.releaseInventory, so an open Stripe payment is cancelled first and a payment that already went through confirms the booking instead; the payment panel has "Release the hold" behind a confirm dialog. The route is in the e2e access table, with five unit tests. Checked in the running app at 375px with a TEST traveller, TEST hotel and airline moderators and a TEST admin (@example.test): no page wider than the screen (a card overflow found this way was fixed), 44px buttons, the phone menu, the Nights menu and night details, the flight filters (42 flights from CAI; 400 for CAIRO or FQ.*), the passenger summary and the total by the button, the seat markers, the policy tick from GEN-16, and releasing a TEST hotel hold and a TEST flight hold (Expired, then 409 on a second try). The TEST accounts and their two expired bookings were deleted afterwards. In the tracker GEN-15 is Done and the GEN-16 note says F35 is here. Backend build, unit tests and eslint pass; frontend typecheck and lint are clean.
+================================================
+================================================
+Date: 2026-12-11
+Student: Hasan Saeid
+Tool: Claude Code
+Related Requirement: GEN-14, GEN-10
+Prompt:
+Start GEN-14 (the "Navigation and naming" group of the design-review hand-off list: F29, F31, F39, F40, no skip-to-content link, and the home page planner illustration and missing "Find a room").
+How the output was used:
+Claude built the branch on top of the GEN-15 branch. Every page now starts with a "Skip to content" link that appears on keyboard focus and moves focus to the main area. F29: the hotel and airline moderator home pages no longer repeat the header's Rooms, Flights and Bookings links in their hero (the filled Rooms button looked like the current page); only Guest view stays. F31: on the admin users page the hotel or airline of a moderator sits in its own dashed box with its Deactivate switch, in a neutral colour, so the person's row has one red action (Suspend). F39: GET /api/admin/reports takes ?status=open (default) or ?status=closed; closed reports (dismissed or resolved) come most recently closed first, with resolution and resolvedAt. It has a query DTO, Swagger text, two service tests, a DTO test and a check in the blog e2e plan (9.15) that a dismissed report appears in the history; openapi.json and the frontend types were regenerated. The admin reports page has Open and History tabs; history shows the outcome (Dismissed, Hidden, Deleted) and the date, without actions. F40: "Open in context" opens in the same tab, so its icon is now an arrow. The home page's planner illustration had tabs and buttons that looked clickable: the whole illustration is now a link to My trips (its fake buttons became spans, so no button sits inside a link), and the closing band has Find a room next to Search flights and Plan a trip. Checked in the running app with a TEST admin and TEST moderators (@example.test, deleted afterwards): the skip link by keyboard, the illustration link, the three closing buttons, the reports tabs, the users row and the hotel moderator home. In the tracker GEN-14 is Done.
+================================================
+================================================
+Date: 2026-12-11
+Student: Hasan Saeid
+Tool: Claude Code
+Related Requirement: GEN-17, GEN-16
+Prompt:
+Start GEN-17 (the "Consistency" group of the design-review hand-off list: dates and F28, F30, F21, F15, F45, F46, F22, F10, F8, F17, F26, F27, F37, F41, F42 and the trip card cutting "CDG · FRA").
+How the output was used:
+Claude built the branch on top of the GEN-14 branch. Dates: a travel date is now written one way everywhere ("Wed 2 Dec 2026": stays, trips, room nights, flights) and the date something happened another ("2 Dec 2026": posts, reviews, reports); the hotel review date and the room-night detail use the shared helpers. F28: check-in and check-out times and activity times use a new 24-hour TimeSelect, because the browser's time input followed the computer's locale and showed "02:00 PM". DESIGN.md has a new One Clock Rule saying all this. F30: the admin bookings summary, the airline cancellation and change notifications, the confirmation email and notification, the trip's linked-booking label, the Stripe description and one error message now write "CAI → DXB" instead of "CAI-DXB" (backend, with the unit tests that expected the old text). F21: the airline's flight list shows +1 on overnight flights like the traveller's cards. F15: rooms read "Double · Room 11" on My bookings, the stay pass and the moderator's bookings. F45: the last 10px label (the room-picker illustration) is 11px. F46: the field style was copied into 24 files in two versions; it is now defined once (lib/field-styles.ts), and the compact one is 44px tall on phones like the buttons. F22: the admin revenue total is sized to its card. F10: the flight booking summary is now the same mustard stub with a dark button as the hotel one. F41: the booking pass stubs are mustard as DESIGN.md says. F37: a booking's status shows once, in the header badge; the stub says "Not yet / Given once you pay" until there is a reference. F8: the change-password form shows the same focused error summary as the booking forms. F17: room nights and the legend carry a mark (B, H, ×, –) as well as a colour. F26: placeholders are regular weight and lighter, so they don't look typed. F27: an account with no stored currency shows USD, as the backend treats it. F42: a trip's code is its countries ("FR · DE") on every card and header, so it no longer switches to airport codes when a day is added; trip codes wrap instead of being cut. Checked in the running app with TEST users (@example.test, deleted afterwards with their trip and an expired TEST hold): the time pickers, CAI → DXB from the admin API, the revenue figure inside its card, the room legend, the trip code before and after adding a Paris day, the password error summary, the mustard flight summary and pass stub, and "Awaiting payment" shown once. In the tracker GEN-17 is Done, and GEN-16 too, since this branch sits on top of its two PRs.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-16
+Prompt:
+check if anything was done new if not tell me what u will do next and do it
+How the output was used:
+Claude found Hasan's four design-review PRs (#324 to #327) merged and the release PR #328 open, rebuilt and restarted both servers on the latest develop, and smoke-tested the release with TEST accounts (deleted afterwards): every signed-in page loads for a traveller, an admin and both moderators; a TEST flight hold showed the pinned clock, the policy tick note ("Tick the box above to accept the policies first.") and the release confirmation. It found that the "Search this route again" link (F32) only appeared in the minute between the hold running out and the server marking the booking Expired: after that, and straight after "Release the hold", the page showed only an Expired badge with no way back. It changed the flight and hotel booking pages to show the "The hold has ended" message and link for Expired bookings too, and checked it on the released TEST booking. Frontend typecheck, eslint and the Impeccable detector are clean.
+================================================

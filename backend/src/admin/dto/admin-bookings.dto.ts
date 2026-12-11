@@ -78,7 +78,7 @@ export class AdminBookingDto {
   @ApiProperty({ type: BookingUserDto }) user: BookingUserDto;
   @ApiProperty({ type: BookingProviderDto }) provider: BookingProviderDto;
   @ApiProperty({
-    example: 'CAI-CDG',
+    example: 'CAI → CDG',
     description: 'Flight route(s), or the hotel name for a hotel',
   })
   summary: string;

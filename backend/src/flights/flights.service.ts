@@ -174,6 +174,12 @@ export class FlightsService {
       airlineId: new Types.ObjectId(airlineId),
     };
     if (q.status) filter.status = q.status;
+    // F20: validated by FlightQueryDto (letters and digits only), so the
+    // prefix needs no escaping.
+    if (q.number) filter.flightNumber = { $regex: `^${q.number}` };
+    if (q.from) filter.from = q.from;
+    if (q.to) filter.to = q.to;
+    if (q.date) filter.departureDate = q.date;
     const { page, limit } = q;
     const [docs, total] = await Promise.all([
       this.flights
@@ -332,7 +338,7 @@ export class FlightsService {
     if (!this.bookings) return;
     const userIds = await this.bookings.confirmedUserIds(view._id);
     const message =
-      `Flight ${view.flightNumber} ${view.from.code}-${view.to.code} now ` +
+      `Flight ${view.flightNumber} ${view.from.code} → ${view.to.code} now ` +
       `departs ${view.departure.local.replace('T', ' ')} ` +
       `(${view.from.timeZone}) and arrives ` +
       `${view.arrival.local.replace('T', ' ')} (${view.to.timeZone})`;

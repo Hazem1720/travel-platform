@@ -1,0 +1,746 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T22:48:06+00:00",
+  "title": "Design System: Wayfare",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "Ticket Paper",
+        "canonical": "oklch(0.985 0.004 95)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 95)",
+          "oklch(0.25 0.004 95)",
+          "oklch(0.35 0.004 95)",
+          "oklch(0.45 0.004 95)",
+          "oklch(0.55 0.004 95)",
+          "oklch(0.65 0.004 95)",
+          "oklch(0.8 0.004 95)",
+          "oklch(0.95 0.004 95)"
+        ],
+        "dark": "oklch(0.16 0.025 215)"
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.22 0.04 215)",
+        "tonalRamp": [
+          "oklch(0.15 0.014 215)",
+          "oklch(0.25 0.023 215)",
+          "oklch(0.35 0.033 215)",
+          "oklch(0.45 0.04 215)",
+          "oklch(0.55 0.04 215)",
+          "oklch(0.65 0.04 215)",
+          "oklch(0.8 0.037 215)",
+          "oklch(0.95 0.023 215)"
+        ],
+        "dark": "oklch(0.96 0.008 95)"
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Ticket Paper (card)",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0.0 0)",
+          "oklch(0.25 0.0 0)",
+          "oklch(0.35 0.0 0)",
+          "oklch(0.45 0.0 0)",
+          "oklch(0.55 0.0 0)",
+          "oklch(0.65 0.0 0)",
+          "oklch(0.8 0.0 0)",
+          "oklch(0.95 0.0 0)"
+        ],
+        "dark": "oklch(0.23 0.035 215)"
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Airline Teal",
+        "canonical": "oklch(0.42 0.08 205)",
+        "tonalRamp": [
+          "oklch(0.15 0.028 205)",
+          "oklch(0.25 0.047 205)",
+          "oklch(0.35 0.065 205)",
+          "oklch(0.45 0.08 205)",
+          "oklch(0.55 0.08 205)",
+          "oklch(0.65 0.08 205)",
+          "oklch(0.8 0.075 205)",
+          "oklch(0.95 0.047 205)"
+        ],
+        "dark": "oklch(0.8 0.09 195)"
+      },
+      "primary-foreground": {
+        "role": "neutral",
+        "displayName": "Paper on Teal",
+        "canonical": "oklch(0.99 0.004 95)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 95)",
+          "oklch(0.25 0.004 95)",
+          "oklch(0.35 0.004 95)",
+          "oklch(0.45 0.004 95)",
+          "oklch(0.55 0.004 95)",
+          "oklch(0.65 0.004 95)",
+          "oklch(0.8 0.004 95)",
+          "oklch(0.95 0.004 95)"
+        ],
+        "dark": "oklch(0.2 0.04 215)"
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Pale Aqua Wash",
+        "canonical": "oklch(0.95 0.016 200)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 200)",
+          "oklch(0.25 0.009 200)",
+          "oklch(0.35 0.013 200)",
+          "oklch(0.45 0.016 200)",
+          "oklch(0.55 0.016 200)",
+          "oklch(0.65 0.016 200)",
+          "oklch(0.8 0.015 200)",
+          "oklch(0.95 0.009 200)"
+        ],
+        "dark": "oklch(0.28 0.04 215)"
+      },
+      "secondary-foreground": {
+        "role": "neutral",
+        "displayName": "Aqua Wash Ink",
+        "canonical": "oklch(0.28 0.06 210)",
+        "tonalRamp": [
+          "oklch(0.15 0.021 210)",
+          "oklch(0.25 0.035 210)",
+          "oklch(0.35 0.049 210)",
+          "oklch(0.45 0.06 210)",
+          "oklch(0.55 0.06 210)",
+          "oklch(0.65 0.06 210)",
+          "oklch(0.8 0.056 210)",
+          "oklch(0.95 0.035 210)"
+        ],
+        "dark": "oklch(0.93 0.02 195)"
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Stub Mustard",
+        "canonical": "oklch(0.84 0.15 85)",
+        "tonalRamp": [
+          "oklch(0.15 0.052 85)",
+          "oklch(0.25 0.087 85)",
+          "oklch(0.35 0.122 85)",
+          "oklch(0.45 0.15 85)",
+          "oklch(0.55 0.15 85)",
+          "oklch(0.65 0.15 85)",
+          "oklch(0.8 0.14 85)",
+          "oklch(0.95 0.087 85)"
+        ],
+        "dark": "oklch(0.85 0.15 86)"
+      },
+      "accent-foreground": {
+        "role": "neutral",
+        "displayName": "Ink on Mustard",
+        "canonical": "oklch(0.23 0.05 215)",
+        "tonalRamp": [
+          "oklch(0.15 0.017 215)",
+          "oklch(0.25 0.029 215)",
+          "oklch(0.35 0.041 215)",
+          "oklch(0.45 0.05 215)",
+          "oklch(0.55 0.05 215)",
+          "oklch(0.65 0.05 215)",
+          "oklch(0.8 0.047 215)",
+          "oklch(0.95 0.029 215)"
+        ],
+        "dark": "oklch(0.22 0.05 215)"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Paper Grey",
+        "canonical": "oklch(0.955 0.011 90)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 90)",
+          "oklch(0.25 0.006 90)",
+          "oklch(0.35 0.009 90)",
+          "oklch(0.45 0.011 90)",
+          "oklch(0.55 0.011 90)",
+          "oklch(0.65 0.011 90)",
+          "oklch(0.8 0.01 90)",
+          "oklch(0.95 0.006 90)"
+        ],
+        "dark": "oklch(0.25 0.035 215)"
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "oklch(0.44 0.035 215)",
+        "tonalRamp": [
+          "oklch(0.15 0.012 215)",
+          "oklch(0.25 0.02 215)",
+          "oklch(0.35 0.029 215)",
+          "oklch(0.45 0.035 215)",
+          "oklch(0.55 0.035 215)",
+          "oklch(0.65 0.035 215)",
+          "oklch(0.8 0.033 215)",
+          "oklch(0.95 0.02 215)"
+        ],
+        "dark": "oklch(0.76 0.025 205)"
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.89 0.014 95)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 95)",
+          "oklch(0.25 0.008 95)",
+          "oklch(0.35 0.011 95)",
+          "oklch(0.45 0.014 95)",
+          "oklch(0.55 0.014 95)",
+          "oklch(0.65 0.014 95)",
+          "oklch(0.8 0.013 95)",
+          "oklch(0.95 0.008 95)"
+        ],
+        "dark": "oklch(1 0 0 / 11%)"
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "oklch(0.87 0.018 95)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 95)",
+          "oklch(0.25 0.01 95)",
+          "oklch(0.35 0.015 95)",
+          "oklch(0.45 0.018 95)",
+          "oklch(0.55 0.018 95)",
+          "oklch(0.65 0.018 95)",
+          "oklch(0.8 0.017 95)",
+          "oklch(0.95 0.01 95)"
+        ],
+        "dark": "oklch(1 0 0 / 15%)"
+      },
+      "ring": {
+        "role": "primary",
+        "displayName": "Focus Teal",
+        "canonical": "oklch(0.55 0.1 205)",
+        "tonalRamp": [
+          "oklch(0.15 0.035 205)",
+          "oklch(0.25 0.058 205)",
+          "oklch(0.35 0.082 205)",
+          "oklch(0.45 0.1 205)",
+          "oklch(0.55 0.1 205)",
+          "oklch(0.65 0.1 205)",
+          "oklch(0.8 0.093 205)",
+          "oklch(0.95 0.058 205)"
+        ],
+        "dark": "oklch(0.72 0.1 200)"
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Confirmed Green",
+        "canonical": "oklch(0.58 0.13 165)",
+        "tonalRamp": [
+          "oklch(0.15 0.045 165)",
+          "oklch(0.25 0.076 165)",
+          "oklch(0.35 0.106 165)",
+          "oklch(0.45 0.13 165)",
+          "oklch(0.55 0.13 165)",
+          "oklch(0.65 0.13 165)",
+          "oklch(0.8 0.121 165)",
+          "oklch(0.95 0.076 165)"
+        ],
+        "dark": "oklch(0.72 0.13 165)"
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Hold Amber",
+        "canonical": "oklch(0.8 0.15 75)",
+        "tonalRamp": [
+          "oklch(0.15 0.052 75)",
+          "oklch(0.25 0.087 75)",
+          "oklch(0.35 0.122 75)",
+          "oklch(0.45 0.15 75)",
+          "oklch(0.55 0.15 75)",
+          "oklch(0.65 0.15 75)",
+          "oklch(0.8 0.14 75)",
+          "oklch(0.95 0.087 75)"
+        ],
+        "dark": "oklch(0.82 0.14 80)"
+      },
+      "destructive": {
+        "role": "status",
+        "displayName": "Error Red",
+        "canonical": "oklch(0.55 0.2 28)",
+        "tonalRamp": [
+          "oklch(0.15 0.07 28)",
+          "oklch(0.25 0.117 28)",
+          "oklch(0.35 0.163 28)",
+          "oklch(0.45 0.2 28)",
+          "oklch(0.55 0.2 28)",
+          "oklch(0.65 0.2 28)",
+          "oklch(0.8 0.187 28)",
+          "oklch(0.95 0.117 28)"
+        ],
+        "dark": "oklch(0.66 0.19 28)"
+      },
+      "chrome": {
+        "role": "primary",
+        "displayName": "Chrome Teal",
+        "canonical": "oklch(0.42 0.08 205)",
+        "tonalRamp": [
+          "oklch(0.15 0.028 205)",
+          "oklch(0.25 0.047 205)",
+          "oklch(0.35 0.065 205)",
+          "oklch(0.45 0.08 205)",
+          "oklch(0.55 0.08 205)",
+          "oklch(0.65 0.08 205)",
+          "oklch(0.8 0.075 205)",
+          "oklch(0.95 0.047 205)"
+        ],
+        "dark": "oklch(0.28 0.065 205)"
+      },
+      "chrome-deep": {
+        "role": "primary",
+        "displayName": "Deep Chrome",
+        "canonical": "oklch(0.34 0.07 208)",
+        "tonalRamp": [
+          "oklch(0.15 0.025 208)",
+          "oklch(0.25 0.041 208)",
+          "oklch(0.35 0.057 208)",
+          "oklch(0.45 0.07 208)",
+          "oklch(0.55 0.07 208)",
+          "oklch(0.65 0.07 208)",
+          "oklch(0.8 0.065 208)",
+          "oklch(0.95 0.041 208)"
+        ],
+        "dark": "oklch(0.22 0.055 207)"
+      },
+      "chrome-foreground": {
+        "role": "neutral",
+        "displayName": "Paper on Chrome",
+        "canonical": "oklch(0.99 0.004 95)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 95)",
+          "oklch(0.25 0.004 95)",
+          "oklch(0.35 0.004 95)",
+          "oklch(0.45 0.004 95)",
+          "oklch(0.55 0.004 95)",
+          "oklch(0.65 0.004 95)",
+          "oklch(0.8 0.004 95)",
+          "oklch(0.95 0.004 95)"
+        ],
+        "dark": "oklch(0.97 0.008 95)"
+      },
+      "chrome-muted": {
+        "role": "neutral",
+        "displayName": "Chrome Muted",
+        "canonical": "oklch(0.86 0.04 200)",
+        "tonalRamp": [
+          "oklch(0.15 0.014 200)",
+          "oklch(0.25 0.023 200)",
+          "oklch(0.35 0.033 200)",
+          "oklch(0.45 0.04 200)",
+          "oklch(0.55 0.04 200)",
+          "oklch(0.65 0.04 200)",
+          "oklch(0.8 0.037 200)",
+          "oklch(0.95 0.023 200)"
+        ],
+        "dark": "oklch(0.78 0.03 200)"
+      },
+      "livery-1": {
+        "role": "tertiary",
+        "displayName": "Livery Tangerine",
+        "canonical": "oklch(0.72 0.17 52)",
+        "tonalRamp": [
+          "oklch(0.15 0.059 52)",
+          "oklch(0.25 0.099 52)",
+          "oklch(0.35 0.139 52)",
+          "oklch(0.45 0.17 52)",
+          "oklch(0.55 0.17 52)",
+          "oklch(0.65 0.17 52)",
+          "oklch(0.8 0.159 52)",
+          "oklch(0.95 0.099 52)"
+        ]
+      },
+      "livery-2": {
+        "role": "tertiary",
+        "displayName": "Livery Mustard",
+        "canonical": "oklch(0.84 0.15 85)",
+        "tonalRamp": [
+          "oklch(0.15 0.052 85)",
+          "oklch(0.25 0.087 85)",
+          "oklch(0.35 0.122 85)",
+          "oklch(0.45 0.15 85)",
+          "oklch(0.55 0.15 85)",
+          "oklch(0.65 0.15 85)",
+          "oklch(0.8 0.14 85)",
+          "oklch(0.95 0.087 85)"
+        ],
+        "note": "Same value as accent; used only inside the stripes and the logo fin."
+      },
+      "livery-3": {
+        "role": "tertiary",
+        "displayName": "Livery Red",
+        "canonical": "oklch(0.6 0.19 32)",
+        "tonalRamp": [
+          "oklch(0.15 0.066 32)",
+          "oklch(0.25 0.111 32)",
+          "oklch(0.35 0.155 32)",
+          "oklch(0.45 0.19 32)",
+          "oklch(0.55 0.19 32)",
+          "oklch(0.65 0.19 32)",
+          "oklch(0.8 0.177 32)",
+          "oklch(0.95 0.111 32)"
+        ]
+      },
+      "stub-ink": {
+        "role": "neutral",
+        "displayName": "Stub Ink",
+        "canonical": "oklch(0.24 0.05 215)",
+        "tonalRamp": [
+          "oklch(0.15 0.017 215)",
+          "oklch(0.25 0.029 215)",
+          "oklch(0.35 0.041 215)",
+          "oklch(0.45 0.05 215)",
+          "oklch(0.55 0.05 215)",
+          "oklch(0.65 0.05 215)",
+          "oklch(0.8 0.047 215)",
+          "oklch(0.95 0.029 215)"
+        ],
+        "dark": "oklch(0.2 0.04 215)"
+      },
+      "slot": {
+        "role": "neutral",
+        "displayName": "Printer Slot",
+        "canonical": "oklch(0.2 0.04 215)",
+        "tonalRamp": [
+          "oklch(0.15 0.014 215)",
+          "oklch(0.25 0.023 215)",
+          "oklch(0.35 0.033 215)",
+          "oklch(0.45 0.04 215)",
+          "oklch(0.55 0.04 215)",
+          "oklch(0.65 0.04 215)",
+          "oklch(0.8 0.037 215)",
+          "oklch(0.95 0.023 215)"
+        ],
+        "dark": "oklch(0.08 0.02 215)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero h1, two lines top-left on the chrome hero."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2s, route banner and closing band."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Airport codes (editable on the flights pass), routes, fares, logo wordmark."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles, tag cities, plan points."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text and controls."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Muted section intros, about 28rem wide."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase mono field and data labels on tickets; never an eyebrow above a headline."
+      },
+      "clock": {
+        "displayName": "Clock",
+        "purpose": "Local clocks, result departure and arrival times, totals and counts, tabular figures."
+      }
+    },
+    "fonts": [
+      {
+        "family": "Panchang",
+        "weights": [
+          600,
+          700,
+          800
+        ],
+        "source": "self-hosted, frontend/src/app/fonts",
+        "license": "ITF Free Font License",
+        "cssVar": "--font-heading"
+      },
+      {
+        "family": "Switzer",
+        "weights": [
+          400,
+          500,
+          600,
+          700
+        ],
+        "source": "self-hosted, frontend/src/app/fonts",
+        "license": "ITF Free Font License",
+        "cssVar": "--font-sans"
+      },
+      {
+        "family": "Azeret Mono",
+        "source": "next/font/google",
+        "cssVar": "--font-mono"
+      }
+    ],
+    "utilities": [
+      {
+        "name": "chrome-scope",
+        "purpose": "The rule for chrome: on a teal bar that holds stock components, remaps background, foreground, muted-foreground, primary (to accent), secondary, border, input and ring so every component reads on teal without overrides. A teal band that hosts a paper ticket uses bg-chrome text-chrome-foreground instead."
+      },
+      {
+        "name": "livery-band",
+        "value": "linear-gradient(180deg, var(--livery-1) 0 33.4%, var(--livery-2) 33.4% 66.7%, var(--livery-3) 66.7%)",
+        "purpose": "The three stripes as a hard-edged cap or foot, 6 to 10px tall."
+      },
+      {
+        "name": "ticket-notch",
+        "purpose": "Masks a 13px round notch top and bottom at --notch-x (100% on the main part, 0 on the stub)."
+      },
+      {
+        "name": "container-page",
+        "purpose": "Centred page width, max 1280px, gutters 16/24/32px."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "printed-pass",
+        "value": "drop-shadow(0 30px 40px color-mix(in oklch, var(--chrome-deep), transparent 45%))",
+        "purpose": "Boarding pass on the chrome hero."
+      },
+      {
+        "name": "ticket-on-paper",
+        "value": "drop-shadow(0 24px 30px color-mix(in oklch, var(--shadow-ink), transparent 82%))",
+        "purpose": "Flights search ticket."
+      },
+      {
+        "name": "result-rest",
+        "value": "0 18px 30px -26px color-mix(in oklch, var(--shadow-ink), transparent 35%)",
+        "purpose": "Flight result tickets at rest; they rise 2px on hover."
+      },
+      {
+        "name": "card-lift",
+        "value": "0 30px 50px -28px color-mix(in oklch, var(--shadow-ink), transparent 45%)",
+        "purpose": "Trip cards on hover with a 6px rise and 1deg tilt."
+      },
+      {
+        "name": "card-rest",
+        "value": "0 18px 30px -28px color-mix(in oklch, var(--shadow-ink), transparent 40%)",
+        "purpose": "The stock Card at rest."
+      },
+      {
+        "name": "overlay",
+        "value": "0 24px 48px -20px color-mix(in oklch, var(--shadow-ink), transparent 55%), 0 2px 6px -1px color-mix(in oklch, var(--shadow-ink), transparent 85%)",
+        "purpose": "overlay-shadow: dialogs, menus and toasts floating above the page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "stripe-in",
+        "value": "1.4s cubic-bezier(0.65, 0, 0.35, 1) both; clip-path inset(0 100% 0 0) to inset(0)",
+        "purpose": "Hero livery stripes paint in, staggered 120ms."
+      },
+      {
+        "name": "flip-in",
+        "value": "0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; translateY(-100%) and fade",
+        "purpose": "Airport code letters drop in like a departures board, 60ms per letter."
+      },
+      {
+        "name": "bar-grow",
+        "value": "0.3s cubic-bezier(0.16, 1, 0.3, 1) both; scaleY from 0",
+        "purpose": "Homepage stub barcode bars grow in, 12ms stagger (bars come from the shared route-seeded generator)."
+      },
+      {
+        "name": "fly",
+        "value": "4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; offset-distance 0 to 100%",
+        "purpose": "Plane travels the dashed flight arc; parks mid-arc under reduced motion."
+      },
+      {
+        "name": "marquee",
+        "value": "40s linear infinite; translateX(-50%)",
+        "purpose": "Airport codes scroll behind the closing band."
+      },
+      {
+        "name": "swing",
+        "value": "1.6s cubic-bezier(0.16, 1, 0.3, 1); rotate 6, -4, 2deg",
+        "purpose": "Luggage tags swing on hover and focus."
+      },
+      {
+        "name": "print-out",
+        "value": "1400ms cubic-bezier(0.65, 0, 0.35, 1), 350ms delay",
+        "purpose": "Boarding pass prints out of the slot once on arrival."
+      },
+      {
+        "name": "stub-tear",
+        "value": "800ms cubic-bezier(0.55, 0, 0.6, 1), then main part exits 300ms",
+        "purpose": "Stub tears off on search, desktop only (1024px and up)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "motion-reduce:animate-none and useReducedMotion",
+        "purpose": "Every animation stops and shows its final state."
+      },
+      {
+        "name": "overlay-open",
+        "value": "250ms cubic-bezier(0.22, 1, 0.36, 1); fade and scale from 96%, closing in 150ms",
+        "purpose": "Dialogs open on --ease-out (the MotionProvider curve) and close faster; under reduced motion they only fade."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Teal action on paper sections (Start an itinerary, filter Apply).",
+      "html": "<button class=\"ds-btn-primary\">Start an itinerary <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 24px; border:0; border-radius:18px; background:var(--primary); color:var(--primary-foreground); font:700 16px/1 var(--font-sans), system-ui, sans-serif; cursor:pointer; transition: background .2s; } .ds-btn-primary:hover { background: color-mix(in oklch, var(--primary), transparent 10%); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring), transparent 50%); }"
+    },
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Mustard Select on each fare row of a result ticket.",
+      "html": "<button class=\"ds-btn-accent\">Select <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-accent { display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 12px; border:0; border-radius:10px; background:var(--accent); color:var(--accent-foreground); font:700 14px/1 var(--font-sans), system-ui, sans-serif; cursor:pointer; transition: background .2s; } .ds-btn-accent:hover { background: color-mix(in oklch, var(--accent), transparent 10%); } .ds-btn-accent:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring), transparent 50%); }"
+    },
+    {
+      "name": "Stub Search Button",
+      "kind": "button",
+      "refersTo": "button-stub",
+      "description": "The dark Search button printed on the mustard stub.",
+      "html": "<div class=\"ds-stub-wrap\"><button class=\"ds-btn-stub\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg> Search flights</button></div>",
+      "css": ".ds-stub-wrap { background:var(--accent); padding:24px; border-radius:22px; width:280px; } .ds-btn-stub { display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; height:56px; border:0; border-radius:22px; background:var(--stub-ink); color:var(--chrome-foreground); font:700 16px/1 var(--font-sans), system-ui, sans-serif; cursor:pointer; transition: transform .2s; } .ds-btn-stub:hover { transform: translateY(-2px); } .ds-btn-stub:active { transform: scale(.98); } .ds-btn-stub:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring), transparent 50%); }"
+    },
+    {
+      "name": "Field Tile",
+      "kind": "input",
+      "refersTo": "field-tile",
+      "description": "Borderless muted tile used outside a pass, in the results filter bar.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Min price</span><input class=\"ds-tile\" value=\"150\" inputmode=\"numeric\"></label>",
+      "css": ".ds-field { display:grid; gap:6px; width:200px; } .ds-field-label { font:600 14px/1.2 var(--font-sans), system-ui, sans-serif; color:var(--foreground); } .ds-tile { height:44px; padding:0 16px; border:1px solid transparent; border-radius:18px; background:var(--muted); color:var(--foreground); font:600 15px/1 var(--font-sans), system-ui, sans-serif; outline:none; transition: box-shadow .15s, border-color .15s; } .ds-tile:focus-visible { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring), transparent 50%); }"
+    },
+    {
+      "name": "Chrome Navigation",
+      "kind": "nav",
+      "refersTo": "chrome-bar",
+      "description": "Sticky teal header in chrome-scope with the fin logo and a mustard active underline.",
+      "html": "<header class=\"ds-chrome\"><a class=\"ds-logo\" href=\"#\"><svg class=\"ds-fin\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M14 4 H21 L19.83 11 H11.67 Z\" fill=\"var(--livery-1)\"/><path d=\"M11.67 11 H19.83 L18.33 20 H8.67 Z\" fill=\"var(--livery-2)\"/><path d=\"M8.67 20 H18.33 L17 28 H6 Z\" fill=\"var(--livery-3)\"/><path d=\"M2 28 H28\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>Wayfare</a><nav class=\"ds-nav\"><a href=\"#\" class=\"is-active\">Flights</a><a href=\"#\">Hotels</a><a href=\"#\">Itineraries</a><a href=\"#\">Blog</a></nav></header>",
+      "css": ".ds-chrome { display:flex; align-items:center; gap:24px; height:64px; padding:0 24px; background:var(--chrome); color:var(--chrome-foreground); } .ds-logo { display:flex; align-items:center; gap:8px; color:inherit; text-decoration:none; font:700 18px/1 var(--font-heading), system-ui, sans-serif; letter-spacing:-.02em; } .ds-fin { width:28px; height:28px; } .ds-nav { display:flex; gap:4px; } .ds-nav a { position:relative; padding:8px 12px; border-radius:12px; color:var(--chrome-muted); text-decoration:none; font:600 14px/1 var(--font-sans), system-ui, sans-serif; transition: color .2s; } .ds-nav a:hover, .ds-nav a.is-active { color:var(--chrome-foreground); } .ds-nav a.is-active::after { content:''; position:absolute; left:12px; right:12px; bottom:-13px; height:3px; border-radius:9999px; background:var(--accent); } .ds-nav a:focus-visible { outline:none; box-shadow: 0 0 0 3px var(--accent); }"
+    },
+    {
+      "name": "Boarding Pass",
+      "kind": "custom",
+      "refersTo": "ticket-main",
+      "description": "The signature ticket: paper main part with a livery cap and big codes, notched perforation, mustard stub.",
+      "html": "<div class=\"ds-pass\"><div class=\"ds-pass-main\"><i class=\"ds-livery\"></i><div class=\"ds-codes\"><div><span class=\"ds-label\">From</span><b>CAI</b><span class=\"ds-city\">Cairo</span></div><div class=\"ds-arc\"></div><div class=\"ds-right\"><span class=\"ds-label\">To</span><b>CDG</b><span class=\"ds-city\">Paris</span></div></div></div><div class=\"ds-pass-stub\"><span class=\"ds-label\">Route</span><b class=\"ds-route\">CAI–CDG</b><span class=\"ds-label\">Local now</span><span class=\"ds-clock\">14:05</span><button class=\"ds-btn-stub\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg> Search flights</button></div></div>",
+      "css": ".ds-pass { display:grid; grid-template-columns: minmax(0,1fr) 220px; width:640px; filter: drop-shadow(0 30px 40px color-mix(in oklch, var(--chrome-deep), transparent 45%)); } .ds-pass-main { position:relative; overflow:hidden; background:var(--card); color:var(--card-foreground); padding:28px 28px 24px; border-radius:22px 0 0 22px; --notch-x:100%; mask: radial-gradient(circle 13px at var(--notch-x,100%) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at var(--notch-x,100%) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; -webkit-mask: radial-gradient(circle 13px at var(--notch-x,100%) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at var(--notch-x,100%) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; } .ds-livery { position:absolute; inset:0 0 auto 0; height:10px; background: linear-gradient(180deg, var(--livery-1) 0 33.4%, var(--livery-2) 33.4% 66.7%, var(--livery-3) 66.7%); } .ds-codes { display:grid; grid-template-columns: 1fr 70px 1fr; align-items:center; gap:12px; } .ds-codes b { display:block; font:800 56px/.95 var(--font-heading), system-ui, sans-serif; letter-spacing:-.02em; } .ds-right { text-align:right; } .ds-city { font:600 15px/1.4 var(--font-sans), system-ui, sans-serif; color:var(--muted-foreground); } .ds-arc { height:36px; border-top:2px dashed var(--primary); border-radius:50% 50% 0 0; } .ds-label { display:block; font:600 11px/1.4 var(--font-mono), ui-monospace, monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--muted-foreground); } .ds-pass-stub { position:relative; display:grid; gap:6px; align-content:start; background:var(--accent); color:var(--accent-foreground); padding:24px; border-radius:0 22px 22px 0; border-left:2.5px dashed color-mix(in oklch, currentColor, transparent 70%); --notch-x:0; mask: radial-gradient(circle 13px at var(--notch-x,100%) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at var(--notch-x,100%) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; -webkit-mask: radial-gradient(circle 13px at var(--notch-x,100%) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at var(--notch-x,100%) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; } .ds-pass-stub .ds-label { color: color-mix(in oklch, currentColor, transparent 30%); } .ds-route { font:800 28px/1 var(--font-heading), system-ui, sans-serif; margin-bottom:8px; } .ds-clock { font:700 16px/1 var(--font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; margin-bottom:12px; } .ds-btn-stub { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:56px; border:0; border-radius:22px; background:var(--stub-ink); color:var(--chrome-foreground); font:700 16px/1 var(--font-sans), system-ui, sans-serif; cursor:pointer; transition: transform .2s; } .ds-btn-stub:hover { transform: translateY(-2px); } .ds-btn-stub:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring), transparent 50%); }"
+    },
+    {
+      "name": "Luggage Tag",
+      "kind": "card",
+      "refersTo": "luggage-tag",
+      "description": "A destination tag on its string; swings on hover and focus.",
+      "html": "<a class=\"ds-tag\" href=\"#\"><span class=\"ds-string\"></span><span class=\"ds-tag-body\"><span class=\"ds-eyelet\"></span><b class=\"ds-tag-code\">HND</b><span class=\"ds-tag-city\">Tokyo</span><span class=\"ds-tag-sight\">Senso-ji Temple</span><span class=\"ds-tag-clock\">Local <b>21:05</b></span></span></a>",
+      "css": ".ds-tag { position:relative; display:block; width:224px; padding-top:44px; transform-origin: top center; color:inherit; text-decoration:none; outline:none; } .ds-tag:hover, .ds-tag:focus-visible { animation: ds-swing 1.6s cubic-bezier(0.16,1,0.3,1); } @keyframes ds-swing { 20% { rotate: 6deg; } 45% { rotate: -4deg; } 70% { rotate: 2deg; } } @media (prefers-reduced-motion: reduce) { .ds-tag:hover, .ds-tag:focus-visible { animation:none; } } .ds-string { position:absolute; top:0; left:50%; width:2px; height:56px; transform:translateX(-50%); background:var(--muted-foreground); } .ds-tag-body { position:relative; display:grid; gap:8px; min-height:288px; padding:40px 20px 20px; border-radius:18px 18px 22px 22px; clip-path: polygon(22% 0, 78% 0, 100% 12%, 100% 100%, 0 100%, 0 12%); background:var(--primary); color:var(--primary-foreground); } .ds-tag:focus-visible .ds-tag-body { box-shadow: inset 0 0 0 4px var(--ring); } .ds-eyelet { position:absolute; top:12px; left:50%; width:18px; height:18px; transform:translateX(-50%); border-radius:9999px; background:var(--background); } .ds-tag-code { font:800 48px/.95 var(--font-heading), system-ui, sans-serif; letter-spacing:-.03em; } .ds-tag-city { font:700 20px/1.2 var(--font-sans), system-ui, sans-serif; } .ds-tag-sight { font:500 15px/1.4 var(--font-sans), system-ui, sans-serif; opacity:.9; } .ds-tag-clock { margin-top:auto; display:flex; justify-content:space-between; align-items:baseline; padding-top:12px; border-top:1.5px dashed currentColor; font:500 13px/1 var(--font-mono), ui-monospace, monospace; } .ds-tag-clock b { font-size:20px; font-weight:600; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Route Banner",
+      "kind": "card",
+      "refersTo": "route-banner",
+      "description": "Results heading and native <details> summary: big codes on chrome, mustard plane, Change search pill, livery foot.",
+      "html": "<div class=\"ds-route-banner\"><div class=\"ds-rb-row\"><h2 class=\"ds-rb-title\"><span>CAI<small>Cairo</small></span><svg class=\"ds-plane\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/></svg><span>CDG<small>Paris, and back</small></span></h2><div class=\"ds-rb-side\"><p class=\"ds-rb-sum\">Mon 18 Jan · 1 adult</p><span class=\"ds-rb-pill\">Change search</span></div></div><i class=\"ds-rb-livery\"></i></div>",
+      "css": ".ds-route-banner { overflow:hidden; border-radius:22px; background:var(--chrome); color:var(--chrome-foreground); width:640px; } .ds-rb-row { display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px 24px; padding:24px 32px 28px; } .ds-rb-title { display:flex; align-items:center; gap:16px; margin:0; font:800 48px/1 var(--font-heading), system-ui, sans-serif; letter-spacing:-.02em; } .ds-rb-title small { display:block; margin-top:6px; font:600 14px/1.2 var(--font-sans), system-ui, sans-serif; letter-spacing:0; color:var(--chrome-muted); } .ds-plane { width:.55em; height:.55em; rotate:45deg; color:var(--accent); } .ds-rb-side { margin-left:auto; display:grid; gap:12px; justify-items:end; padding-bottom:4px; } .ds-rb-pill { display:inline-flex; align-items:center; padding:8px 16px; border-radius:18px; border:1px solid color-mix(in oklch, var(--chrome-foreground), transparent 55%); font:700 14px/1 var(--font-sans), system-ui, sans-serif; cursor:pointer; transition: background .2s; } .ds-route-banner:hover .ds-rb-pill { background: color-mix(in oklch, var(--chrome-foreground), transparent 90%); } .ds-rb-sum { margin:0; font:600 14px/1.4 var(--font-sans), system-ui, sans-serif; color:var(--chrome-muted); } .ds-rb-livery { display:block; height:10px; background: linear-gradient(180deg, var(--livery-1) 0 33.4%, var(--livery-2) 33.4% 66.7%, var(--livery-3) 66.7%); }"
+    },
+    {
+      "name": "Confirm Dialog",
+      "kind": "custom",
+      "refersTo": "confirm-dialog",
+      "description": "AlertDialog and Dialog: a paper ticket with 22px corners and a livery cap over a slot scrim, Switzer bold title, actions on the right.",
+      "html": "<div class=\"ds-scrim\"><div class=\"ds-dialog\" role=\"alertdialog\" aria-labelledby=\"ds-dlg-t\"><i class=\"ds-dlg-livery\"></i><h2 id=\"ds-dlg-t\" class=\"ds-dlg-title\">Cancel this booking?</h2><p class=\"ds-dlg-desc\">The whole booking is cancelled and the seats are released.</p><div class=\"ds-dlg-actions\"><button class=\"ds-dlg-keep\">Keep it</button><button class=\"ds-dlg-confirm\">Cancel and refund $200.00</button></div></div></div>",
+      "css": ".ds-scrim { display:grid; place-items:center; padding:32px; background:color-mix(in oklch, var(--slot), transparent 40%); } .ds-dialog { position:relative; overflow:hidden; width:440px; display:grid; gap:20px; padding:32px 24px 24px; border-radius:16px; background:var(--card); color:var(--card-foreground); box-shadow:0 24px 48px -20px color-mix(in oklch, var(--shadow-ink), transparent 55%), 0 2px 6px -1px color-mix(in oklch, var(--shadow-ink), transparent 85%); } .ds-dlg-livery { position:absolute; inset:0 0 auto; height:8px; background:linear-gradient(180deg, var(--livery-1) 0 33%, var(--livery-2) 33% 66%, var(--livery-3) 66%); } .ds-dlg-title { margin:0; font:700 20px/1.35 var(--font-sans), system-ui, sans-serif; } .ds-dlg-desc { margin:-12px 0 0; font:400 16px/1.5 var(--font-sans), system-ui, sans-serif; color:var(--muted-foreground); } .ds-dlg-actions { display:flex; justify-content:flex-end; gap:8px; } .ds-dlg-actions button { height:40px; padding:0 16px; border-radius:12px; font:700 14px var(--font-sans), system-ui, sans-serif; cursor:pointer; transition:background .15s, transform .15s; } .ds-dlg-keep { border:1px solid var(--border); background:var(--background); color:var(--foreground); } .ds-dlg-keep:hover { background:var(--secondary); } .ds-dlg-confirm { border:0; background:var(--destructive); color:var(--primary-foreground); } .ds-dlg-confirm:hover { transform:translateY(-1px); } .ds-dlg-actions button:focus-visible { outline:3px solid color-mix(in oklch, var(--ring), transparent 50%); outline-offset:2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Seventies Airline",
+    "overview": "Wayfare is drawn as a 1970s airline that happens to sell trips. The brand is a livery: deep teal chrome on every bar and band, paper-white ticket stock for anything you fill in or read, and three stripes (tangerine, mustard, red) that sweep through heroes, cap every ticket and make up the tail-fin logo. Search is a boarding pass, results are tickets with a torn-off stub, destinations hang as luggage tags. The metaphor is carried by real objects with working parts, never by a stock travel hero of beach photos and feature cards.\n\nThe energy is youthful and colourful but the operating surfaces stay plain and scannable: big airport codes and times, local clocks, honest fares in mono figures. Motion is mechanical and physical (stripes paint in, code letters flip like a departures board, the pass prints out of a slot, tags swing on their string) and every piece of it stops under reduced motion. Dark mode is the same airline at night: the chrome darkens to a deep night teal that still reads as teal against an even darker ground, the paper turns to deep teal card stock, and the mustard and stripes keep their brightness.\n\nAll art is SVG or CSS. There are no photographs or rasters in the world; places are represented by their airport codes, cities, sights and local time.",
+    "keyCharacteristics": [
+      "Teal chrome bars, paper ticket surfaces, one mustard stub per ticket.",
+      "Livery stripes (tangerine, mustard, red, in that order) as the signature mark.",
+      "Panchang for display lines and codes, Switzer for reading and controls, Azeret Mono for labels and clocks.",
+      "Ticket geometry: 22px corners, round notches at the perforation, a dashed tear line.",
+      "Physical, interruptible motion that always has a reduced-motion fallback."
+    ],
+    "rules": [
+      {
+        "name": "The Token-Only Rule",
+        "body": "Every colour comes from a token in `globals.css` through its Tailwind name (`bg-chrome`, `text-stub-ink`, `bg-livery-1`). No hex, rgb or oklch literal in a component (GEN-17).",
+        "section": "colors"
+      },
+      {
+        "name": "The Stripe Order Rule",
+        "body": "The livery always runs tangerine, mustard, red, top to bottom or left to right, in equal bands with hard edges. Red is never used on its own outside the stripes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-On-Colour Rule",
+        "body": "Every coloured fill is paired with its own ink: primary with `primary-foreground`, accent with `accent-foreground`, tangerine with `stub-ink`, chrome with `chrome-foreground`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Wide Face Rule",
+        "body": "Panchang sets display lines, airport codes, routes and fares only. Running text, buttons, form controls and nav are Switzer. The base layer applies Panchang to h1 and h2; everything else opts in with `font-heading`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Departures Board Rule",
+        "body": "Labels and every time of day (local clocks, departure and arrival times) are mono with tabular figures, so they never jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Object-Not-Panel Rule",
+        "body": "Only things that are objects in the world (tickets, tags, cards, and the overlays that float over them) cast shadows. Chrome bars, bands and fields are flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Night Shadow Rule",
+        "body": "Mix every shadow from `--shadow-ink`, never `--foreground`. At night the ink is near-white, so a shadow mixed from it glows instead of falling.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do wrap any teal bar that holds stock components (header, footer, closing band) in `chrome-scope`, so buttons, links, borders and rings remap to read on teal without per-component overrides.",
+      "Do use plain `bg-chrome text-chrome-foreground` for a teal band that hosts a paper ticket (the hero, the route banner), so the ticket inside keeps its paper tokens.",
+      "Do build tickets from a main part and a stub with `ticket-notch`, a dashed perforation and a livery cap.",
+      "Do draw route barcodes with the shared route-seeded generator so the same route prints the same barcode on every pass.",
+      "Do fold secondary controls under a chrome band with a native `<details>` and a paper-outline pill, so it works without JavaScript.",
+      "Do keep stripes in tangerine, mustard, red order with hard edges (`livery-band`).",
+      "Do show times as local to each airport, with mono tabular figures for clocks and money.",
+      "Do take icons from `lucide-react`.",
+      "Do give every animation a `motion-reduce` fallback that leaves the final state visible."
+    ],
+    "donts": [
+      "Don't write a raw colour value in a component; use the token's Tailwind name.",
+      "Don't set body copy, buttons or form controls in Panchang.",
+      "Don't use livery red as a fill, button or text colour on its own.",
+      "Don't place a mono uppercase label above a headline as an eyebrow; mono labels name fields and data on tickets.",
+      "Don't add photography, stock imagery or invented ratings and testimonials; places are shown by code, city, sight and local time.",
+      "Don't cast shadows from bars, bands or fields; only objects lift.",
+      "Don't mix a shadow from `--foreground`; at night it glows. Use `--shadow-ink`."
+    ]
+  }
+}

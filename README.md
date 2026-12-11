@@ -7,11 +7,12 @@ A platform for planning trips and booking them in one place. Travellers search a
 | Part | Technology | Folder | Milestone |
 |---|---|---|---|
 | Backend API | NestJS, MongoDB Atlas (Mongoose), Swagger | [`backend/`](backend/) | 1 |
-| Frontend | Next.js | `frontend/` (not created yet) | 2 |
+| Frontend | Next.js 16 (App Router, TypeScript), Tailwind CSS, shadcn/ui, Motion | [`frontend/`](frontend/) | 2 |
 
 - Requirements and the requirements tracker: [`docs/requirements/`](docs/requirements/)
 - API conventions (schemas, statuses, errors, pagination): [`docs/api/conventions.md`](docs/api/conventions.md)
 - Backend commands, structure, rules and tests: [`backend/README.md`](backend/README.md)
+- Frontend commands, API client, sessions and UI rules: [`frontend/README.md`](frontend/README.md)
 - AI usage log: [`AI_PROMPTS.txt`](AI_PROMPTS.txt)
 
 ## Run the backend locally
@@ -55,6 +56,19 @@ A platform for planning trips and booking them in one place. Travellers search a
    ```
 
 6. Open Swagger at http://localhost:3000/api/docs (the JSON is at `/api/docs-json`).
+
+## Run the frontend locally
+
+With the backend running on port 3000, in a second terminal:
+
+```bash
+cd frontend
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+Open http://localhost:3001. The frontend forwards every `/api` request to the backend, so the login cookies work without any CORS setup. [`frontend/README.md`](frontend/README.md) explains the API client, protected pages and the UI kit.
 
 ### MongoDB connection problem (`querySrv ECONNREFUSED`)
 
@@ -111,7 +125,7 @@ npm run test:e2e:full   # end-to-end tests on an in-memory MongoDB, then the cov
 
 The end-to-end tests start the real app and call it over HTTP. Stripe, SMTP and FXRatesAPI are faked. The coverage gates check that every Milestone 1 requirement and every route is tested. [`backend/README.md`](backend/README.md#end-to-end-tests) explains the details, and [`backend/test/E2E_PLAN.md`](backend/test/E2E_PLAN.md) is the test plan.
 
-[CI](.github/workflows/ci.yml) runs on every pull request and every push to `develop` or `main`: install, build, unit tests, lint (read-only), the end-to-end tests with the coverage gates, and a load test. A pull request is merged only when CI passes.
+[CI](.github/workflows/ci.yml) runs on every pull request and every push to `develop` or `main`: for the backend, install, build, unit tests, lint (read-only), the end-to-end tests with the coverage gates, and a load test; for the frontend, a check that the API types match the backend, lint, type-check and build. A pull request is merged only when CI passes.
 
 For a read-only lint check, use `npx eslint "{src,test}/**/*.ts"`. `npm run lint` fixes files in place.
 

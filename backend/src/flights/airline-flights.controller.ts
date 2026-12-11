@@ -31,14 +31,18 @@ export class AirlineFlightsController {
   @ApiParam({ name: 'id', example: '6735a1f4c1a2b3c4d5e6f701' })
   @ApiOperation({
     summary: "Your airline's flights, next departure first (FLT-03)",
-    description: 'Paginated, 10 per page. Optional ?status filter.',
+    description:
+      'Paginated, 10 per page. Optional filters: ?status, ?number (flight number or its beginning), ?from and ?to (IATA), ?date (local departure date).',
   })
   @ApiOkResponse({ type: FlightPageDto })
   @ApiErrors(
     {
       status: 400,
       message: 'Validation failed',
-      details: { status: ['status must be one of the following values: ...'] },
+      details: {
+        status: ['status must be one of the following values: ...'],
+        from: ['from must be a 3-letter IATA code'],
+      },
     },
     UNAUTHENTICATED,
     NOT_YOUR_AIRLINE,

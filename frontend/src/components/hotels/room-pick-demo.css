@@ -1,0 +1,192 @@
+/* The room-picking demo on the empty hotel search. Drawn with Wayfare's own
+   tokens (globals.css), so it is the real picker in miniature, by day and
+   at night. The page is the ground: the room card runs off the bottom of
+   the stage and the mustard stub straddles its right edge. */
+
+.rpd .ss-stage {
+  --ss-accent: var(--primary);
+  background: transparent;
+  font-family: var(--font-sans);
+  color: var(--foreground);
+}
+
+.rpd .rpd-scene {
+  position: absolute;
+  inset: 0;
+}
+
+.rpd .rpd-list {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  width: 400px;
+  bottom: -40px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 22px;
+  background: var(--muted);
+}
+
+.rpd .rpd-room {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 2px solid transparent;
+  background: var(--card);
+  transition: border-color 150ms var(--ease-out);
+}
+
+.rpd .rpd-room[data-on] {
+  border-color: var(--primary);
+}
+
+.rpd .rpd-tick {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  border: 2px solid var(--border);
+  background: var(--background);
+  color: var(--primary-foreground);
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out);
+}
+
+.rpd .rpd-room[data-on] .rpd-tick {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.rpd .rpd-tick__mark {
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  scale: 0.5;
+  transition:
+    opacity 150ms var(--ease-out),
+    scale 150ms var(--ease-out);
+}
+
+.rpd .rpd-room[data-on] .rpd-tick__mark {
+  opacity: 1;
+  scale: 1;
+}
+
+.rpd .rpd-room__what {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.rpd .rpd-room__type {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.rpd .rpd-room__no,
+.rpd .rpd-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.rpd .rpd-room__price {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  padding-left: 14px;
+  border-left: 1px solid var(--border);
+}
+
+.rpd .rpd-fare {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.rpd .rpd-room__night {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+/* The stub: the satellite, straddling the card's right edge. */
+.rpd .rpd-stub {
+  position: absolute;
+  top: 196px;
+  left: 300px;
+  width: 220px;
+  display: grid;
+  gap: 4px;
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  box-shadow: 0 24px 34px -24px
+    color-mix(in oklch, var(--shadow-ink), transparent 40%);
+}
+
+.rpd .rpd-stub .rpd-label {
+  color: var(--accent-foreground);
+  opacity: 0.7;
+}
+
+.rpd .rpd-total {
+  margin-top: 2px;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.rpd .rpd-line {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: 0.8;
+}
+
+.rpd .rpd-continue {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  margin-top: 12px;
+  border-radius: 14px;
+  background: var(--stub-ink);
+  color: var(--chrome-foreground);
+  font-size: 13px;
+  font-weight: 700;
+  transition: scale 120ms var(--ease-out);
+}
+
+.rpd .rpd-continue[data-pressed] {
+  scale: 0.97;
+}
+
+/* Phone column: the same composition, narrower. The card still runs off the
+   foot; the stub straddles it lower down, over the filler rows. */
+.rpd .ss-stage[data-layout="compact"] .rpd-list {
+  width: 358px;
+  top: 0;
+}
+
+.rpd .ss-stage[data-layout="compact"] .rpd-stub {
+  top: 206px;
+  left: 128px;
+}

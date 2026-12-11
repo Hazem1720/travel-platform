@@ -271,3 +271,47 @@ describe('FlightsService.addCabin (FLT-04)', () => {
     ).rejects.toBeInstanceOf(BadRequestException);
   });
 });
+
+describe('FlightsService.listForAirline filters (FLT-03, F20)', () => {
+  function listSetup() {
+    const { service, flights } = setup();
+    const chain = {
+      sort: () => chain,
+      skip: () => chain,
+      limit: () => chain,
+      lean: async () => [],
+    };
+    Object.assign(flights, {
+      find: jest.fn(() => chain),
+      countDocuments: jest.fn(async () => 0),
+    });
+    return { service, flights: flights as any };
+  }
+
+  it('filters by number prefix, route and local date', async () => {
+    const { service, flights } = listSetup();
+    await service.listForAirline(AIRLINE, {
+      page: 1,
+      limit: 10,
+      number: 'NP1',
+      from: 'CAI',
+      to: 'DXB',
+      date: '2026-12-01',
+    });
+    expect(flights.find).toHaveBeenCalledWith({
+      airlineId: new Types.ObjectId(AIRLINE),
+      flightNumber: { $regex: '^NP1' },
+      from: 'CAI',
+      to: 'DXB',
+      departureDate: '2026-12-01',
+    });
+  });
+
+  it('adds nothing for filters that are not given', async () => {
+    const { service, flights } = listSetup();
+    await service.listForAirline(AIRLINE, { page: 1, limit: 10 });
+    expect(flights.find).toHaveBeenCalledWith({
+      airlineId: new Types.ObjectId(AIRLINE),
+    });
+  });
+});

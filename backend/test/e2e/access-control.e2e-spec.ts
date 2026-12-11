@@ -268,6 +268,8 @@ describe('access control', () => {
           body: () => ({ accepted: true }),
         },
         { route: 'POST /api/bookings/:type/:id/pay', params: { type } },
+        // F35: B cannot give up A's hold.
+        { route: 'POST /api/bookings/:type/:id/release', params: { type } },
         // B tries to pay A's booking by naming it in the body.
         {
           route: 'POST /api/payments',

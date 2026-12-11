@@ -81,3 +81,71 @@ describe('BON-01: admin analytics', () => {
     ).rejects.toBeInstanceOf(BadRequestException);
   });
 });
+
+describe('ACC-13: providers a moderator can be linked to', () => {
+  function providersSetup(rows: any[], total: number) {
+    const calls: Record<string, any> = {};
+    const cursor: any = {
+      sort: (s: any) => ((calls.sort = s), cursor),
+      skip: (n: number) => ((calls.skip = n), cursor),
+      limit: (n: number) => ((calls.limit = n), cursor),
+      toArray: async () => rows,
+    };
+    const connection: any = {
+      collection: (name: string) => {
+        calls.collection = name;
+        return {
+          countDocuments: async (filter: any) => (
+            (calls.count = filter),
+            total
+          ),
+          find: (filter: any) => ((calls.filter = filter), cursor),
+        };
+      },
+    };
+    return { service: new AdminAnalyticsService(connection), calls };
+  }
+
+  it('pages every airline by name, with or without bookings, and marks inactive ones', async () => {
+    const { service, calls } = providersSetup(
+      [
+        { _id: air, name: 'Cedar Airways', code: 'CQ', isActive: false },
+        { _id: new Types.ObjectId(), name: 'Nile Air', code: 'NP' },
+      ],
+      12,
+    );
+    const res = await service.providers({
+      type: 'airline',
+      page: 2,
+      limit: 10,
+    });
+    expect(calls).toMatchObject({
+      collection: 'airlines',
+      filter: {},
+      count: {},
+      sort: { name: 1, _id: 1 },
+      skip: 10,
+      limit: 10,
+    });
+    expect(res.meta).toEqual({ page: 2, limit: 10, total: 12, totalPages: 2 });
+    expect(res.data[0]).toEqual({
+      providerId: String(air),
+      name: 'Cedar Airways',
+      code: 'CQ',
+      active: false,
+    });
+    expect(res.data[1].active).toBe(true);
+  });
+
+  it('reads hotels for type=hotel', async () => {
+    const { service, calls } = providersSetup(
+      [{ _id: hotel, name: 'Nile View' }],
+      1,
+    );
+    const res = await service.providers({ type: 'hotel', page: 1, limit: 10 });
+    expect(calls.collection).toBe('hotels');
+    expect(res.data).toEqual([
+      { providerId: String(hotel), name: 'Nile View', active: true },
+    ]);
+  });
+});

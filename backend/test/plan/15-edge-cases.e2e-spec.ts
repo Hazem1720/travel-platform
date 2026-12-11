@@ -118,7 +118,7 @@ describe('Test plan Part 15: edge cases', () => {
     await t?.close();
   });
 
-  it('runs cases 15.1-15.12', async () => {
+  it('runs cases 15.1-15.13', async () => {
     await tc(
       '15.1 ten users hold the last 3 seats at the same moment',
       async () => {
@@ -491,6 +491,40 @@ describe('Test plan Part 15: edge cases', () => {
         check(
           notes.length === 1,
           `one confirmation notification (got ${notes.length})`,
+        );
+      },
+    );
+
+    await tc(
+      '15.13 releasing a hold early cancels the payment and frees the seat (F35)',
+      async () => {
+        const f = await newFlight(1);
+        const u = await traveler(t, 'TEST Changed Mind');
+        const h = await holdOn(u, f);
+        check(h.status === 201, `held (got ${h.status})`);
+        const id = String(h.body._id);
+        await u.agent
+          .post(`/api/bookings/flight/${id}/accept-policies`)
+          .send({ accepted: true })
+          .expect(200);
+        // A card payment is started but not finished.
+        await u.agent.post(`/api/bookings/flight/${id}/pay`).expect(201);
+        const cancels = () =>
+          t.stripe.calls.filter((c) => c.method === 'cancelIntent').length;
+        const before = cancels();
+        const r = await u.agent.post(`/api/bookings/flight/${id}/release`);
+        check(
+          r.status === 200 && r.body.status === 'Expired',
+          `released (got ${r.status} ${JSON.stringify(r.body)})`,
+        );
+        check(cancels() === before + 1, 'the open PaymentIntent is cancelled');
+        check((await doc(id)).status === 'Expired', 'booking Expired');
+        const again = await u.agent.post(`/api/bookings/flight/${id}/release`);
+        check(again.status === 409, `second release 409 (got ${again.status})`);
+        const other = await holdOn(await traveler(t, 'TEST Next In Line'), f);
+        check(
+          other.status === 201,
+          `the freed seat can be held again (got ${other.status})`,
         );
       },
     );

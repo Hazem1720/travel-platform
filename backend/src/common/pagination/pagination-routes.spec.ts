@@ -25,6 +25,7 @@ const LISTS: Record<string, { pages?: string[]; openPr?: number }> = {
   'GET /admin/accounts': {},
   'GET /admin/audit-logs': {},
   'GET /admin/bookings': { openPr: 211 },
+  'GET /admin/providers': {},
   'GET /admin/reports': {},
   'GET /airlines/:id/flights': {},
   'GET /airports': {},

@@ -130,6 +130,28 @@ describe('StripeGateway API calls (PAY-01, PAY-03)', () => {
     );
   });
 
+  it('treats a PaymentIntent unknown to this Stripe account as canceled (key changed)', async () => {
+    const { gateway, client } = setup();
+    client.paymentIntents.retrieve.mockRejectedValue(
+      Object.assign(new Error("No such payment_intent: 'pi_old'"), {
+        type: 'StripeInvalidRequestError',
+        code: 'resource_missing',
+      }),
+    );
+    await expect(gateway.cancelIntent('pi_old')).resolves.toBe('canceled');
+    expect(client.paymentIntents.cancel).not.toHaveBeenCalled();
+  });
+
+  it('still answers 502 for other invalid-request errors while cancelling', async () => {
+    const { gateway, client } = setup();
+    client.paymentIntents.retrieve.mockRejectedValue(
+      Object.assign(new Error('bad'), { type: 'StripeInvalidRequestError' }),
+    );
+    await expect(gateway.cancelIntent('pi_1')).rejects.toBeInstanceOf(
+      BadGatewayException,
+    );
+  });
+
   it('answers 502 when Stripe cannot be reached while cancelling', async () => {
     const { gateway, client } = setup();
     client.paymentIntents.retrieve.mockRejectedValue(

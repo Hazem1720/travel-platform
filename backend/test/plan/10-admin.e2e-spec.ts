@@ -458,6 +458,21 @@ describe('Test plan Part 10: admin, audit & analytics', () => {
       check(rev.status === 400, 'from after to 400', rev);
       const fmt = await analytics({ from: '31-12-2026' });
       check(fmt.status === 400, 'bad date format 400', fmt);
+      // ACC-13: every hotel for the moderator form, bookings or not.
+      const prov = await adm.agent
+        .get('/api/admin/providers')
+        .query({ type: 'hotel' });
+      check(
+        prov.status === 200 &&
+          prov.body.meta?.limit === 10 &&
+          prov.body.meta.total >= prov.body.data.length,
+        'providers 200, paged at 10',
+        prov,
+      );
+      const badType = await adm.agent
+        .get('/api/admin/providers')
+        .query({ type: 'train' });
+      check(badType.status === 400, 'providers bad type 400', badType);
       const old = await analytics({ from: '2001-01-01', to: '2001-01-31' });
       check(
         old.body.totals.bookings === 0 && old.body.totals.revenue === 0,
@@ -497,6 +512,7 @@ describe('Test plan Part 10: admin, audit & analytics', () => {
         ['get', '/api/admin/bookings'],
         ['get', '/api/admin/audit-logs'],
         ['get', '/api/admin/analytics'],
+        ['get', '/api/admin/providers?type=hotel'],
         ['get', '/api/admin/reports'],
       ];
       const bad: string[] = [];

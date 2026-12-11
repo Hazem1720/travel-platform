@@ -1,5 +1,7 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
+import { paginated } from '../common/pagination/pagination.helper';
+import { ProvidersQueryDto } from './dto/providers-query.dto';
 import { Connection, Types } from 'mongoose';
 import { platformCurrency } from '../common/helpers/money';
 import { AnalyticsQueryDto } from './dto/analytics-query.dto';
@@ -254,6 +256,36 @@ export class AdminAnalyticsService {
       )
       .toArray();
     return new Map(docs.map((d) => [String(d._id), d]));
+  }
+
+  // ACC-13: every hotel or every airline, 10 per page (GEN-05), sorted by
+  // name, so the admin can link a new moderator to any provider, not only
+  // the ones with bookings in the analytics period. Inactive ones are
+  // included and say so.
+  async providers(q: ProvidersQueryDto) {
+    const col = this.connection.collection(
+      q.type === 'hotel' ? 'hotels' : 'airlines',
+    );
+    const [total, docs] = await Promise.all([
+      col.countDocuments({}),
+      col
+        .find({}, { projection: { name: 1, code: 1, isActive: 1 } })
+        .sort({ name: 1, _id: 1 })
+        .skip((q.page - 1) * q.limit)
+        .limit(q.limit)
+        .toArray(),
+    ]);
+    return paginated(
+      docs.map((d) => ({
+        providerId: String(d._id),
+        name: String(d.name ?? ''),
+        ...(d.code ? { code: String(d.code) } : {}),
+        active: d.isActive !== false,
+      })),
+      total,
+      q.page,
+      q.limit,
+    );
   }
 
   // Whole cents, sorted by revenue, highest first.

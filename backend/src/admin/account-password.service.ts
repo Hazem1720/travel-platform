@@ -15,7 +15,7 @@ import { Role } from '../common/enums/role.enum';
 import { AuthUser } from '../common/types/auth-user.type';
 import { User, UserDocument } from '../users/schemas/user.schema';
 import { ACCOUNT_NOT_FOUND, toManagedAccount } from './admin-accounts.service';
-import { ResetPasswordDto } from './dto/reset-password.dto';
+import { AdminResetPasswordDto } from './dto/reset-password.dto';
 
 export const ADMIN_PASSWORD_NOT_RESETTABLE =
   "An admin's password cannot be reset by another admin";
@@ -33,7 +33,7 @@ export class AccountPasswordService {
   // then allows only PATCH /auth/change-password), clears the refresh token
   // and bumps sessionVersion, so every open session of the account ends.
   // A malformed id is a cast error: 400 through the global filter.
-  async resetPassword(admin: AuthUser, id: string, dto: ResetPasswordDto) {
+  async resetPassword(admin: AuthUser, id: string, dto: AdminResetPasswordDto) {
     const target = await this.users.findById(id).lean();
     if (!target) throw new NotFoundException(ACCOUNT_NOT_FOUND);
     // The requirement covers users and moderators only.

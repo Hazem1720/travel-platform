@@ -4,7 +4,7 @@ import { PASSWORD_MESSAGE, PASSWORD_REGEX } from '../../auth/dto/register.dto';
 
 // ACC-07a: POST /admin/users/:id/reset-password. The temporary password
 // follows the same rule as every password (conventions.md).
-export class ResetPasswordDto {
+export class AdminResetPasswordDto {
   @ApiProperty({
     example: 'TempPass123',
     description:

@@ -91,3 +91,14 @@ export class PoliciesAcceptedDto {
   @ApiProperty({ example: '2026-11-18T10:02:00.000Z' })
   policiesAcceptedAt: string;
 }
+
+export class HoldReleasedDto {
+  @ApiProperty({ example: 'flight' }) type: string;
+  @ApiProperty({ example: '6736f0a1c1a2b3c4d5e6fa10' }) bookingId: string;
+  @ApiProperty({
+    example: 'Expired',
+    description:
+      'Expired once released; Confirmed if the payment had already gone through',
+  })
+  status: string;
+}
