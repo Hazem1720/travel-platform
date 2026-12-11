@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PageHeader } from "@/components/common/page-header";
+import { PLATFORM_CURRENCY_NAME } from "@/lib/money";
 
 // Rendering: Static.
 export const metadata: Metadata = { title: "Terms and privacy" };
@@ -105,8 +106,8 @@ export default function TermsAndPrivacyPage() {
                 amount, currency and status.
               </li>
               <li>
-                Prices are in US dollars. A booking is confirmed only once
-                Stripe tells us the payment succeeded.
+                Prices are in {PLATFORM_CURRENCY_NAME}. A booking is confirmed
+                only once Stripe tells us the payment succeeded.
               </li>
               <li>
                 If you cancel, the refund follows the provider&apos;s

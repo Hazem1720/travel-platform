@@ -5,7 +5,7 @@ import { ArrowRight, BedDouble, Check, Users } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
 import type { Schema } from "@/lib/api/types";
-import { formatCents } from "@/lib/money";
+import { PLATFORM_CURRENCY_NAME, formatCents } from "@/lib/money";
 
 import { RollingMoney } from "./rolling-money";
 import { cn } from "@/lib/utils";
@@ -176,7 +176,7 @@ export function RoomPicker({
         </button>
         <p className="text-xs font-semibold opacity-70">
           Each room takes up to the number of guests it sleeps. Prices are for
-          the whole stay, in US dollars.
+          the whole stay, in {PLATFORM_CURRENCY_NAME}.
         </p>
       </aside>
     </form>

@@ -26,10 +26,13 @@ type Booking = {
   meta: string;
   price: number;
   cur: Currency;
-  sym: string;
 };
 type Trip = {
   tab: string;
+  /** The airport code on the day stubs, as on the real trip page. */
+  code: string;
+  /** The currency of the sample stops already in the plan. */
+  local: Currency;
   title: string;
   sub: string;
   budget: number;
@@ -38,23 +41,31 @@ type Trip = {
   hotel: Booking;
   sight: Booking & { query: string };
   /** Sample stops already in the plan, per day: [time, place, price]. */
-  stops: [string, string, string][][];
+  stops: [string, string, number][][];
 };
 
 const egp = (amount: number, cur: Currency) => Math.round(amount * RATE[cur]);
 const fmt = (n: number) => n.toLocaleString("en-US");
+/** "EUR 12.00", "JPY 2,580": the currency code first, as on the trip page. */
+const money = (amount: number, cur: Currency) =>
+  `${cur} ${amount.toLocaleString("en-US", {
+    minimumFractionDigits: cur === "JPY" ? 0 : 2,
+    maximumFractionDigits: cur === "JPY" ? 0 : 2,
+  })}`;
 
 const TRIPS: Trip[] = [
   {
     tab: "Paris",
+    code: "CDG",
+    local: "EUR",
     title: "Paris",
     sub: "Dec 18 to 21 · 1 traveller",
     budget: 60000,
     stops: [
-      [["13:30", "RER B train to the city", "€12"]],
-      [["15:00", "Walk along the Seine", "Free"]],
-      [["19:30", "Dinner in Le Marais", "€45"]],
-      [["10:00", "Montmartre and Sacré-Cœur", "Free"]],
+      [["13:30", "RER B train to the city", 12]],
+      [["15:00", "Walk along the Seine", 0]],
+      [["19:30", "Dinner in Le Marais", 45]],
+      [["10:00", "Montmartre and Sacré-Cœur", 0]],
     ],
     days: [
       ["Thu", "18"],
@@ -69,7 +80,6 @@ const TRIPS: Trip[] = [
       meta: "09:10 to 12:55",
       price: 389,
       cur: "USD",
-      sym: "$",
     },
     hotel: {
       main: "Hôtel Rivoli Marais",
@@ -77,7 +87,6 @@ const TRIPS: Trip[] = [
       meta: "3 nights",
       price: 480,
       cur: "EUR",
-      sym: "€",
     },
     sight: {
       query: "Louvre",
@@ -86,19 +95,20 @@ const TRIPS: Trip[] = [
       meta: "",
       price: 22,
       cur: "EUR",
-      sym: "€",
     },
   },
   {
     tab: "Tokyo",
+    code: "HND",
+    local: "JPY",
     title: "Tokyo",
     sub: "Jan 6 to 10 · 1 traveller",
     budget: 90000,
     stops: [
-      [["20:10", "Keisei Skyliner to Ueno", "¥2,580"]],
-      [["13:00", "Tsukiji outer market", "Free"]],
-      [["18:00", "Shibuya Sky at sunset", "¥2,500"]],
-      [["14:00", "teamLab Planets", "¥3,800"]],
+      [["20:10", "Keisei Skyliner to Ueno", 2580]],
+      [["13:00", "Tsukiji outer market", 0]],
+      [["18:00", "Shibuya Sky at sunset", 2500]],
+      [["14:00", "teamLab Planets", 3800]],
     ],
     days: [
       ["Tue", "6"],
@@ -113,7 +123,6 @@ const TRIPS: Trip[] = [
       meta: "22:40 to 18:55 +1",
       price: 780,
       cur: "USD",
-      sym: "$",
     },
     hotel: {
       main: "Asakusa Riverside Inn",
@@ -121,7 +130,6 @@ const TRIPS: Trip[] = [
       meta: "4 nights",
       price: 64000,
       cur: "JPY",
-      sym: "¥",
     },
     sight: {
       query: "Senso",
@@ -130,7 +138,6 @@ const TRIPS: Trip[] = [
       meta: "",
       price: 0,
       cur: "JPY",
-      sym: "¥",
     },
   },
 ];
@@ -162,14 +169,14 @@ export function mountPlanner(host: HTMLElement, icons: Icons): () => void {
     const icon = (
       { flight: "landing", hotel: "bed", sight: "landmark" } as const
     )[kind];
-    const price = t.price === 0 ? "Free" : `${t.sym}${fmt(t.price)}`;
+    const price = money(t.price, t.cur);
     const extra =
       kind === "flight"
         ? `<small>${(t as Trip["flight"]).route}</small>`
         : kind === "hotel"
           ? `<small>${t.meta}</small>`
           : "";
-    return `<div class="pl-item" data-kind="${kind}"><time>${t.time}</time>${ic(icon, "pl-ic")}<span class="pl-t">${kind === "hotel" ? "Check in · " : ""}${t.main}${extra}</span><span class="pl-p">${price}</span></div>`;
+    return `<div class="pl-item" data-kind="${kind}"><time>${t.time}</time>${ic(icon, "pl-ic")}<span class="pl-t">${kind === "hotel" ? "Check in · " : ""}${t.main}${extra}</span><span class="pl-p${t.price === 0 ? " is-zero" : ""}">${price}</span></div>`;
   };
 
   host.classList.add("pl-host");
@@ -252,8 +259,8 @@ export function mountPlanner(host: HTMLElement, icons: Icons): () => void {
   function render(trip: Trip, done: boolean) {
     $(".pl-h").textContent = trip.title;
     $(".pl-sub").textContent = trip.sub;
-    const stop = ([time, place, price]: [string, string, string]) =>
-      `<div class="pl-item" data-kind="plan"><time>${time}</time>${ic("pin", "pl-ic")}<span class="pl-t">${place}</span><span class="pl-p">${price}</span></div>`;
+    const stop = ([time, place, price]: [string, string, number]) =>
+      `<div class="pl-item" data-kind="plan"><time>${time}</time>${ic("pin", "pl-ic")}<span class="pl-t">${place}</span><span class="pl-p${price === 0 ? " is-zero" : ""}">${money(price, trip.local)}</span></div>`;
     $(".pl-days").innerHTML = trip.days
       .map(([d, n], i) => {
         let items = trip.stops[i].map(stop).join("");
@@ -266,13 +273,13 @@ export function mountPlanner(host: HTMLElement, icons: Icons): () => void {
           items += done
             ? itemHTML("sight", trip.sight)
             : `<span class="pl-add">${ic("plus")}Add a place</span>`;
-        return `<div class="pl-day"><div class="pl-dlabel"><b>${n}</b><span>${d}</span></div><div class="pl-items">${items}</div></div>`;
+        return `<div class="pl-day"><div class="pl-dlabel"><span class="pl-dnum">Day ${i + 1}</span><b>${trip.code}</b><span>${d} ${n}</span></div><div class="pl-items">${items}</div></div>`;
       })
       .join("");
     const fc = $('.pl-card[data-kind="flight"]');
     const hc = $('.pl-card[data-kind="hotel"]');
-    fc.innerHTML = `<div class="pl-card-top">${ic("plane")}${trip.flight.route}</div><div class="pl-card-main">${trip.flight.main}</div><div class="pl-card-meta"><span>${trip.flight.meta}</span><span>${trip.flight.sym}${fmt(trip.flight.price)}</span></div>`;
-    hc.innerHTML = `<div class="pl-card-top">${ic("bed")}${trip.hotel.meta}</div><div class="pl-card-main">${trip.hotel.main}</div><div class="pl-card-meta"><span>Check in ${trip.hotel.time}</span><span>${trip.hotel.sym}${fmt(trip.hotel.price)}</span></div>`;
+    fc.innerHTML = `<div class="pl-card-top">${ic("plane")}${trip.flight.route}</div><div class="pl-card-main">${trip.flight.main}</div><div class="pl-card-meta"><span>${trip.flight.meta}</span><span>${money(trip.flight.price, trip.flight.cur)}</span></div>`;
+    hc.innerHTML = `<div class="pl-card-top">${ic("bed")}${trip.hotel.meta}</div><div class="pl-card-main">${trip.hotel.main}</div><div class="pl-card-meta"><span>Check in ${trip.hotel.time}</span><span>${money(trip.hotel.price, trip.hotel.cur)}</span></div>`;
     [fc, hc].forEach((c) => {
       c.style.cssText = "";
       c.className = "pl-card";

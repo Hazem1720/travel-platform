@@ -15,6 +15,9 @@ import {
 } from './schemas/exchange-rate.schema';
 
 export const FXRATES_URL = 'https://api.fxratesapi.com/latest';
+// FXRATES_URL in backend/.env replaces it. Pointing it at an address that
+// does not answer is how the evaluation shows the API failing (ITN-18)
+// without touching or exposing the key.
 export const RATES_BASE = 'USD';
 export const NO_RATES =
   'Exchange rates are unavailable right now and none are cached yet, please try again later';
@@ -86,7 +89,9 @@ export class ExchangeRatesService {
       this.logger.warn('FXRATES_API_KEY is not set; using the keyless tier');
     }
     try {
-      const url = new URL(FXRATES_URL);
+      const url = new URL(
+        this.config.get<string>('FXRATES_URL') || FXRATES_URL,
+      );
       url.searchParams.set('base', RATES_BASE);
       url.searchParams.set('currencies', SUPPORTED_CURRENCIES.join(','));
       if (key) url.searchParams.set('api_key', key);

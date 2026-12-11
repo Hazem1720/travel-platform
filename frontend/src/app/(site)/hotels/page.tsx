@@ -26,6 +26,7 @@ import {
   stayParams,
   toApiQuery,
 } from "@/lib/hotels/search";
+import { PLATFORM_CURRENCY_NAME } from "@/lib/money";
 
 // Rendering: Dynamic SSR: results depend on the search in the URL.
 export const metadata: Metadata = { title: "Search hotels" };
@@ -144,7 +145,7 @@ export default async function SearchHotelsPage({
               <p className="text-sm text-muted-foreground">
                 {plural(result.meta.total, "hotel")} with{" "}
                 {search.rooms === 1 ? "a room" : `${search.rooms} rooms`} free
-                for every night. Prices are in US dollars.
+                for every night. Prices are in {PLATFORM_CURRENCY_NAME}.
               </p>
               {result.data.map((hotel) => (
                 <HotelCard

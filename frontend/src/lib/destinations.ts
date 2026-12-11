@@ -80,14 +80,30 @@ export const DESTINATIONS: Destination[] = [
   },
 ];
 
+// Places in the reference data that are not homepage destinations (no
+// postcard, no landmark art): Luxor is added for the evaluation Seed List
+// (backend/seed-data/additions). Only for looking up codes and time zones.
+const OTHER_PLACES: Destination[] = [
+  {
+    code: "LXR",
+    city: "Luxor",
+    country: "Egypt",
+    timeZone: "Africa/Cairo",
+    sight: "",
+    climate: "sand",
+  },
+];
+
+const ALL_PLACES = [...DESTINATIONS, ...OTHER_PLACES];
+
 export function destination(code: string): Destination | undefined {
-  return DESTINATIONS.find((d) => d.code === code.toUpperCase());
+  return ALL_PLACES.find((d) => d.code === code.toUpperCase());
 }
 
 /** The destination for a reference-data city id ("cairo", "new_york"). */
 export function destinationByCity(cityId: string): Destination | undefined {
   const id = cityId.trim().toLowerCase();
-  return DESTINATIONS.find(
+  return ALL_PLACES.find(
     (d) => d.city.toLowerCase().replace(/\s+/g, "_") === id,
   );
 }
