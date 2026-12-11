@@ -1880,3 +1880,14 @@ i dont like it tbh and its not done in both dark adn white themes think of somet
 How the output was used:
 Claude replaced the split-flap departures board with destination postcards: one free Unsplash-License landmark photo per course city (downloaded at 900x1125 WebP into frontend/src/assets/destinations, photographers credited under the grid), each over a ticket stub in the normal theme tokens so it follows light and dark mode. Captions name what each photo really shows (Big Ben, the Empire State Building, the Eiffel Tower, Al Faisaliah Tower), because four photos are not the dataset's "sight". The photo carries the live local time and is tinted by the time of day there (deep teal at night, tangerine in the evening), so the grid shows where the sun is up. Motion from the animate, choreograph and review-animations skills: cards rise 16px and fade 60ms apart while photos settle from a 1.08 zoom, a fade only under reduced motion, hover gated to fine pointers. Checked at 1440px and 375px in both themes (no sideways scroll, all 8 photos load, screen-reader name per card); typecheck, eslint and the Impeccable detector (only the existing decorative marquee) are clean. DESIGN.md, PRODUCT.md and the Impeccable sidecar now allow these eight photos and describe the postcards.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+ok i think the homepage is two short what do u think adn make sure the demo animation for trips for example matches our website
+(after Claude proposed two new sections and a demo fix) Yes, do both
+How the output was used:
+Claude agreed the homepage was short (about four screens, five sections) and that hotels and the blog were missing from it. It added two sections fed by real data on the same 5-minute ISR as the shared trips: "Places to stay" (each course city searched for one night two weeks out for two guests, best-rated hotel per city, top three shown, TEST data left out) drawn with a new StayCard cut like the destination postcards (ring, dashed perforation, no shadow, Fraunces price), and "Stories from the road" reusing the blog's PostCard for the three newest stories. Both fall back to a link when the backend is unreachable. A hotel without a photo shows the shorter chrome city placeholder and the stub drops the repeated city. Checked at 1440px in both themes and at 375px (no sideways scroll); typecheck, eslint and the Impeccable detector (only the existing decorative marquee) are clean. DESIGN.md and the home page brief describe the sections. The planner demo fix is a separate PR.
+================================================
