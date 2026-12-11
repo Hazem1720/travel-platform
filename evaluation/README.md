@@ -112,6 +112,11 @@ The day before, or that morning:
    `handout.md` to spot-check.
 3. `npm run eval:files`.
 4. Save the frontend `next build` output of the evaluated version (BUILD row).
+   Stop the frontend dev server first, then from `frontend/`:
+
+   ```bash
+   npx next build 2>&1 | tee ../evaluation/output/next-build.txt
+   ```
 
 Just before the slot:
 

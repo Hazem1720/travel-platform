@@ -402,7 +402,7 @@ async function run() {
       (await trip('I6'))?.visibility === 'Public' &&
         (await trip('I7'))?.visibility === 'Public',
     );
-    const fxToday = await col('exchangerates').findOne({
+    const fxToday = await col('exchange_rates').findOne({
       date: new Date().toISOString().slice(0, 10),
     });
     check(

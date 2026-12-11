@@ -12,7 +12,7 @@ const KEEP = new Set([
   'airports',
   'attractions',
   'currencies',
-  'exchangerates',
+  'exchange_rates',
 ]);
 
 async function run() {
