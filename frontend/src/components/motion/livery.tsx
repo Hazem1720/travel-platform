@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion, stagger, type Variants } from "motion/react";
 import { Plane } from "lucide-react";
 
@@ -129,6 +130,84 @@ export function FlyBy({ className }: { className?: string }) {
       )}
     >
       <Plane className="size-7 rotate-[35deg] fill-current text-accent" />
+    </motion.div>
+  );
+}
+
+const arcBox: Variants = { hidden: {}, shown: {} };
+const arcPaint: Variants = {
+  hidden: { clipPath: "inset(0 100% 0 0)" },
+  shown: { clipPath: "inset(0 0% 0 0)", transition: FLIGHT },
+};
+const arcPlane: Variants = {
+  hidden: { offsetDistance: "0%", opacity: 0 },
+  shown: {
+    offsetDistance: "100%",
+    opacity: 1,
+    transition: { ...FLIGHT, opacity: { duration: 0.3 } },
+  },
+};
+
+/**
+ * A dashed flight arc across the empty middle of a section head, from the
+ * headline to its "See all" pill. When the head is scrolled to, the arc
+ * paints in from the left while a plane flies it and lands by the pill.
+ * As on the pass, the plane's offset-path is built from the measured width
+ * (a path is in pixels). Phones, where the pill wraps under the headline,
+ * do not show it. Under reduced motion the arc is drawn and the plane is
+ * already parked at the end.
+ */
+export function HeadArc({ className }: { className?: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) =>
+      setWidth(Math.round(entry.contentRect.width)),
+    );
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  // 48px tall: both ends near the foot, the top of the arc near the head.
+  const d = `M 4 40 Q ${width / 2} -24 ${width - 4} 40`;
+  return (
+    <motion.div
+      ref={box}
+      aria-hidden
+      variants={arcBox}
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, margin: "-80px" }}
+      className={cn("relative h-12 max-sm:hidden", className)}
+    >
+      {width > 0 && (
+        <>
+          <motion.svg
+            variants={arcPaint}
+            width={width}
+            height={48}
+            className="absolute inset-0 overflow-visible motion-reduce:[clip-path:none]!"
+          >
+            <path
+              d={d}
+              fill="none"
+              stroke="var(--primary)"
+              strokeOpacity={0.55}
+              strokeWidth={2}
+              strokeDasharray="2 7"
+              strokeLinecap="round"
+            />
+          </motion.svg>
+          <motion.span
+            variants={arcPlane}
+            className="absolute top-0 left-0 [offset-rotate:auto_45deg] motion-reduce:opacity-100! motion-reduce:[offset-distance:100%]!"
+            style={{ offsetPath: `path('${d}')` }}
+          >
+            <Plane className="size-5 fill-current text-primary" />
+          </motion.span>
+        </>
+      )}
     </motion.div>
   );
 }

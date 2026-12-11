@@ -212,6 +212,7 @@ export default async function PublicItinerariesPage({
                     initials={initials(trip.author.name)}
                     figure={tripDate(trip.startDate)}
                     tone={i}
+                    cities={trip.cities}
                   />
                 </li>
               ))}
