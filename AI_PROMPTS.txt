@@ -1990,3 +1990,14 @@ i want to fix the plane animation it drops midway so fix it and add some more an
 How the output was used:
 Claude found the cause with the browser: the homepage pass plane flew a fixed 100px offset-path while its dashed arc stretched to the gap (271px on desktop), so it landed a third of the way and jumped back. The plane's path is now rebuilt from the arc's measured width and it fades in at take-off and out at landing. Planned with the animate and choreograph skills: homepage card lists now play when scrolled to (they had played on page load, out of sight) as a wave with shrinking gaps; trip card bands wipe in; "Places to stay" moved onto a teal band with deep-teal hotel stamps whose airport codes drop in like a departures board; livery stripes paint in along the stays band and the closing band; a plane crosses the closing band once. Flights, Hotels, Trips and Blog now open on a teal title band with a livery foot (PageHeader band). DESIGN.md updated to match. Checked in the browser at desktop and phone widths, light and dark (animations sampled frame by frame); type check, eslint, prettier, next build and the impeccable detector clean apart from the existing flip-in overshoot advisory.
 ================================================
+================================================
+Date: 2026-12-12
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+yes and also there is something wrong in rendering this part
+Pick a city, we'll pack the rest
+How the output was used:
+Claude reproduced it in the browser: the destination postcards showed as you scrolled to them, then blinked out and rose back in once a fifth of the grid was in view, because the rise animation (which starts from invisible) was only added at that moment. The cards now wait hidden once JavaScript runs (they stay readable without it) and the rise starts as the grid's top edge passes the bottom eighth of the screen. Verified with real scrolling and a frame recorder (no card went from visible to hidden); type check, eslint and next build clean. DESIGN.md's postcard motion line updated.
+================================================

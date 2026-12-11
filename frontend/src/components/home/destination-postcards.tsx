@@ -119,8 +119,16 @@ function periodAt(timeZone: string, now: Date): Period {
  */
 export function DestinationPostcards() {
   const ref = useRef<HTMLUListElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.2 });
+  // Plays as the grid's top edge comes up past the bottom eighth of the
+  // screen, before the cards are in full view.
+  const inView = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
   const [now, setNow] = useState<Date | null>(null);
+  // GEN-17: the rise starts from invisible, so a card must already be
+  // hidden while it waits for it. Before, the cards showed as you scrolled
+  // to them, then blinked out and rose back in once a fifth of the grid was
+  // in view. They are hidden only once JavaScript runs (`now` is set on
+  // mount), so without it they stay readable.
+  const armed = now !== null;
 
   useEffect(() => {
     const start = window.setTimeout(() => setNow(new Date()), 0);
@@ -148,6 +156,7 @@ export function DestinationPostcards() {
             <li
               key={d.code}
               className={cn(
+                armed && !inView && "opacity-0",
                 inView && "animate-card-rise motion-reduce:animate-card-fade",
               )}
               style={inView ? { animationDelay: `${i * 60}ms` } : undefined}
