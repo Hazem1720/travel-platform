@@ -167,7 +167,7 @@ export default async function FlightDetailsPage({
               <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-70">
                 Fares from
               </p>
-              <p className="font-heading text-[2rem] leading-none font-extrabold">
+              <p className="font-heading text-[2rem] leading-none font-bold">
                 {money(lowest)}
               </p>
               <p className="mt-1 text-sm font-semibold opacity-80">
@@ -194,10 +194,7 @@ export default async function FlightDetailsPage({
           aria-labelledby="policy-title"
           className="rounded-[20px] border bg-card p-6 text-card-foreground"
         >
-          <h2
-            id="policy-title"
-            className="text-xl leading-tight font-extrabold"
-          >
+          <h2 id="policy-title" className="text-xl leading-tight font-bold">
             Cancellation policy
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -235,7 +232,7 @@ export default async function FlightDetailsPage({
           aria-labelledby="bags-title"
           className="rounded-[20px] border bg-card p-6 text-card-foreground"
         >
-          <h2 id="bags-title" className="text-xl leading-tight font-extrabold">
+          <h2 id="bags-title" className="text-xl leading-tight font-bold">
             Bags and times
           </h2>
           <ul className="mt-4 grid gap-3 text-sm">
@@ -271,7 +268,7 @@ export default async function FlightDetailsPage({
         className="scroll-mt-24 space-y-4"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="cabins-title" className="text-section font-extrabold">
+          <h2 id="cabins-title" className="text-section font-bold">
             Cabins
           </h2>
           <p className="text-sm text-muted-foreground">
@@ -294,7 +291,7 @@ export default async function FlightDetailsPage({
                 </header>
                 <div className="grid content-between gap-4 p-5">
                   <div>
-                    <p className="font-heading text-2xl font-extrabold tabular-nums">
+                    <p className="font-heading text-2xl font-bold tabular-nums">
                       {money(cabin.price)}
                     </p>
                     <p className="text-sm text-muted-foreground">per seat</p>

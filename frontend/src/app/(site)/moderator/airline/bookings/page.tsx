@@ -124,7 +124,7 @@ export default async function AirlineBookingsPage({
                       )}
                     >
                       <span className="flex items-baseline justify-between gap-2">
-                        <span className="font-heading text-lg font-extrabold">
+                        <span className="font-heading text-lg font-bold">
                           {f.from.code} → {f.to.code}
                         </span>
                         <span className="font-mono text-xs font-semibold text-muted-foreground">
@@ -169,7 +169,7 @@ export default async function AirlineBookingsPage({
               <>
                 <header className="flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-[22px] chrome-scope bg-chrome px-6 py-5 text-chrome-foreground">
                   <div>
-                    <p className="font-heading text-headline leading-none font-extrabold">
+                    <p className="font-heading text-headline leading-none font-bold">
                       {bookings.flight.from} → {bookings.flight.to}
                     </p>
                     <p className="mt-1.5 font-semibold text-chrome-muted">

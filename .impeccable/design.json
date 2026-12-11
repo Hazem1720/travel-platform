@@ -455,14 +455,16 @@
     },
     "fonts": [
       {
-        "family": "Panchang",
+        "family": "Fraunces",
         "weights": [
-          600,
-          700,
-          800
+          700
         ],
-        "source": "self-hosted, frontend/src/app/fonts",
-        "license": "ITF Free Font License",
+        "axes": {
+          "SOFT": 100,
+          "opsz": "auto"
+        },
+        "source": "Google Fonts via next/font/google (self-hosted at build time)",
+        "license": "SIL Open Font License",
         "cssVar": "--font-heading"
       },
       {
@@ -681,7 +683,7 @@
     "keyCharacteristics": [
       "Teal chrome bars, paper ticket surfaces, one mustard stub per ticket.",
       "Livery stripes (tangerine, mustard, red, in that order) as the signature mark.",
-      "Panchang for display lines and codes, Switzer for reading and controls, Azeret Mono for labels and clocks.",
+      "Fraunces for display lines and codes, Switzer for reading and controls, Azeret Mono for labels and clocks.",
       "Ticket geometry: 22px corners, round notches at the perforation, a dashed tear line.",
       "Physical, interruptible motion that always has a reduced-motion fallback."
     ],
@@ -702,8 +704,8 @@
         "section": "colors"
       },
       {
-        "name": "The Wide Face Rule",
-        "body": "Panchang sets display lines, airport codes, routes and fares only. Running text, buttons, form controls and nav are Switzer. The base layer applies Panchang to h1 and h2; everything else opts in with `font-heading`.",
+        "name": "The Display Face Rule",
+        "body": "Fraunces sets display lines, airport codes, routes and fares only. Running text, buttons, form controls and nav are Switzer. The base layer applies Fraunces to h1 and h2; everything else opts in with `font-heading`.",
         "section": "typography"
       },
       {
@@ -735,7 +737,7 @@
     ],
     "donts": [
       "Don't write a raw colour value in a component; use the token's Tailwind name.",
-      "Don't set body copy, buttons or form controls in Panchang.",
+      "Don't set body copy, buttons or form controls in Fraunces.",
       "Don't use livery red as a fill, button or text colour on its own.",
       "Don't place a mono uppercase label above a headline as an eyebrow; mono labels name fields and data on tickets.",
       "Don't add photography, stock imagery or invented ratings and testimonials; places are shown by code, city, sight and local time.",

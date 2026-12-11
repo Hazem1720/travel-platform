@@ -481,7 +481,7 @@ export function FlightBookingForm({
           <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-70">
             Your trip
           </p>
-          <p className="mt-1 font-heading text-xl font-extrabold">
+          <p className="mt-1 font-heading text-xl font-bold">
             {flights.map((f) => f.from.code).join(" · ")}
             {" → "}
             {flights[flights.length - 1].to.code}
@@ -515,7 +515,7 @@ export function FlightBookingForm({
               <p className="mt-2 font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-70">
                 Total
               </p>
-              <p className="font-heading text-[2rem] leading-tight font-extrabold tabular-nums">
+              <p className="font-heading text-[2rem] leading-tight font-bold tabular-nums">
                 {money(quote.price.total)}
               </p>
               <HoldButton

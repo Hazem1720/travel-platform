@@ -121,7 +121,7 @@ export function RoomPicker({
                 </span>
               </span>
               <span className="col-span-2 border-t border-dashed pt-3 text-left sm:col-span-1 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5 sm:text-right">
-                <span className="block font-heading text-xl font-extrabold tabular-nums">
+                <span className="block font-heading text-xl font-bold tabular-nums">
                   {formatCents(room.totalPrice)}
                 </span>
                 <span className="block text-sm text-muted-foreground">
@@ -143,7 +143,7 @@ export function RoomPicker({
               tick reads as adding to the stay. */}
           <RollingMoney
             cents={total}
-            className="font-heading text-[2rem] leading-none font-extrabold"
+            className="font-heading text-[2rem] leading-none font-bold"
           />
           <p className="mt-1 text-sm font-semibold opacity-80">
             {chosen.length

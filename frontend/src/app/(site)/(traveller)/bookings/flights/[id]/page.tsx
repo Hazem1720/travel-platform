@@ -291,7 +291,7 @@ function SegmentPass({
             <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-75">
               Reference
             </p>
-            <p className="font-heading text-[1.7rem] leading-tight font-extrabold break-all">
+            <p className="font-heading text-[1.7rem] leading-tight font-bold break-all">
               {booking.reference ?? "Not yet"}
             </p>
             {!booking.reference && (

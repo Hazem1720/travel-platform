@@ -68,7 +68,7 @@ export default async function MyAirlinePage() {
                 {airline.isActive ? "Flights in search" : "Deactivated"}
               </Badge>
             </div>
-            <h1 className="text-headline leading-[1.05] font-extrabold text-balance">
+            <h1 className="text-headline leading-[1.05] font-bold text-balance">
               {airline.name}
             </h1>
           </div>

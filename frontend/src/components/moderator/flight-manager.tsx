@@ -201,7 +201,7 @@ export function FlightManager({ flight }: { flight: Flight }) {
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <p className="flex flex-wrap items-baseline gap-3">
-            <span className="font-heading text-2xl leading-none font-extrabold">
+            <span className="font-heading text-2xl leading-none font-bold">
               {flight.from.code} → {flight.to.code}
             </span>
             <span className="font-mono text-sm font-semibold text-muted-foreground">
@@ -415,7 +415,7 @@ function CabinTile({
     <li className="grid content-start gap-2.5 rounded-2xl bg-muted p-4">
       <p className="flex items-baseline justify-between gap-2">
         <span className="font-bold">{cabin.category}</span>
-        <span className="font-heading text-base font-extrabold tabular-nums">
+        <span className="font-heading text-base font-bold tabular-nums">
           {money(cabin.price)}
         </span>
       </p>

@@ -98,7 +98,7 @@ export function HotelPhoto({
     >
       <span
         className={cn(
-          "font-heading leading-none font-extrabold",
+          "font-heading leading-none font-bold",
           size === "lg" ? "text-[clamp(2.4rem,5vw,3.6rem)]" : "text-[2.1rem]",
         )}
       >

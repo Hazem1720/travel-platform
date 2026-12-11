@@ -82,13 +82,13 @@ export default async function ItineraryPage({
       <header className="overflow-hidden rounded-[22px] chrome-scope bg-chrome text-chrome-foreground">
         <div className="grid gap-6 px-6 pt-7 pb-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div className="space-y-4">
-            <h1 className="max-w-3xl text-headline leading-[1.04] font-extrabold text-balance">
+            <h1 className="max-w-3xl text-headline leading-[1.04] font-bold text-balance">
               {trip.title}
             </h1>
             {/* The trip's code is a mustard tag beside the facts, so the
                 title stays the one big line. */}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="rounded-md bg-accent px-2.5 py-1.5 font-heading text-sm leading-none font-extrabold tracking-[0.04em] text-accent-foreground">
+              <span className="rounded-md bg-accent px-2.5 py-1.5 font-heading text-sm leading-none font-bold tracking-[0.04em] text-accent-foreground">
                 <span className="sr-only">Countries </span>
                 {tripCode(trip.countries)}
               </span>
@@ -127,7 +127,7 @@ export default async function ItineraryPage({
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
         <section aria-labelledby="days-title" className="space-y-4">
-          <h2 id="days-title" className="text-section font-extrabold">
+          <h2 id="days-title" className="text-section font-bold">
             Day by day
           </h2>
           {days.length ? (
@@ -155,7 +155,7 @@ export default async function ItineraryPage({
               <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-70">
                 Budget for the trip
               </p>
-              <p className="mt-1 font-heading text-[1.6rem] leading-tight font-extrabold break-words">
+              <p className="mt-1 font-heading text-[1.6rem] leading-tight font-bold break-words">
                 {totalsText(trip.budget.total)}
               </p>
               <p className="mt-1 text-sm font-semibold opacity-80">
@@ -194,7 +194,7 @@ export default async function ItineraryPage({
                     className="flex items-center justify-between gap-3 py-2.5"
                   >
                     <span className="flex items-baseline gap-2">
-                      <b className="font-heading text-base font-extrabold">
+                      <b className="font-heading text-base font-bold">
                         {destinationByCity(g.cityId)?.code ?? ""}
                       </b>
                       <span className="font-semibold">
@@ -257,7 +257,7 @@ function DayTicket({
         <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-chrome-muted uppercase">
           Day {day.number}
         </p>
-        <p className="font-heading text-2xl leading-none font-extrabold text-accent">
+        <p className="font-heading text-2xl leading-none font-bold text-accent">
           {place?.code ?? cityName(day.cityId).slice(0, 3).toUpperCase()}
         </p>
         <p className="font-semibold">{cityName(day.cityId)}</p>

@@ -174,7 +174,7 @@ export default async function HotelDetailsPage({
             <div className="grid content-between gap-5 px-5 pt-7 pb-5 sm:px-7">
               <div className="space-y-2">
                 <StarClass stars={hotel.starClass} />
-                <h1 className="text-headline leading-[1.05] font-extrabold text-balance">
+                <h1 className="text-headline leading-[1.05] font-bold text-balance">
                   {hotel.name}
                 </h1>
                 <p className="flex items-start gap-1.5 font-semibold text-muted-foreground">
@@ -215,7 +215,7 @@ export default async function HotelDetailsPage({
             </p>
             {cheapest !== null ? (
               <>
-                <p className="font-heading text-[2rem] leading-none font-extrabold tabular-nums">
+                <p className="font-heading text-[2rem] leading-none font-bold tabular-nums">
                   {formatCents(cheapest)}
                 </p>
                 <p className="mt-1 text-sm font-semibold opacity-80">
@@ -281,7 +281,7 @@ export default async function HotelDetailsPage({
           aria-labelledby="about-title"
           className="rounded-[20px] border bg-card p-6 text-card-foreground"
         >
-          <h2 id="about-title" className="text-xl leading-tight font-extrabold">
+          <h2 id="about-title" className="text-xl leading-tight font-bold">
             About the hotel
           </h2>
           <p className="mt-3 text-pretty text-muted-foreground">
@@ -309,10 +309,7 @@ export default async function HotelDetailsPage({
           aria-labelledby="policy-title"
           className="rounded-[20px] border bg-card p-6 text-card-foreground"
         >
-          <h2
-            id="policy-title"
-            className="text-xl leading-tight font-extrabold"
-          >
+          <h2 id="policy-title" className="text-xl leading-tight font-bold">
             Cancellation policy
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -356,7 +353,7 @@ export default async function HotelDetailsPage({
         className="scroll-mt-24 space-y-4"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="rooms-title" className="text-section font-extrabold">
+          <h2 id="rooms-title" className="text-section font-bold">
             Rooms
           </h2>
           {dated && (
@@ -403,7 +400,7 @@ export default async function HotelDetailsPage({
 
       <section aria-labelledby="reviews-title" className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="reviews-title" className="text-section font-extrabold">
+          <h2 id="reviews-title" className="text-section font-bold">
             Guest reviews
           </h2>
           <GuestRating

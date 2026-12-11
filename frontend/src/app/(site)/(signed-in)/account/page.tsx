@@ -66,7 +66,7 @@ export default async function ProfilePage() {
           <div className="flex flex-wrap items-center gap-5 px-6 pt-6 pb-7 sm:px-8">
             <span
               aria-hidden
-              className="grid size-16 place-items-center rounded-2xl bg-accent font-heading text-xl font-extrabold text-accent-foreground"
+              className="grid size-16 place-items-center rounded-2xl bg-accent font-heading text-xl font-bold text-accent-foreground"
             >
               {initials}
             </span>
@@ -74,7 +74,7 @@ export default async function ProfilePage() {
               <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-75">
                 Wayfare member
               </p>
-              <p className="truncate font-heading text-headline leading-tight font-extrabold">
+              <p className="truncate font-heading text-headline leading-tight font-bold">
                 {user.name}
               </p>
               <p className="truncate text-sm font-semibold opacity-80">

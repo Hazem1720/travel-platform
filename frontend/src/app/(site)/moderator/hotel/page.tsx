@@ -76,7 +76,7 @@ export default async function MyHotelPage() {
                 {hotel.isActive ? "Listed in search" : "Deactivated"}
               </Badge>
             </div>
-            <h1 className="text-headline leading-[1.05] font-extrabold text-balance">
+            <h1 className="text-headline leading-[1.05] font-bold text-balance">
               {hotel.name}
             </h1>
             <p className="flex items-center gap-1.5 font-semibold text-chrome-muted">

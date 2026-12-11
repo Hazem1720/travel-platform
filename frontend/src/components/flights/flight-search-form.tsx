@@ -12,7 +12,7 @@ import { SwapAirports } from "./swap-airports";
 const label =
   "font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-muted-foreground";
 const code =
-  "w-full min-w-0 bg-transparent font-heading text-code-sm leading-none font-extrabold tracking-[-0.02em] uppercase outline-none placeholder:text-muted-foreground/40";
+  "w-full min-w-0 bg-transparent font-heading text-code-sm leading-none font-bold tracking-[-0.02em] uppercase outline-none placeholder:text-muted-foreground/40";
 const cell =
   "grid content-start gap-1 px-3 pt-4 pb-1 focus-within:text-primary first:pl-0";
 const value =
