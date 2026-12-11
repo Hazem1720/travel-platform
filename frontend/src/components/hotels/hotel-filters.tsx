@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { HOTEL_SORTS, RATINGS, type HotelSearch } from "@/lib/hotels/search";
 import { FIELD_TILE } from "@/lib/field-styles";
+import { PLATFORM_CURRENCY_SYMBOL } from "@/lib/money";
 
 /**
  * HTL-12: price per night (inclusive, in dollars), minimum guest rating and
@@ -36,7 +37,7 @@ export function HotelFilters({
         <input key={name} type="hidden" name={name} value={value} />
       ))}
       <FormField
-        label="Min per night ($)"
+        label={`Min per night (${PLATFORM_CURRENCY_SYMBOL})`}
         htmlFor="minPrice"
         errors={error ? [error] : undefined}
       >
@@ -53,7 +54,10 @@ export function HotelFilters({
           className={FIELD_TILE}
         />
       </FormField>
-      <FormField label="Max per night ($)" htmlFor="maxPrice">
+      <FormField
+        label={`Max per night (${PLATFORM_CURRENCY_SYMBOL})`}
+        htmlFor="maxPrice"
+      >
         <Input
           id="maxPrice"
           name="maxPrice"
