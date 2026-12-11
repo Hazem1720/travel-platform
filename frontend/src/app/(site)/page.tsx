@@ -185,7 +185,7 @@ export default async function HomePage() {
 
       <section aria-labelledby="tags-title" className="py-24 lg:py-28">
         <div className="container-page">
-          <div className="mb-8 grid items-end gap-4 lg:grid-cols-[1fr_0.75fr]">
+          <div className="mb-8">
             <FadeIn inView>
               <h2
                 id="tags-title"
@@ -193,12 +193,6 @@ export default async function HomePage() {
               >
                 Pick a city, we&apos;ll pack the rest
               </h2>
-            </FadeIn>
-            <FadeIn inView delay={0.1}>
-              <p className="max-w-md text-lg text-muted-foreground">
-                Eight cities to start, with the local time there right now and
-                whether the sun is up.
-              </p>
             </FadeIn>
           </div>
           <DestinationPostcards />
@@ -253,17 +247,13 @@ export default async function HomePage() {
             >
               <PlannerDemo />
             </Link>
-            <p className="mt-3 text-right text-xs font-semibold text-muted-foreground">
-              Illustration with sample trips and prices. Click it to start your
-              own.
-            </p>
           </FadeIn>
         </div>
       </section>
 
       <section aria-labelledby="trips-title" className="py-24 lg:py-28">
         <div className="container-page">
-          <div className="mb-10 grid items-end gap-4 lg:grid-cols-[1fr_0.75fr]">
+          <div className="mb-10">
             <FadeIn inView>
               <h2
                 id="trips-title"
@@ -271,12 +261,6 @@ export default async function HomePage() {
               >
                 Trips people shared
               </h2>
-            </FadeIn>
-            <FadeIn inView delay={0.1}>
-              <p className="max-w-md text-lg text-muted-foreground">
-                Open a shared itinerary, copy it to your account and make it
-                yours.
-              </p>
             </FadeIn>
           </div>
           {trips.length > 0 && (
@@ -316,7 +300,7 @@ export default async function HomePage() {
         className="bg-muted py-24 lg:py-28"
       >
         <div className="container-page">
-          <div className="mb-10 grid items-end gap-4 lg:grid-cols-[1fr_0.75fr]">
+          <div className="mb-10">
             <FadeIn inView>
               <h2
                 id="stays-title"
@@ -324,12 +308,6 @@ export default async function HomePage() {
               >
                 Places to stay
               </h2>
-            </FadeIn>
-            <FadeIn inView delay={0.1}>
-              <p className="max-w-md text-lg text-muted-foreground">
-                The best-rated hotel in each city, with the cheapest room for
-                two on a night in two weeks.
-              </p>
             </FadeIn>
           </div>
           {stays.length > 0 && (
@@ -356,7 +334,7 @@ export default async function HomePage() {
 
       <section aria-labelledby="stories-title" className="py-24 lg:py-28">
         <div className="container-page">
-          <div className="mb-10 grid items-end gap-4 lg:grid-cols-[1fr_0.75fr]">
+          <div className="mb-10">
             <FadeIn inView>
               <h2
                 id="stories-title"
@@ -364,11 +342,6 @@ export default async function HomePage() {
               >
                 Stories from the road
               </h2>
-            </FadeIn>
-            <FadeIn inView delay={0.1}>
-              <p className="max-w-md text-lg text-muted-foreground">
-                What travellers saw, ate and would do again, newest first.
-              </p>
             </FadeIn>
           </div>
           {stories.length > 0 && (
@@ -424,10 +397,6 @@ export default async function HomePage() {
             >
               Where to next?
             </h2>
-            <p className="mx-auto mt-4 max-w-md text-lg text-muted-foreground">
-              Start with a flight, a room or an empty plan. Add the rest
-              whenever you like.
-            </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Button asChild size="lg" className="rounded-xl font-bold">
                 <Link href="/flights">

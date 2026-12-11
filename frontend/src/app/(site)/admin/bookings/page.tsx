@@ -83,10 +83,7 @@ export default async function AdminBookingsPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="All bookings"
-        description="Every flight and hotel booking on the platform, newest first. Read only: travellers and providers change their own."
-      />
+      <PageHeader title="All bookings" />
 
       <form
         method="get"

@@ -115,7 +115,6 @@ export default async function UsersPage({
     <div className="space-y-6">
       <PageHeader
         title="Users"
-        description="Every account on Wayfare. Suspended people cannot log in; their bookings stay valid."
         actions={
           <Button asChild>
             <Link href="/admin#new-moderator">Create a moderator</Link>

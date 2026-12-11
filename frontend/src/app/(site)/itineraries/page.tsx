@@ -96,10 +96,7 @@ export default async function PublicItinerariesPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Trips people shared"
-        description="Day-by-day plans with their budgets. Open one to read it, or copy it to your account and make it yours."
-      />
+      <PageHeader title="Trips people shared" />
 
       <form
         action="/itineraries"

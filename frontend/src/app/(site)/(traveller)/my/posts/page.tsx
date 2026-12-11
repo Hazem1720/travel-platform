@@ -37,10 +37,7 @@ export default async function MyPostsPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="My stories"
-        description="Drafts stay private until you publish. Published stories appear in Travel stories and on your author page."
-      />
+      <PageHeader title="My stories" />
       <MyPosts posts={list?.data ?? []} trips={publicTrips} />
       {list && (
         <Pagination
