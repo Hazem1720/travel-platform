@@ -67,6 +67,7 @@ export default async function SearchHotelsPage({
     return (
       <div className="space-y-6">
         <PageHeader
+          band
           title="Search hotels"
           description="Prices are per night for the cheapest room free for your whole stay."
         />

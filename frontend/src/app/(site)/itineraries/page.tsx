@@ -96,7 +96,7 @@ export default async function PublicItinerariesPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Trips people shared" />
+      <PageHeader band title="Trips people shared" />
 
       <form
         action="/itineraries"

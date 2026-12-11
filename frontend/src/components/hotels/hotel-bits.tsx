@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 
+import { FlipCode } from "@/components/motion";
 import { destinationByCity, localClock } from "@/lib/destinations";
 import { cn } from "@/lib/utils";
 
@@ -102,7 +103,7 @@ export function HotelPhoto({
           size === "lg" ? "text-[clamp(2.4rem,5vw,3.6rem)]" : "text-[2.1rem]",
         )}
       >
-        {place?.code ?? cityId.slice(0, 3).toUpperCase()}
+        <FlipCode code={place?.code ?? cityId.slice(0, 3).toUpperCase()} />
       </span>
       <span className="font-semibold text-chrome-muted">
         {place?.city ?? cityId}

@@ -17,6 +17,56 @@ function isoDate(d: Date) {
   return d.toISOString().slice(0, 10);
 }
 
+/**
+ * The dashed arc between the codes, with the plane flying along it. The arc
+ * is drawn in a 100-wide box stretched to the gap, but an offset-path is in
+ * pixels and is not stretched, so the plane's path is rebuilt from the gap's
+ * measured width: with a fixed 100px path it landed a third of the way across
+ * and jumped back (GEN-17). The plane fades in at take-off and out at landing
+ * (`fly`), so the loop never shows the jump home. Until the width is known
+ * the plane is hidden; under reduced motion it waits at the top of the arc.
+ */
+function FlightArc() {
+  const box = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) =>
+      setWidth(Math.round(entry.contentRect.width)),
+    );
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={box} aria-hidden className="absolute inset-0">
+      <svg
+        viewBox="0 0 100 70"
+        preserveAspectRatio="none"
+        className="size-full overflow-visible"
+      >
+        <path
+          d="M0 60 Q50 -10 100 60"
+          fill="none"
+          stroke="var(--primary)"
+          strokeWidth="2"
+          strokeDasharray="2 7"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      {width > 0 && (
+        <Plane
+          className="absolute top-0 left-0 size-6 animate-fly fill-current text-primary [offset-rotate:auto_45deg] motion-reduce:animate-none motion-reduce:[offset-distance:50%]"
+          style={{
+            offsetPath: `path('M 0 60 Q ${width / 2} -10 ${width} 60')`,
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
 /** Airport code letters that drop into place when the code changes. */
 function Code({ code }: { code: string }) {
   return (
@@ -240,26 +290,7 @@ export function BoardingPassSearch() {
             </label>
 
             <div className="relative h-[70px]" aria-hidden={false}>
-              <svg
-                aria-hidden
-                viewBox="0 0 100 70"
-                preserveAspectRatio="none"
-                className="size-full overflow-visible"
-              >
-                <path
-                  d="M0 60 Q50 -10 100 60"
-                  fill="none"
-                  stroke="var(--primary)"
-                  strokeWidth="2"
-                  strokeDasharray="2 7"
-                  strokeLinecap="round"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-              <Plane
-                aria-hidden
-                className="absolute top-0 left-0 size-6 animate-fly fill-current text-primary [offset-path:path('M_0_60_Q_50_-10_100_60')] [offset-rotate:auto_45deg] motion-reduce:animate-none motion-reduce:[offset-distance:50%]"
-              />
+              <FlightArc />
               <button
                 type="button"
                 onClick={() => {
