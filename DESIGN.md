@@ -151,10 +151,10 @@ components:
     textColor: "{colors.foreground}"
     rounded: "{rounded.card}"
     padding: "{spacing.card}"
-  luggage-tag:
+  departures-board:
+    backgroundColor: "{colors.slot}"
     rounded: "{rounded.2xl}"
-    width: "224px"
-    padding: "40px 20px 20px"
+    padding: "14px 24px"
 ---
 
 # Design System: Wayfare
@@ -163,9 +163,9 @@ components:
 
 **Creative North Star: "The Seventies Airline"**
 
-Wayfare is drawn as a 1970s airline that happens to sell trips. The brand is a livery: deep teal chrome on every bar and band, paper-white ticket stock for anything you fill in or read, and three stripes (tangerine, mustard, red) that sweep through heroes, cap every ticket and make up the tail-fin logo. Search is a boarding pass, results are tickets with a torn-off stub, destinations hang as luggage tags. The metaphor is carried by real objects with working parts, never by a stock travel hero of beach photos and feature cards.
+Wayfare is drawn as a 1970s airline that happens to sell trips. The brand is a livery: deep teal chrome on every bar and band, paper-white ticket stock for anything you fill in or read, and three stripes (tangerine, mustard, red) that sweep through heroes, cap every ticket and make up the tail-fin logo. Search is a boarding pass, results are tickets with a torn-off stub, destinations flip into place on a split-flap departures board. The metaphor is carried by real objects with working parts, never by a stock travel hero of beach photos and feature cards.
 
-The energy is youthful and colourful but the operating surfaces stay plain and scannable: big airport codes and times, local clocks, honest fares in mono figures. Motion is mechanical and physical (stripes paint in, code letters flip like a departures board, the pass prints out of a slot, tags swing on their string) and every piece of it stops under reduced motion. Dark mode is the same airline at night: the chrome darkens to a deep night teal that still reads as teal against an even darker ground, the paper turns to deep teal card stock, and the mustard and stripes keep their brightness.
+The energy is youthful and colourful but the operating surfaces stay plain and scannable: big airport codes and times, local clocks, honest fares in mono figures. Motion is mechanical and physical (stripes paint in, code letters flip like a departures board, the pass prints out of a slot, the departures board flaps into place) and every piece of it stops under reduced motion. Dark mode is the same airline at night: the chrome darkens to a deep night teal that still reads as teal against an even darker ground, the paper turns to deep teal card stock, and the mustard and stripes keep their brightness.
 
 All art is SVG or CSS. There are no photographs or rasters in the world; places are represented by their airport codes, cities, sights and local time.
 
@@ -182,14 +182,14 @@ A cool teal ink and chrome on warm paper, lit by a mustard action colour and thr
 
 ### Primary
 - **Airline Teal** (`primary`): links, the active trip toggle, the primary button on paper, the flight-path line and plane on the pass. In dark mode it lifts to a pale aqua (oklch(0.8 0.09 195)) so it reads on night card.
-- **Chrome Teal** (`chrome`, `chrome-deep`): the header, footer, hero band, route banner and the closing "Where to next?" band. In light mode chrome equals primary; at night it is oklch(0.28 0.065 205) (deep oklch(0.22 0.055 207)), kept a step above the night ground (oklch(0.16 0.025 215)) so bars still read as teal. `chrome-deep` colours the pass's drop shadow and one luggage tag.
+- **Chrome Teal** (`chrome`, `chrome-deep`): the header, footer, hero band, route banner and the closing "Where to next?" band. In light mode chrome equals primary; at night it is oklch(0.28 0.065 205) (deep oklch(0.22 0.055 207)), kept a step above the night ground (oklch(0.16 0.025 215)) so bars still read as teal. `chrome-deep` colours the pass's drop shadow and the flap tiles on the departures board.
 
 ### Secondary
 - **Stub Mustard** (`accent`): the ticket stub, the Select button on results, every primary action placed on chrome, the active nav underline, text selection, and the highlighted "Share it." in the hero. It is the action colour of the world.
 - **Pale Aqua Wash** (`secondary`): quiet fills (focused field on the pass, active mobile nav row, airline monogram, neutral badges).
 
 ### Tertiary
-- **Livery Tangerine, Mustard, Red** (`livery-1`, `livery-2`, `livery-3`): the three stripes. `livery-1` also fills one luggage tag, one plan chip and one trip band, always with `stub-ink` text. `livery-2` equals `accent`. `livery-3` appears only inside the stripes.
+- **Livery Tangerine, Mustard, Red** (`livery-1`, `livery-2`, `livery-3`): the three stripes. `livery-1` also fills the Evening chip on the departures board, one plan chip and one trip band, always with `stub-ink` text. `livery-2` equals `accent`. `livery-3` appears only inside the stripes.
 
 ### Neutral
 - **Ticket Paper** (`background`, `card`): page ground and ticket stock. Card is pure white in light mode, oklch(0.23 0.035 215) at night over a oklch(0.16 0.025 215) ground.
@@ -218,7 +218,7 @@ A cool teal ink and chrome on warm paper, lit by a mustard action colour and thr
 ### Hierarchy
 - **Display** (Fraunces 700, `text-display`, clamp(1.75rem, 3.2vw, 2.75rem), 1.04): the hero h1, set in two lines top-left.
 - **Headline** (Fraunces 700, `text-headline`, clamp(1.5rem, 2.4vw, 2.1rem), 1.05): page titles and the homepage section h2s. Section headings inside a page (Day by day, Rooms, Comments) are `text-section`, clamp(1.15rem, 1.6vw, 1.4rem). The closing band is `text-closing` (to 2.75rem); the route and stay banners are `text-banner`, clamp(1.75rem, 3.4vw, 2.5rem).
-- **Code** (Fraunces 700, `text-code`, clamp(1.75rem, 4.6vw, 3.5rem), 0.95): airport codes on the homepage pass; `text-code-sm`, clamp(1.5rem, 4.4vw, 2.75rem), for the editable codes on the flights pass and the hotel city; 36px on luggage tags, 24px for day codes, 28px for the stub route, 18px for fares, 20px for trip-card routes, and the logo wordmark at 700.
+- **Code** (Fraunces 700, `text-code`, clamp(1.75rem, 4.6vw, 3.5rem), 0.95): airport codes on the homepage pass; `text-code-sm`, clamp(1.5rem, 4.4vw, 2.75rem), for the editable codes on the flights pass and the hotel city; 1.9rem on the departures board flaps (1.3rem on phones), 24px for day codes, 28px for the stub route, 18px for fares, 20px for trip-card routes, and the logo wordmark at 700.
 - **Title** (Switzer 700, 1.25rem): card titles, tag city names, plan points (1.125rem).
 - **Body** (Switzer 400, 1rem, 1.5) and **Lead** (Switzer 400, 1.125rem, muted): section intros held to about 28rem wide.
 - **Label** (Azeret Mono 600, 11px, 0.12em, uppercase): field labels on tickets (From, To, Depart, Route, Local now).
@@ -237,7 +237,7 @@ A cool teal ink and chrome on warm paper, lit by a mustard action colour and thr
 
 One page width for header, footer and every page: centred, max 1280px, with 16px gutters on phones, 24px from 640px and 32px from 1024px. The homepage breaks out of it into full-bleed bands that alternate chrome, paper and muted, each 96px tall in padding (112px from 1024px). Section heads are a two-column grid on desktop: the headline left, a short muted lead right, aligned to the baseline.
 
-Tickets are a two-part grid: the main part fluid, the stub a fixed column (300px on the homepage pass, 240px on the flights pass) from 1024px; below that the stub stacks underneath and the perforation turns horizontal. Result cards split at 768px. Luggage tags are a four-column grid from 1024px (all eight in two rows) and a horizontal snap-scrolling rail that bleeds to the viewport edge below. Ruled field cells on a pass run four across from 768px and two across below; the filter bar is a compact two-column grid on phones.
+Tickets are a two-part grid: the main part fluid, the stub a fixed column (300px on the homepage pass, 240px on the flights pass) from 1024px; below that the stub stacks underneath and the perforation turns horizontal. Result cards split at 768px. The departures board is one row per city at every width: five columns from 640px (code, city and sight, time-of-day chip, local time, arrow), three below (code, city with a small time-of-day icon, local time), 64px rows on phones. Ruled field cells on a pass run four across from 768px and two across below; the filter bar is a compact two-column grid on phones.
 
 On phones the homepage hero tightens: a one-line product statement replaces the longer description, and the stub keeps only the two clocks and Search (plus the same-city error when it applies). After a search, /flights leads with the route banner and keeps the form folded inside it; an empty /flights shows the page header and the open form.
 
@@ -245,7 +245,7 @@ On phones the homepage hero tightens: a one-line product statement replaces the 
 
 Depth is physical and soft: objects (the pass, result tickets, trip cards) cast long, low, tinted drop shadows as if lying on a desk, while bands and bars are flat colour. Shadows are tinted with the world's own ink through `color-mix`, never pure black, and lift on hover rather than sit heavy at rest. The pass also tilts toward the pointer (up to 4 degrees) inside a 1600px perspective, and its printer slot is recessed with an inset shadow mixed from `stub-ink`.
 
-The ink for shadows is `--shadow-ink`: the ink by day, the slot's near-black at night, because the night ink is pale and a shadow mixed from it glows. Every ink shadow below mixes from it (the printed pass mixes from `chrome-deep`, which is dark in both themes). The one exception is the luggage-tag eyelet, a rim drawn in `--foreground` around the punched hole rather than a cast shadow.
+The ink for shadows is `--shadow-ink`: the ink by day, the slot's near-black at night, because the night ink is pale and a shadow mixed from it glows. Every ink shadow below mixes from it (the printed pass mixes from `chrome-deep`, which is dark in both themes).
 
 ### Shadow Vocabulary
 - **Printed pass** (`drop-shadow(0 30px 40px color-mix(in oklch, var(--chrome-deep), transparent 45%))`): the boarding pass on the teal hero.
@@ -262,7 +262,7 @@ The ink for shadows is `--shadow-ink`: the ink by day, the slot's near-black at 
 
 ## Shapes
 
-Generous, ticket-like corners: 22px on tickets, route banners and the stub button, 20px on trip cards and the filter bar, 18px on field tiles and buttons, 14px as the base radius. Where a stub meets its ticket, a 13px round notch is cut from top and bottom edges (`ticket-notch`, positioned with `--notch-x`: 100% on the main part, 0 on the stub) and a dashed 2.5px perforation runs between them. Luggage tags are a clipped silhouette (corners cut to an angled top, 18px top and 22px bottom radius) with a punched eyelet and a string. A 6–10px livery band caps the top edge of every ticket and sits above the footer and under the route banner. Swap controls and avatars are full circles. Rules are 1px in `border`, solid or dashed (`Separator`, with `variant="dashed"` for the dashed rule); only the perforation is thicker.
+Generous, ticket-like corners: 22px on tickets, route banners and the stub button, 20px on trip cards and the filter bar, 18px on field tiles and buttons, 14px as the base radius. Where a stub meets its ticket, a 13px round notch is cut from top and bottom edges (`ticket-notch`, positioned with `--notch-x`: 100% on the main part, 0 on the stub) and a dashed 2.5px perforation runs between them. Split-flap tiles are 6px-cornered `chrome-deep` cells with a 1px `slot` hinge line across the middle. A 6–10px livery band caps the top edge of every ticket and sits above the footer and under the route banner. Swap controls and avatars are full circles. Rules are 1px in `border`, solid or dashed (`Separator`, with `variant="dashed"` for the dashed rule); only the perforation is thicker.
 
 ## Components
 
@@ -314,8 +314,9 @@ Paper objects that float over the page, each with the overlay shadow. They open 
 ### Boarding Pass (signature)
 The homepage search. A paper main part with a livery cap, a trip-type toggle, huge From and To codes with city names, a dashed flight arc with a flying plane and a rotating swap button, and four field cells; a mustard stub with the route, two local clocks, a route-seeded barcode and the Search button. It prints out of a dark slot on arrival, tilts toward the pointer, and on submit (desktop only) the stub tears off along the perforation before navigation. It is a plain GET form underneath and works without JavaScript. The /flights search is the same pass printed on paper: editable codes, ruled cells, and a stub with server-rendered LOCAL NOW / THERE clocks and city names, the route barcode (one shared generator, so a route has the same barcode everywhere) and Search. It has no print-out or tear motion.
 
-### Luggage Tags (signature)
-The eight course cities as 224px tags on a rail, cycling teal, mustard, tangerine, paper, deep chrome and aqua fills. Each carries the code, city, sight, and a dashed-rule mono clock of local time. They swing on hover and focus.
+### Departures Board (signature)
+The eight course cities on a split-flap board (`components/home/departures-board.tsx`): a `slot` panel with 22px corners and a livery band on top, always in night tokens (it carries the `dark` class, so it reads the same in both themes), and no shadow. A mono label row names the columns (Flight to, City, Right now, Local time). Each row is a link to the flight search for that city: the airport code in mustard Fraunces flaps, the city in bold with its sight in grey, a chip for the time of day there (Morning `primary`, Afternoon `accent`, Evening `livery-1` with `stub-ink`, Night `secondary`, each with its lucide icon), and the local time in mono flaps. Hover (fine pointers only) and keyboard focus light the row in `chrome` and slide in a mustard arrow.
+Motion: when the board is a quarter in view the flaps fall once (`animate-flap`, rotateX from -90° to 0 with opacity, 300ms on `--ease-out`), staggered 70ms per row and 45ms per character so the board fills top to bottom; the clocks follow 180ms behind the codes. The clock reads every 15 seconds, and at each new minute only the digits that changed fall again. Under reduced motion the flaps fade instead of turning (`animate-flap-fade`). The board is fully readable without JavaScript, with `--:--` clocks until the client fills them. Screen readers hear one sentence per row ("CAI, Cairo, Giza Pyramids and Sphinx. Local time 20:00, evening. Search flights.").
 
 ### Route Banner
 The results heading and the search's disclosure: a 22px chrome block with the route as big codes either side of a mustard plane, city names in `chrome-muted`, the search summary at right, and a livery band along its foot. The whole band is the summary of a native `<details>`; a paper-outline pill (18px corners, `chrome-foreground` border at 45%, wash on hover) reads "Change search" or "Hide search", and the full search pass opens below it. It works without JavaScript.
