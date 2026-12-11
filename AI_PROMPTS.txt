@@ -1884,6 +1884,16 @@ Claude replaced the split-flap departures board with destination postcards: one 
 Date: 2026-12-11
 Student: Mohamad Amr Khallaf
 Tool: Claude Code
+Related Requirement: GEN-12
+Prompt:
+(the final evaluation Seed List needs flights CAI -> LXR, a Luxor hotel and Luxor itinerary days, but the official datasets have no Luxor) yes and add the luxor since they say that
+How the output was used:
+Claude kept backend/seed-data/*.csv an exact copy of the official Mock Data.xlsx and added Luxor in a separate backend/seed-data/additions/ folder (city luxor, EG; airport LXR, Luxor International Airport, Africa/Cairo) with a README giving the Seed List rows that need it. loadOfficialData() reads only the official files; loadReferenceData() appends the additions, and the same validation runs on the merged data. Tests check the official files still have 8 records each and that Luxor and LXR are appended after them; the reference-seed count test now expects 9 cities and 9 airports. The frontend's place lookup knows LXR (code, city, time zone) for bookings and trip pages without adding a homepage postcard. Backend: 1179 tests pass, eslint 0 problems; frontend typecheck and eslint clean. After a rebuild the server seeded the shared database (9 cities, 9 airports) and /api/airports returns LXR.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
 Related Requirement: PAY-04
 Prompt:
 (the final evaluation pack says the platform currency is EGP; the backend already reads PLATFORM_CURRENCY but the frontend had USD hard-coded) Yes, separate database
