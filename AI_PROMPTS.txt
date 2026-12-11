@@ -1880,3 +1880,14 @@ i dont like it tbh and its not done in both dark adn white themes think of somet
 How the output was used:
 Claude replaced the split-flap departures board with destination postcards: one free Unsplash-License landmark photo per course city (downloaded at 900x1125 WebP into frontend/src/assets/destinations, photographers credited under the grid), each over a ticket stub in the normal theme tokens so it follows light and dark mode. Captions name what each photo really shows (Big Ben, the Empire State Building, the Eiffel Tower, Al Faisaliah Tower), because four photos are not the dataset's "sight". The photo carries the live local time and is tinted by the time of day there (deep teal at night, tangerine in the evening), so the grid shows where the sun is up. Motion from the animate, choreograph and review-animations skills: cards rise 16px and fade 60ms apart while photos settle from a 1.08 zoom, a fade only under reduced motion, hover gated to fine pointers. Checked at 1440px and 375px in both themes (no sideways scroll, all 8 photos load, screen-reader name per card); typecheck, eslint and the Impeccable detector (only the existing decorative marquee) are clean. DESIGN.md, PRODUCT.md and the Impeccable sidecar now allow these eight photos and describe the postcards.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+ok i think the homepage is two short what do u think adn make sure the demo animation for trips for example matches our website
+(after Claude proposed two new sections and a demo fix) Yes, do both
+How the output was used:
+Claude compared the homepage trip-planner illustration with the real trip page and changed its look, not its story or timing: days became teal chrome stubs with "Day n", the date and the airport code (CDG, HND) in mustard Fraunces, as on the trip page; the trip title is Fraunces; every amount is "EUR 12.00" style with the currency code first (zero amounts in grey) instead of "$389" and "Free"; the "Left to spend" budget became a mustard card with a mono caps label and Fraunces figures; the window's big drop shadow and the dragged card's lift shadow were replaced by the 1px edge and a 2px ring; the tray card keeps its time and price each on one line. Watched full Paris and Tokyo loops at 1440px in light and dark and the compact layout at 375px; drag targets still line up. Typecheck and eslint clean. DESIGN.md gains a Trip Planner Demo section. The new homepage sections are a separate PR.
+================================================
