@@ -122,10 +122,7 @@ export default async function AdminDashboardPage({
 
   return (
     <div className="space-y-8">
-      <PageHeader
-        title="Dashboard"
-        description="What the platform earned, and the work waiting for you."
-      />
+      <PageHeader title="Dashboard" />
 
       <nav aria-label="Admin shortcuts" className="grid gap-3 sm:grid-cols-3">
         {[

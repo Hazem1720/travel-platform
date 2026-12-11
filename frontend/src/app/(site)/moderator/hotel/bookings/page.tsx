@@ -85,10 +85,7 @@ export default async function ReservationsPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Bookings"
-        description="Paid stays at your hotel, by check-in date. Holds waiting for payment are not shown."
-      />
+      <PageHeader title="Bookings" />
 
       <form
         method="get"

@@ -112,10 +112,7 @@ export default async function RoomsPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Rooms"
-        description="Each room's nights at a glance. Open dates to make a room bookable; block nights you cannot sell."
-      />
+      <PageHeader title="Rooms" />
 
       <AddRoomForm hotelId={hotelId} />
 

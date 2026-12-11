@@ -40,10 +40,7 @@ export default async function NotificationsPage({
 
   return (
     <div>
-      <PageHeader
-        title="Notifications"
-        description="Updates about your bookings, refunds, flight changes and account."
-      />
+      <PageHeader title="Notifications" />
 
       {!data ? (
         <Alert variant="destructive">

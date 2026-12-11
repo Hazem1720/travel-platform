@@ -87,10 +87,7 @@ export default async function AirlineBookingsPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Bookings"
-        description="Choose a flight to see its seats, its paid bookings and the passenger list. Holds waiting for payment are not shown."
-      />
+      <PageHeader title="Bookings" />
 
       {!list.length ? (
         <EmptyState

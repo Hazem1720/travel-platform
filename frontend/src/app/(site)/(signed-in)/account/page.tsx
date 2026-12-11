@@ -47,7 +47,6 @@ export default async function ProfilePage() {
     <>
       <PageHeader
         title="Profile"
-        description="Your account details."
         // Same width as the cards below, so the button lines up with them.
         className="max-w-3xl"
         actions={

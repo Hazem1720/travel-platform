@@ -39,10 +39,7 @@ export default async function MyItinerariesPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="My trips"
-        description="Plan day by day with a budget in your currency. Share a trip by making it public."
-      />
+      <PageHeader title="My trips" />
 
       <details
         open={empty}

@@ -100,10 +100,7 @@ export default async function MyBookingsPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="My bookings"
-        description="Your flights and hotel stays. Open one for its details, payment, e-ticket or cancellation."
-      />
+      <PageHeader title="My bookings" />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Links, not ARIA tabs: each choice is its own URL, and the current

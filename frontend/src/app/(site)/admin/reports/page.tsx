@@ -122,10 +122,7 @@ export default async function ReportsPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Reports"
-        description="Content people reported, newest first. Hidden content stays visible to its author and admins only."
-      />
+      <PageHeader title="Reports" />
 
       <nav
         aria-label="Report status"

@@ -1968,3 +1968,14 @@ do whats left dont leave anything for any one suppose im the one who will submit
 How the output was used:
 Claude merged the handover PRs (#335-#340) into develop after CI passed on each, rebuilding AI_PROMPTS.txt each time and keeping both homepage sections where #335 and #336 met in DESIGN.md. It then compared the university's evaluation pack (Seed List sheet, 81 rows) with eval:check: every seeded row is checked, and the rest are prepared another way. Two gaps were fixed. eval:start turned email off like the seed scripts, so the email bonuses (GEN-01-B, ACC-02, ACC-07) could not be shown during the evaluation; now only the seed scripts turn it off. The runbook now covers the rows that are not seeded (NEW-MOD, AL3/H3, EMPTY, FXF with FXRATES_URL, REN1-REN3, BUILD, BON-MAIL, BON-CHG with FB1/FB3 to F8/F11, BON-AN by booking creation date) and the SMTP test inbox. Backend build and eslint clean.
 ================================================
+================================================
+Date: 2026-12-12
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+firstly i want to remove small texts like this "What travellers saw, ate and would do again, newest first." these are for me why are they visible
+Yes, remove A and B
+How the output was used:
+Claude listed every short explanatory line on the site in four groups. Memo chose to remove two: the six homepage section subtitles (including the caption under the planner illustration and the line in the closing call to action) and the page-title subtitles on 14 pages that only described the page (account, notifications, bookings, my itineraries, my stories, travel stories, shared trips, the four admin pages and three moderator pages). Lines that tell people something they need stay: local times on flights, per-night hotel prices, the passport and 10-minute hold note, empty states and errors. The homepage section headers lost their two-column grid, which only existed for the subtitle. Checked in the browser; type check, eslint, prettier, next build and the impeccable detector clean.
+================================================
