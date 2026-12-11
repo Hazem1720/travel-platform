@@ -26,6 +26,7 @@ whatever `backend/.env` says.
 | `STRIPE_SECRET_KEY` (`sk_test_...`) | bookings are paid with real Stripe test payments |
 | `STRIPE_WEBHOOK_SECRET` | the `whsec_...` printed by `stripe listen` (see below) |
 | `FXRATES_API_KEY` | the CFG row wants the key set; without it the keyless tier is used |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | a test inbox (Ethereal or Mailtrap) for the email bonuses (BON-MAIL). The seed scripts never send email; `eval:start` does when `SMTP_HOST` is set |
 
 `frontend/.env.local` needs `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (the
 `pk_test_...` pair of the secret key).
@@ -52,6 +53,22 @@ whatever `backend/.env` says.
 Right after a seed or reset, `eval:check` reports 70/74 rows ready. The
 4 missing rows (U4, S1, HOLD-F5, FX1) are the `eval:slot` rows; they pass
 once `eval:slot` has run.
+
+## Rows that are not seeded
+
+The Seed List is the university's evaluation pack (sheet "Seed List"). `eval:check` covers every seeded row. These rows are prepared another way:
+
+| Row | How |
+|---|---|
+| NEW-MOD, ACC-S01 | Unused emails and a temporary password: `handout.md`, "Live-scenario inputs". |
+| AL3 / H3 | Names, code or address, and files (`airline-logo.png`, `valid.jpg`): `handout.md`, "Live-scenario inputs". |
+| EMPTY | CAI to HND on D+5: tell the TA. |
+| FXF | Set `FXRATES_URL=http://127.0.0.1:9/latest` in `backend/.env` and restart `eval:start`. The API call fails without showing the key, and the cached rates are used and marked with their date. Empty it again and restart afterwards. |
+| REN1-REN3 | Rendering per page: the table in `frontend/README.md` ("Rendering strategy"); each page says its strategy in a comment at the top. In the `next build` output, `●` is ISR/SSG, `ƒ` dynamic and `○` static. |
+| BUILD | The saved `next build` output (see the checklist). |
+| BON-MAIL | `SMTP_*` in `backend/.env` pointing at an Ethereal or Mailtrap inbox, with the inbox open. |
+| BON-CHG | FB1 or FB3 (CAI → DXB on F4) can move to F8 or F11: same route, same cabin. |
+| BON-AN | The seeded bookings give AL1 and H1 data. Analytics counts bookings by when they were made, so pick a period that includes the day you ran `eval:reset`. |
 
 ## Output (never commit it)
 
