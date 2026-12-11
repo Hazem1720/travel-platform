@@ -27,3 +27,6 @@ Thumbs.db
 
 # Claude Code settings for one developer (e.g. the Impeccable design hook)
 .claude/settings.local.json
+
+# Final evaluation: handout with every password, ids and test files (npm run eval:seed)
+evaluation/output/
