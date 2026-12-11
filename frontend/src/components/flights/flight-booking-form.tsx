@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { Loader2, Lock, Minus, Plus } from "lucide-react";
+import { Calculator, Loader2, Lock, Minus, Plus } from "lucide-react";
 import { toast } from "sonner";
 
 import { FormField } from "@/components/common/form-field";
@@ -153,6 +153,13 @@ export function FlightBookingForm({
   const errorBox = useRef<HTMLDivElement>(null);
   const focusErrors = () =>
     requestAnimationFrame(() => errorBox.current?.focus());
+
+  // F13: the summary follows the passenger types as they are changed.
+  const current = {
+    adults: passengers.filter((p) => p.type === "adult").length,
+    children: passengers.filter((p) => p.type === "child").length,
+    infants: passengers.filter((p) => p.type === "infant").length,
+  };
 
   const flights = inbound ? [outbound, inbound] : [outbound];
   const cabins = flights.map((f) => f.cabins.find((c) => c.category === cabin));
@@ -445,15 +452,26 @@ export function FlightBookingForm({
           );
         })}
 
-        <Button
-          type="submit"
-          size="lg"
-          variant="secondary"
-          disabled={!!pending}
-        >
-          {pending === "quote" && <Loader2 className="animate-spin" />}
-          {quote ? "Update the price" : "Review the price"}
-        </Button>
+        {/* F12: one clear next step at a time. Any edit clears the price,
+            so "Review the price" (a solid primary button) only shows while
+            there is no price; once there is one, the next step is to hold. */}
+        {quote ? (
+          // F11: on phones the summary is below the form, so the total and
+          // the Hold button come here, right where the traveller is.
+          <div className="grid gap-3 rounded-[20px] border-2 border-accent bg-card p-4 lg:hidden">
+            <Row label="Total" value={money(quote.price.total)} strong />
+            <HoldButton pending={pending} onHold={onHold} />
+          </div>
+        ) : (
+          <Button type="submit" size="lg" disabled={!!pending}>
+            {pending === "quote" ? (
+              <Loader2 className="animate-spin" />
+            ) : (
+              <Calculator />
+            )}
+            Review the price
+          </Button>
+        )}
       </form>
 
       <aside className="lg:sticky lg:top-24">
@@ -470,7 +488,7 @@ export function FlightBookingForm({
               {flights[flights.length - 1].to.code}
             </p>
             <p className="text-sm font-semibold opacity-80">
-              {cabin} · {passengerSummary(counts)}
+              {cabin} · {passengerSummary(current)}
             </p>
           </div>
           <CardContent className="grid gap-4">
@@ -499,20 +517,11 @@ export function FlightBookingForm({
                 />
                 <Separator />
                 <Row label="Total" value={money(quote.price.total)} strong />
-                <Button
-                  size="lg"
-                  variant="accent"
-                  className="mt-2"
-                  onClick={onHold}
-                  disabled={!!pending}
-                >
-                  {pending === "hold" ? (
-                    <Loader2 className="animate-spin" />
-                  ) : (
-                    <Lock />
-                  )}
-                  Hold seats and continue
-                </Button>
+                <HoldButton
+                  pending={pending}
+                  onHold={onHold}
+                  className="mt-2 hidden lg:inline-flex"
+                />
                 <p className="text-xs text-muted-foreground">
                   The seats are held for 10 minutes at this price while you
                   accept the policies and pay.
@@ -528,6 +537,29 @@ export function FlightBookingForm({
         </Card>
       </aside>
     </div>
+  );
+}
+
+function HoldButton({
+  pending,
+  onHold,
+  className,
+}: {
+  pending: "quote" | "hold" | null;
+  onHold: () => void;
+  className?: string;
+}) {
+  return (
+    <Button
+      size="lg"
+      variant="accent"
+      className={className}
+      onClick={onHold}
+      disabled={!!pending}
+    >
+      {pending === "hold" ? <Loader2 className="animate-spin" /> : <Lock />}
+      Hold seats and continue
+    </Button>
   );
 }
 

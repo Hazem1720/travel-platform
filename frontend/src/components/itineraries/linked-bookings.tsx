@@ -109,7 +109,7 @@ export function LinkedBookings({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="size-8"
+                  className="size-11 sm:size-8"
                   aria-label={`Unlink ${l.label}`}
                   disabled={pending}
                   onClick={() =>
@@ -129,10 +129,7 @@ export function LinkedBookings({
           })}
         </ul>
       ) : (
-        <p
-          id="links-blocked"
-          className="mt-2 text-sm text-muted-foreground"
-        >
+        <p id="links-blocked" className="mt-2 text-sm text-muted-foreground">
           {!days.length
             ? "Add a day to the trip first, then link a paid flight or stay to it."
             : linkable.length

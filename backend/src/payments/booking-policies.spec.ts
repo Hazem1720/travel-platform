@@ -22,6 +22,7 @@ import {
   BOOKING_NOT_FOUND,
   HOLD_EXPIRED,
   NOT_PENDING_PAYMENT,
+  PAYMENT_IN_PROGRESS,
   POLICIES_NOT_ACCEPTED,
   PaymentsService,
 } from './payments.service';
@@ -210,6 +211,60 @@ describe('Booking policies before payment (PAY-02)', () => {
     expect(await failed({ accepted: false })).toEqual(['accepted']);
     expect(await failed({ accepted: 'yes' })).toEqual(['accepted']);
     expect(await failed({})).toEqual(['accepted']);
+  });
+
+  describe('releasing a hold early (F35)', () => {
+    // releaseInventory is tested with Stripe in payments.service.spec.ts;
+    // here it stands in for its outcome on the booking.
+    function released(outcome: BookingStatus | null) {
+      const t = setup();
+      const release = jest
+        .spyOn(t.payments, 'releaseInventory')
+        .mockImplementation(async () => {
+          if (outcome) t.state.status = outcome;
+        });
+      return { ...t, release };
+    }
+
+    it('own PendingPayment booking: released through releaseInventory', async () => {
+      const { payments, release } = released(BookingStatus.EXPIRED);
+      expect(
+        await payments.releaseHold(PaymentBookingType.HOTEL, ID, OWNER),
+      ).toEqual({ type: 'hotel', bookingId: ID, status: 'Expired' });
+      expect(release).toHaveBeenCalledWith(PaymentBookingType.HOTEL, ID);
+    });
+
+    it('a payment that already went through: answers Confirmed', async () => {
+      const { payments } = released(BookingStatus.CONFIRMED);
+      expect(
+        (await payments.releaseHold(PaymentBookingType.HOTEL, ID, OWNER))
+          .status,
+      ).toBe('Confirmed');
+    });
+
+    it('still PendingPayment afterwards (Stripe busy): 409', async () => {
+      const { payments } = released(null);
+      await expect(
+        payments.releaseHold(PaymentBookingType.HOTEL, ID, OWNER),
+      ).rejects.toThrow(new ConflictException(PAYMENT_IN_PROGRESS));
+    });
+
+    it("another user's booking: 404, and nothing is released", async () => {
+      const { payments, release } = released(BookingStatus.EXPIRED);
+      await expect(
+        payments.releaseHold(PaymentBookingType.HOTEL, ID, STRANGER),
+      ).rejects.toThrow(new NotFoundException(BOOKING_NOT_FOUND));
+      expect(release).not.toHaveBeenCalled();
+    });
+
+    it('a booking that is not PendingPayment: 409, and nothing is released', async () => {
+      const t = setup({ status: BookingStatus.CONFIRMED });
+      const release = jest.spyOn(t.payments, 'releaseInventory');
+      await expect(
+        t.payments.releaseHold(PaymentBookingType.HOTEL, ID, OWNER),
+      ).rejects.toThrow(new ConflictException(NOT_PENDING_PAYMENT));
+      expect(release).not.toHaveBeenCalled();
+    });
   });
 
   it('the routes are for registered users', () => {

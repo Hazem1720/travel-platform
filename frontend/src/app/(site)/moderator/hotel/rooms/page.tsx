@@ -6,6 +6,7 @@ import { FormField } from "@/components/common/form-field";
 import { NativeSelect } from "@/components/common/native-select";
 import { PageHeader } from "@/components/common/page-header";
 import { Pagination } from "@/components/common/pagination";
+import { NightStrip } from "@/components/moderator/night-strip";
 import { AddRoomForm, RoomActions } from "@/components/moderator/room-actions";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -95,7 +96,6 @@ export default async function RoomsPage({
   );
   const apiError = response.ok ? null : new ApiError(response.status, error);
   const rooms = data?.data ?? [];
-  const dates = rooms[0]?.nights.map((n) => n.date) ?? [];
 
   return (
     <div className="space-y-6">
@@ -176,43 +176,21 @@ export default async function RoomsPage({
               {!room.isActive && <Badge variant="secondary">Deactivated</Badge>}
             </div>
 
-            {/* The nights: the only part that scrolls sideways on a phone. */}
-            {/* relative: the sr-only text inside is absolutely positioned;
-                without it, it escapes the scroller and widens the page on
-                phones, which then zoom out (GEN-15). */}
-            <div className="relative -mx-1 overflow-x-auto px-1 pb-1">
-              <ol
-                className="grid w-max grid-flow-col gap-1"
-                aria-label={`Room ${room.name}, ${nights} nights from ${from}`}
-              >
-                {(room.nights as Night[]).map((n) => {
-                  const k = kind(n);
-                  const s = STATUS[k];
-                  const day = n.date.slice(8, 10);
-                  return (
-                    <li
-                      key={n.date}
-                      className="grid justify-items-center gap-1"
-                    >
-                      <span className="font-mono text-[11px] font-semibold text-muted-foreground tabular-nums">
-                        {weekday(n.date)}
-                        <br />
-                        {day}
-                      </span>
-                      <span
-                        title={`${n.date}: ${s.label}${n.reference ? ` (${n.reference})` : ""}`}
-                        className={cn("block h-9 w-7 rounded-md", s.cell)}
-                      >
-                        <span className="sr-only">
-                          {n.date}: {s.label}
-                          {n.reference ? `, reservation ${n.reference}` : ""}
-                        </span>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
+            <NightStrip
+              roomName={room.name}
+              from={from}
+              nights={(room.nights as Night[]).map((n) => {
+                const st = STATUS[kind(n)];
+                return {
+                  date: n.date,
+                  weekday: weekday(n.date),
+                  day: n.date.slice(8, 10),
+                  label: st.label,
+                  cell: st.cell,
+                  reference: n.reference ?? null,
+                };
+              })}
+            />
 
             <RoomActions
               hotelId={hotelId}
@@ -235,11 +213,6 @@ export default async function RoomsPage({
             })}`
           }
         />
-      )}
-      {dates.length > 0 && (
-        <p className="text-sm text-muted-foreground">
-          Hover a night for its date and reservation reference.
-        </p>
       )}
     </div>
   );

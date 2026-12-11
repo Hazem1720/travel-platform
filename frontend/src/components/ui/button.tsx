@@ -22,10 +22,12 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-10 px-4 py-2 has-[>svg]:px-3.5",
-        sm: "h-8 gap-1.5 rounded-lg px-3 has-[>svg]:px-2.5",
+        // F24: 44px tall on phones (the usual smallest comfortable tap
+        // target), the compact sizes from the sm breakpoint up.
+        default: "h-11 px-4 py-2 has-[>svg]:px-3.5 sm:h-10",
+        sm: "h-11 gap-1.5 rounded-lg px-3 has-[>svg]:px-2.5 sm:h-8",
         lg: "h-12 rounded-xl px-6 text-base has-[>svg]:px-5",
-        icon: "size-10",
+        icon: "size-11 sm:size-10",
       },
     },
     defaultVariants: {

@@ -48,6 +48,8 @@ export const PAYMENT_NOT_FOUND = 'Payment not found';
 export const ALREADY_PAID = 'This payment has already succeeded';
 export const HOLD_EXPIRED = 'The hold has expired; please book again';
 export const NOT_PENDING_PAYMENT = 'This booking is not waiting for payment';
+export const PAYMENT_IN_PROGRESS =
+  'Your payment is still being processed, so the hold cannot be released';
 export const POLICIES_NOT_ACCEPTED =
   'Accept the cancellation and booking policies before paying';
 
@@ -190,6 +192,29 @@ export class PaymentsService {
     );
     if (!saved) throw new ConflictException(HOLD_EXPIRED);
     return done(at);
+  }
+
+  // F35 (GEN-15): the traveller gives up a hold before its 10 minutes end,
+  // so the seats or rooms go back at once. Same path as the hold-expiry job
+  // (releaseInventory): an open Stripe payment is cancelled first, and a
+  // payment that already went through confirms the booking instead of
+  // releasing it. Own PendingPayment booking only.
+  async releaseHold(
+    type: PaymentBookingType,
+    bookingId: string,
+    userId: string,
+  ): Promise<{ type: PaymentBookingType; bookingId: string; status: string }> {
+    const before = await this.ownPolicies(type, bookingId, userId);
+    if (before.status !== BookingStatus.PENDING_PAYMENT) {
+      throw new ConflictException(NOT_PENDING_PAYMENT);
+    }
+    await this.releaseInventory(type, before.bookingId);
+    const after = await this.ownPolicies(type, bookingId, userId);
+    if (after.status === BookingStatus.PENDING_PAYMENT) {
+      // Stripe could not be reached, or the payment is still processing.
+      throw new ConflictException(PAYMENT_IN_PROGRESS);
+    }
+    return { type, bookingId: after.bookingId, status: after.status };
   }
 
   private async ownPolicies(

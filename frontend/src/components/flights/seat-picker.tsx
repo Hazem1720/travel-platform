@@ -136,15 +136,43 @@ export function SeatPicker({ bookingId }: { bookingId: string }) {
                 </NativeSelect>
               </div>
 
-              <div className="max-h-96 overflow-auto rounded-xl border border-dashed p-3">
-                <div className="mx-auto grid w-fit gap-1.5">
+              <div className="max-h-[28rem] overflow-auto rounded-xl border border-dashed p-3">
+                {/* F38: which way is the front, and which seats are window or aisle. */}
+                <p className="mb-2 text-center font-mono text-[11px] font-semibold tracking-widest text-muted-foreground uppercase">
+                  ▲ Front of the plane
+                </p>
+                <div className="mx-auto grid w-fit gap-1 sm:gap-1.5">
+                  <div
+                    aria-hidden
+                    className="sticky top-0 z-10 flex items-end gap-1 bg-card pb-1 sm:gap-1.5"
+                  >
+                    <span className="w-5 sm:w-6" />
+                    {map.letters.map((letter, i) => (
+                      <span
+                        key={letter}
+                        className={cn(
+                          "grid w-9 justify-items-center text-[11px] leading-tight text-muted-foreground sm:w-10",
+                          i === half && "ml-3 sm:ml-4",
+                        )}
+                      >
+                        <span className="font-mono font-bold text-foreground">
+                          {letter}
+                        </span>
+                        {seatSide(i, map.letters.length) ?? "\u00a0"}
+                      </span>
+                    ))}
+                  </div>
                   {[...rows.entries()].map(([row, seats]) => (
-                    <div key={row} className="flex items-center gap-1.5">
-                      <span className="w-6 text-right text-xs text-muted-foreground tabular-nums">
+                    <div
+                      key={row}
+                      className="flex items-center gap-1 sm:gap-1.5"
+                    >
+                      <span className="w-5 text-right text-xs text-muted-foreground tabular-nums sm:w-6">
                         {row}
                       </span>
                       {seats.map((s, i) => {
                         const mine = s.passengerIndex !== null;
+                        const side = seatSide(i, seats.length);
                         const busy = saving === `${map.segment}-${s.seat}`;
                         return (
                           <button
@@ -157,12 +185,12 @@ export function SeatPicker({ bookingId }: { bookingId: string }) {
                                   ? `${s.seat}: taken`
                                   : `${s.seat}: free`
                             }
-                            aria-label={`Seat ${s.seat}${s.taken ? ", taken" : ""}${mine ? ", yours" : ""}`}
+                            aria-label={`Seat ${s.seat}${side ? `, ${side.toLowerCase()}` : ""}${s.taken ? ", taken" : ""}${mine ? ", yours" : ""}`}
                             disabled={(s.taken && !mine) || !!saving}
                             onClick={() => choose(map, s.seat)}
                             className={cn(
-                              "grid size-8 place-items-center rounded-md border text-[10px] font-medium transition-colors",
-                              i === half && "ml-4",
+                              "grid size-9 place-items-center rounded-md border text-xs font-medium transition-colors sm:size-10",
+                              i === half && "ml-3 sm:ml-4",
                               mine
                                 ? "border-primary bg-primary text-primary-foreground"
                                 : s.taken
@@ -195,10 +223,18 @@ export function SeatPicker({ bookingId }: { bookingId: string }) {
   );
 }
 
+/** "Window" for the outer seats, "Aisle" for the two beside the aisle. */
+function seatSide(i: number, count: number): "Window" | "Aisle" | null {
+  if (i === 0 || i === count - 1) return "Window";
+  const half = Math.ceil(count / 2);
+  if (i === half - 1 || i === half) return "Aisle";
+  return null;
+}
+
 function Legend({ className, label }: { className?: string; label: string }) {
   return (
     <span className="inline-flex items-center gap-1.5">
-      <span className={cn("size-3 rounded-sm border", className)} />
+      <span className={cn("size-3.5 rounded-sm border", className)} />
       {label}
     </span>
   );

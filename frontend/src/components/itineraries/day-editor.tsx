@@ -312,7 +312,7 @@ export function DayEditor({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="size-8 text-destructive"
+                  className="size-11 text-destructive sm:size-8"
                   aria-label={`Delete ${CATEGORY_LABELS[b.category]} entry`}
                   disabled={pending}
                   onClick={() =>

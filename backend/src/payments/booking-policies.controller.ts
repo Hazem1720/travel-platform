@@ -26,6 +26,7 @@ import { AuthUser } from '../common/types/auth-user.type';
 import {
   AcceptPoliciesDto,
   BookingPoliciesDto,
+  HoldReleasedDto,
   PoliciesAcceptedDto,
 } from './dto/booking-policies.dto';
 import { PaymentBookingType } from './payment-handler';
@@ -33,6 +34,7 @@ import {
   BOOKING_NOT_FOUND,
   HOLD_EXPIRED,
   NOT_PENDING_PAYMENT,
+  PAYMENT_IN_PROGRESS,
   PaymentsService,
 } from './payments.service';
 
@@ -140,5 +142,42 @@ export class BookingPoliciesController {
       });
     }
     return this.payments.acceptPolicies(type, id, user.id);
+  }
+
+  @Post(':type/:id/release')
+  @HttpCode(200)
+  @ApiParam(TYPE_PARAM)
+  @ApiParam(ID_PARAM)
+  @ApiOperation({
+    summary: 'Release your hold before it ends (FLT-22, HTL-18)',
+    description:
+      'Gives up your PendingPayment booking now instead of waiting for the ' +
+      '10 minutes to end: it becomes Expired and its seats or rooms go back ' +
+      'at once. An open card payment is cancelled at Stripe first; if it ' +
+      'already went through, the booking is confirmed instead (status ' +
+      'Confirmed in the answer).',
+  })
+  @ApiOkResponse({ type: HoldReleasedDto })
+  @ApiErrors(
+    {
+      status: 400,
+      message: 'Validation failed (enum string is expected)',
+      description: 'type is not flight or hotel',
+    },
+    UNAUTHENTICATED,
+    NOT_A_USER,
+    NOT_FOUND,
+    {
+      status: 409,
+      message: NOT_PENDING_PAYMENT,
+      description: `The booking is no longer waiting for payment, or "${PAYMENT_IN_PROGRESS}"`,
+    },
+  )
+  release(
+    @CurrentUser() user: AuthUser,
+    @Param('type', typePipe) type: PaymentBookingType,
+    @Param('id') id: string,
+  ) {
+    return this.payments.releaseHold(type, id, user.id);
   }
 }
