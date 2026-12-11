@@ -49,7 +49,7 @@ export function UserMenu() {
   if (!user) {
     return (
       <div className="flex items-center gap-2">
-        <Button variant="ghost" asChild>
+        <Button variant="plain" asChild>
           <Link href="/login">Log in</Link>
         </Button>
         <Button asChild>
