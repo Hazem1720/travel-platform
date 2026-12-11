@@ -64,7 +64,9 @@ const LABEL: Record<TargetType, string> = {
 
 /** Where the reported thing lives on the site, to open it in context. */
 function linkFor(type: TargetType, c: Content): string | null {
-  if (type === "post") return `/blog/${c._id}`;
+  // GEN-10: a hidden story is only readable through its private view.
+  if (type === "post")
+    return c.hidden ? `/blog/${c._id}/private` : `/blog/${c._id}`;
   if (type === "itinerary") return `/itineraries/${c._id}`;
   if (type === "comment" && c.postId) return `/blog/${c.postId}`;
   if (type === "review" && c.hotelId) return `/hotels/${c.hotelId}`;
