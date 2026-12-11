@@ -89,7 +89,13 @@ export function Comments({
           body: { body: draft.trim() },
         }),
       );
-      setList((now) => [...now, created as unknown as Comment]);
+      // POST answers with the stored comment (authorId, no author object),
+      // unlike the list; the author is the logged-in user.
+      const mine = {
+        ...(created as unknown as Comment),
+        author: { id: user?.id ?? "", name: user?.name ?? "" },
+      } as Comment;
+      setList((now) => [...now, mine]);
       setTotal((t) => t + 1);
       setDraft("");
     } catch (err) {
