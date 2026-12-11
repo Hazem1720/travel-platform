@@ -151,10 +151,7 @@ export default async function HotelBookingPage({
           )}
 
           <section aria-labelledby="rooms-title" className="grid gap-3">
-            <h2
-              id="rooms-title"
-              className="text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold"
-            >
+            <h2 id="rooms-title" className="text-section font-bold">
               Rooms and guests
             </h2>
             <ul className="grid gap-3">
@@ -300,7 +297,7 @@ function StayPass({ booking }: { booking: Booking }) {
           <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-75">
             Reference
           </p>
-          <p className="font-heading text-[1.7rem] leading-tight font-extrabold break-all">
+          <p className="font-heading text-[1.7rem] leading-tight font-bold break-all">
             {booking.reference ?? "Not yet"}
           </p>
           {!booking.reference && (

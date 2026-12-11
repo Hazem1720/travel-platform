@@ -98,8 +98,8 @@ export function HotelPhoto({
     >
       <span
         className={cn(
-          "font-heading leading-none font-extrabold",
-          size === "lg" ? "text-[clamp(3rem,7vw,5rem)]" : "text-[2.6rem]",
+          "font-heading leading-none font-bold",
+          size === "lg" ? "text-[clamp(2.4rem,5vw,3.6rem)]" : "text-[2.1rem]",
         )}
       >
         {place?.code ?? cityId.slice(0, 3).toUpperCase()}

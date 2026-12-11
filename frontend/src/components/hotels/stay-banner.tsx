@@ -21,7 +21,7 @@ export function StayBanner({
     <details className="group">
       <summary className="block cursor-pointer list-none overflow-hidden rounded-[22px] bg-chrome text-chrome-foreground outline-none focus-visible:ring-4 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
         <div className="flex flex-wrap items-end gap-x-6 gap-y-3 px-6 pt-6 pb-7 sm:px-8">
-          <h2 className="flex items-center gap-4 text-[clamp(2.2rem,5vw,3.6rem)] leading-none font-extrabold">
+          <h2 className="flex items-center gap-4 text-banner leading-none font-bold">
             <BedDouble
               className="size-[0.7em] shrink-0 text-accent"
               aria-hidden

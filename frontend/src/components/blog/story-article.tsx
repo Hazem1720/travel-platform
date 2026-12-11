@@ -44,7 +44,7 @@ export function StoryArticle({ post }: { post: Post & { hidden?: boolean } }) {
             ))}
           </ul>
         )}
-        <h1 className="text-[clamp(1.8rem,4vw,3.2rem)] leading-[1.05] font-extrabold text-balance">
+        <h1 className="text-headline leading-[1.05] font-bold text-balance">
           {post.title}
         </h1>
         <div className="flex items-center gap-3 border-y border-dashed py-3">

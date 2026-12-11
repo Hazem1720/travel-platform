@@ -39,7 +39,7 @@ export function EmptyState({
       <span className="grid size-12 place-items-center rounded-full bg-secondary text-secondary-foreground">
         <Icon className="size-5" aria-hidden />
       </span>
-      {/* A card title, not a display line: Switzer, not Panchang (DESIGN.md, The Wide Face Rule). */}
+      {/* A card title, not a display line: Switzer, not the display face (DESIGN.md, The Display Face Rule). */}
       <h2 className="font-sans text-xl leading-snug font-bold tracking-normal text-balance">
         {title}
       </h2>

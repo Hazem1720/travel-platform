@@ -1829,3 +1829,33 @@ not now i need u to test first on everything / Yes, fix all three
 How the output was used:
 During the full release test an admin hid a TEST story, and its author (and the admin) then got "Page not found" on the story page, although GEN-10 says hidden content stays visible to its author and admins and the backend does return it to them. The story page is cached for 5 minutes and always loads as a guest, so drafts showed the same 404 (BLG-03). Reading the login there would break the caching, so Claude moved the story's markup into components/blog/story-article.tsx, kept /blog/[id] cached for published stories, and added /blog/[id]/private, rendered per request with the visitor's login (noindex), which shows "Hidden by a moderator, only you and admins can see it" or "Draft, only you can see it". My stories' View and the admin reports' "Open in context" use it for hidden stories and drafts. Checked in the running app with TEST accounts (deleted afterwards): the admin hid a reported TEST story from the Reports page and History links to the private view; the author sees the hidden story and a draft there; another traveller gets Page not found for both; a guest is sent to log in and back; a published story renders as before. Frontend typecheck, eslint and the Impeccable detector are clean.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+i want to redesign something i dont like that the text is almost all white and i dont like the contrasts and here the AE and other texts seem to be the same so use all 8 skills and our design to redesign list the skills first / yes whole site and use skills
+How the output was used:
+Claude measured the shared trip page in dark mode: the trip code "AE" was bigger than the title (32px vs 29px, same font, weight and colour), grey text sat at 7-9:1 so it barely differed from white, and the header, cards and day strips were only 1.15-1.38:1 apart. Following DESIGN.md and the impeccable and unslop skills (animate and review-animations confirmed nothing should move), it dimmed the dark-mode grey tokens for the whole site (muted-foreground 0.76 to 0.68, chrome-muted 0.78 to 0.70, still 5:1 or more on every night surface), made the trip title the one big line with the code as a small mustard tag beside the author, days and date, coloured the day codes mustard, gave the day cards a hairline edge at night, and split text levels in the day footer. Checked in both themes at 1440px and 375px (contrast measured in the page, no sideways scroll, the date no longer breaks on phones) and on the hotels, blog and flights pages. DESIGN.md and .impeccable/design.json record the new values and the trip header and day ticket patterns. Typecheck clean; the Impeccable detector found 0 problems.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+i dont like it tbh the yellow addition is good but i dont like the font is too big redisgn everything nowww
+How the output was used:
+Kept the mustard additions and brought the Panchang display type down across the whole site with the impeccable typeset guidance. The heading sizes were 19 different one-off clamp() values in 23 files; Claude replaced them with seven named role sizes in globals.css (text-display, text-headline, text-section, text-banner, text-closing, text-code, text-code-sm), about 25 to 30 percent smaller (a page title now tops out near 34px instead of 46-51px, section headings near 22px instead of 32px), and shrank the fixed luggage-tag, day and stat codes one step. It also raised the hotel "Choose a city" hint from 2.1:1 to readable contrast (a detector finding that predated the change). Checked 11 pages at 375px (no sideways scroll, codes not clipped) and the trip, home and hotels pages at 1440px in both themes; typecheck and eslint clean; the detector's only other finding is the decorative, screen-reader-hidden code marquee on the home page. DESIGN.md records the role sizes and a new Modest Wide Face Rule.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+i still dont like this font and its shadow andhow its cenetered and its color can u fucking use all skills and do it better
+How the output was used:
+Following the impeccable typeset and new-work guidance (a display-face swap that keeps the Wayfare world), Claude rendered the live trip page in three candidate faces (Switzer Bold, Fraunces, Archivo Expanded) next to the current Panchang and sent the four screenshots; the student picked Fraunces. Claude replaced Panchang with Fraunces (next/font/google, SOFT axis at 100, weight 700) for every heading, airport code, tag and the wordmark, turned the 71 font-extrabold uses into font-bold, removed the unused Panchang files, and rewrote DESIGN.md and .impeccable/design.json (The Display Face Rule). The shadow and centring could not be traced to any heading in the code and the student was unsure what they meant, so those were left unchanged. Field placeholders were raised to full muted-foreground (the blog search hint was 3.4:1). Checked 11 pages at 375px (no sideways scroll, no clipped codes) and the trip and home pages at 1440px in both themes; typecheck and eslint clean; the detector's only finding is the decorative, screen-reader-hidden code marquee that predates this change.
+================================================

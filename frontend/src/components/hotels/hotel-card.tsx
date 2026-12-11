@@ -91,7 +91,7 @@ export function HotelCard({
             <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
               Rooms from
             </p>
-            <p className="font-heading text-[1.9rem] leading-none font-extrabold tabular-nums">
+            <p className="font-heading text-[1.9rem] leading-none font-bold tabular-nums">
               {formatCents(hotel.fromPricePerNight)}
             </p>
             <p className="mt-1 text-sm text-muted-foreground">

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Azeret_Mono } from "next/font/google";
+import { Azeret_Mono, Fraunces } from "next/font/google";
 import localFont from "next/font/local";
 
 import { Providers } from "@/components/providers/providers";
@@ -7,17 +7,16 @@ import { SITE } from "@/lib/site";
 
 import "./globals.css";
 
-// Jet Set type: Panchang (wide, 1970s display) for headlines, Switzer for
-// everything read and operated, Azeret Mono for codes, times and labels.
-// Panchang and Switzer are self-hosted (src/app/fonts, ITF Free Font License).
-const heading = localFont({
+// Type: Fraunces (a soft 1970s serif, set with its SOFT axis at full) for
+// headlines and codes, Switzer for everything read and operated, Azeret
+// Mono for times, money and labels. Switzer is self-hosted (src/app/fonts,
+// ITF Free Font License); Fraunces and Azeret Mono come from Google Fonts
+// through next/font, which self-hosts them at build time (OFL).
+const heading = Fraunces({
   variable: "--font-heading",
+  subsets: ["latin"],
+  axes: ["SOFT", "opsz"],
   display: "swap",
-  src: [
-    { path: "./fonts/Panchang-Semibold.woff2", weight: "600" },
-    { path: "./fonts/Panchang-Bold.woff2", weight: "700" },
-    { path: "./fonts/Panchang-Extrabold.woff2", weight: "800" },
-  ],
 });
 const sans = localFont({
   variable: "--font-sans",

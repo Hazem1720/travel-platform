@@ -171,10 +171,7 @@ export default async function AdminDashboardPage({
 
       <section aria-labelledby="money-title" className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2
-            id="money-title"
-            className="text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold"
-          >
+          <h2 id="money-title" className="text-section font-bold">
             Bookings and revenue
           </h2>
           <form method="get" className="flex flex-wrap items-end gap-3">
@@ -211,7 +208,7 @@ export default async function AdminDashboardPage({
                   Revenue · {stayDate(stats.from)} to {stayDate(stats.to)}
                 </p>
                 {/* F22: sized to the card, so a large total never reaches its edge. */}
-                <p className="mt-1 font-heading text-[clamp(1.25rem,13cqi,2rem)] leading-tight font-extrabold break-all tabular-nums">
+                <p className="mt-1 font-heading text-[clamp(1.25rem,13cqi,2rem)] leading-tight font-bold break-all tabular-nums">
                   {formatCents(stats.totals.revenue)}
                 </p>
               </div>
