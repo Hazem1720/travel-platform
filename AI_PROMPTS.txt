@@ -1901,3 +1901,13 @@ How the output was used:
 Claude made the frontend's platform currency a setting: lib/money.ts reads NEXT_PUBLIC_PLATFORM_CURRENCY (USD unless set, documented in frontend/.env.example), so formatCents shows "EGP 1,234.50" when the backend runs with PLATFORM_CURRENCY=EGP. Field labels that said "($)" (flight and hotel price filters, moderator cabin, extra-bag and room prices) now show the currency's symbol, and the sentences "Prices are in US dollars" (hotel results, room picker, terms, profile hint) name the configured currency. The room-picking illustration formats through formatCents. Amounts stay integers in the smallest unit, so moderators still type 900 for 900.00. Typecheck and eslint clean; checked "$1,234.50" for USD and "EGP 1,234.50" for EGP.
 Running the evaluation seed with PLATFORM_CURRENCY=EGP then showed a real backend bug: flight prices were hard-coded to 'USD' (flight-bookings/flight-booking.rules.ts priceBooking), so every flight booking was refused at payment ("not in the platform currency"). Claude made priceBooking use platformCurrency(), changed the USD defaults of the flight booking and flight change schemas to the platform currency, and added a test that prices follow PLATFORM_CURRENCY. Backend: 1178 tests pass, eslint clean.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: ITN-18
+Prompt:
+(the final evaluation Seed List row FXF asks for "a prepared way to make the FX API call fail (e.g. env toggle / bad URL) without exposing the key") Yes, separate database
+How the output was used:
+Claude added an optional FXRATES_URL backend setting that replaces the FXRatesAPI address (validated as an http(s) URL at startup, documented in .env.example, unset normally). Pointing it at an address that does not answer makes the fetch fail, so the app falls back to the latest cached rates marked with their date, or answers 503 when none are cached; the key never changes or leaves the backend. Two new unit tests: the override address is called with the key, and a failing override falls back to cached rates as stale. Exchange-rate and config tests pass (20), eslint clean.
+================================================
