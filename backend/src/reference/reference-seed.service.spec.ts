@@ -49,14 +49,15 @@ describe('GEN-12: reference data seeded at setup', () => {
     const counts = await service.seed();
     expect(counts).toEqual({
       countries: 8,
-      cities: 8,
-      airports: 8,
+      // The official 8 plus Luxor / LXR (seed-data/additions).
+      cities: 9,
+      airports: 9,
       attractions: 8,
       currencies: SUPPORTED_CURRENCIES.length,
       removed: 0,
     });
     const ops = m.airports.bulkWrite.mock.calls[0][0];
-    expect(ops).toHaveLength(8);
+    expect(ops).toHaveLength(9);
     expect(ops[0].updateOne).toMatchObject({
       filter: { _id: expect.any(String) },
       upsert: true,

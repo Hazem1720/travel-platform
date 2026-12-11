@@ -1880,3 +1880,13 @@ i dont like it tbh and its not done in both dark adn white themes think of somet
 How the output was used:
 Claude replaced the split-flap departures board with destination postcards: one free Unsplash-License landmark photo per course city (downloaded at 900x1125 WebP into frontend/src/assets/destinations, photographers credited under the grid), each over a ticket stub in the normal theme tokens so it follows light and dark mode. Captions name what each photo really shows (Big Ben, the Empire State Building, the Eiffel Tower, Al Faisaliah Tower), because four photos are not the dataset's "sight". The photo carries the live local time and is tinted by the time of day there (deep teal at night, tangerine in the evening), so the grid shows where the sun is up. Motion from the animate, choreograph and review-animations skills: cards rise 16px and fade 60ms apart while photos settle from a 1.08 zoom, a fade only under reduced motion, hover gated to fine pointers. Checked at 1440px and 375px in both themes (no sideways scroll, all 8 photos load, screen-reader name per card); typecheck, eslint and the Impeccable detector (only the existing decorative marquee) are clean. DESIGN.md, PRODUCT.md and the Impeccable sidecar now allow these eight photos and describe the postcards.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-12
+Prompt:
+(the final evaluation Seed List needs flights CAI -> LXR, a Luxor hotel and Luxor itinerary days, but the official datasets have no Luxor) yes and add the luxor since they say that
+How the output was used:
+Claude kept backend/seed-data/*.csv an exact copy of the official Mock Data.xlsx and added Luxor in a separate backend/seed-data/additions/ folder (city luxor, EG; airport LXR, Luxor International Airport, Africa/Cairo) with a README giving the Seed List rows that need it. loadOfficialData() reads only the official files; loadReferenceData() appends the additions, and the same validation runs on the merged data. Tests check the official files still have 8 records each and that Luxor and LXR are appended after them; the reference-seed count test now expects 9 cities and 9 airports. The frontend's place lookup knows LXR (code, city, time zone) for bookings and trip pages without adding a homepage postcard. Backend: 1179 tests pass, eslint 0 problems; frontend typecheck and eslint clean. After a rebuild the server seeded the shared database (9 cities, 9 airports) and /api/airports returns LXR.
+================================================
