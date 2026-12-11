@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { SORTS, type FlightSearch } from "@/lib/flights/search";
 import { cn } from "@/lib/utils";
 import { FIELD_TILE } from "@/lib/field-styles";
+import { PLATFORM_CURRENCY_SYMBOL } from "@/lib/money";
 
 /**
  * FLT-15: price range (inclusive, in dollars) and sort. Keeps every other
@@ -86,7 +87,7 @@ export function FlightFilters({
             <input key={name} type="hidden" name={name} value={value} />
           ))}
         <FormField
-          label="Min price ($)"
+          label={`Min price (${PLATFORM_CURRENCY_SYMBOL})`}
           htmlFor="minPrice"
           errors={error ? [error] : undefined}
         >
@@ -103,7 +104,10 @@ export function FlightFilters({
             className={FIELD_TILE}
           />
         </FormField>
-        <FormField label="Max price ($)" htmlFor="maxPrice">
+        <FormField
+          label={`Max price (${PLATFORM_CURRENCY_SYMBOL})`}
+          htmlFor="maxPrice"
+        >
           <Input
             id="maxPrice"
             name="maxPrice"

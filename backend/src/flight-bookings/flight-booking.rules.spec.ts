@@ -214,6 +214,17 @@ describe('price (FLT-12, FLT-19, FLT-21)', () => {
     expect(price.currency).toBe('USD');
   });
 
+  it('prices in the platform currency when PLATFORM_CURRENCY is set (PAY-04)', () => {
+    const before = process.env.PLATFORM_CURRENCY;
+    process.env.PLATFORM_CURRENCY = 'EGP';
+    try {
+      expect(priceBooking([economy], [{ type: ADULT }]).currency).toBe('EGP');
+    } finally {
+      if (before === undefined) delete process.env.PLATFORM_CURRENCY;
+      else process.env.PLATFORM_CURRENCY = before;
+    }
+  });
+
   it('faresTotal agrees with priceBooking for the same passengers', () => {
     expect(faresTotal({ adults: 2, children: 0, infants: 1 }, 20000)).toBe(
       42000,

@@ -27,6 +27,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { api, unwrap } from "@/lib/api/client";
 import { FIELD_TILE_COMPACT } from "@/lib/field-styles";
+import { PLATFORM_CURRENCY_SYMBOL } from "@/lib/money";
 
 type Panel = "edit" | "open" | "block" | "unblock" | null;
 
@@ -230,7 +231,10 @@ export function RoomActions({
               className={`${FIELD_TILE_COMPACT} tabular-nums`}
             />
           </FormField>
-          <FormField label="Per night ($)" htmlFor={`price-${room.id}`}>
+          <FormField
+            label={`Per night (${PLATFORM_CURRENCY_SYMBOL})`}
+            htmlFor={`price-${room.id}`}
+          >
             <Input
               id={`price-${room.id}`}
               type="number"
@@ -411,7 +415,10 @@ export function AddRoomForm({ hotelId }: { hotelId: string }) {
               className={`${FIELD_TILE_COMPACT} tabular-nums`}
             />
           </FormField>
-          <FormField label="Per night ($)" htmlFor="r-price">
+          <FormField
+            label={`Per night (${PLATFORM_CURRENCY_SYMBOL})`}
+            htmlFor="r-price"
+          >
             <Input
               id="r-price"
               type="number"

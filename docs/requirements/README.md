@@ -19,3 +19,5 @@ These files are **not committed**: the repository is public, and course material
 | `requirements-tracker.csv` / `.xlsx` | Team tracker: each official requirement with its owner, milestone and status. The ID, Type, Module, Actors, Requirement, Dependencies and Complexity columns must match the official sheet exactly; only the team columns (Owner, Milestone, Status, links, notes) are ours. |
 
 `backend/seed-data/*.csv` must be an exact copy of the sheets in `Mock Data.xlsx`. `npm test` checks the record counts and identifiers.
+
+Records the final evaluation needs but the official datasets lack (Luxor and LXR, for the Seed List) live apart in `backend/seed-data/additions/`, with the reason for each; the seed merges them after the official rows.
