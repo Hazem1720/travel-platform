@@ -1880,3 +1880,13 @@ i dont like it tbh and its not done in both dark adn white themes think of somet
 How the output was used:
 Claude replaced the split-flap departures board with destination postcards: one free Unsplash-License landmark photo per course city (downloaded at 900x1125 WebP into frontend/src/assets/destinations, photographers credited under the grid), each over a ticket stub in the normal theme tokens so it follows light and dark mode. Captions name what each photo really shows (Big Ben, the Empire State Building, the Eiffel Tower, Al Faisaliah Tower), because four photos are not the dataset's "sight". The photo carries the live local time and is tinted by the time of day there (deep teal at night, tangerine in the evening), so the grid shows where the sun is up. Motion from the animate, choreograph and review-animations skills: cards rise 16px and fade 60ms apart while photos settle from a 1.08 zoom, a fade only under reduced motion, hover gated to fine pointers. Checked at 1440px and 375px in both themes (no sideways scroll, all 8 photos load, screen-reader name per card); typecheck, eslint and the Impeccable detector (only the existing decorative marquee) are clean. DESIGN.md, PRODUCT.md and the Impeccable sidecar now allow these eight photos and describe the postcards.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: ITN-18
+Prompt:
+(the final evaluation Seed List row FXF asks for "a prepared way to make the FX API call fail (e.g. env toggle / bad URL) without exposing the key") Yes, separate database
+How the output was used:
+Claude added an optional FXRATES_URL backend setting that replaces the FXRatesAPI address (validated as an http(s) URL at startup, documented in .env.example, unset normally). Pointing it at an address that does not answer makes the fetch fail, so the app falls back to the latest cached rates marked with their date, or answers 503 when none are cached; the key never changes or leaves the backend. Two new unit tests: the override address is called with the key, and a failing override falls back to cached rates as stale. Exchange-rate and config tests pass (20), eslint clean.
+================================================
