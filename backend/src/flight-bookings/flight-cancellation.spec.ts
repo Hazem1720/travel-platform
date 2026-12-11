@@ -140,7 +140,7 @@ describe('Cancel a flight (FLT-06)', () => {
       expect.arrayContaining([
         oneWay.userId,
         NotificationType.BOOKING_CANCELLED,
-        expect.stringContaining('MS777 CAI-CDG on 2026-12-05'),
+        expect.stringContaining('MS777 CAI → CDG on 2026-12-05'),
       ]),
     );
     expect(result).toMatchObject({

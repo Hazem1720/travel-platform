@@ -2,6 +2,7 @@
 // with examples only, so the generated types say `unknown`; these follow
 // backend/src/itineraries/public-itineraries.controller.ts.
 import { destinationByCity } from "@/lib/destinations";
+import { localDate } from "@/lib/flights/format";
 import { formatAmount } from "@/lib/money";
 
 /** Amounts per currency, as entered (ITN-18): { EGP: 400, USD: 30 }. */
@@ -106,12 +107,13 @@ export type PublicTrip = {
   updatedAt: string;
 };
 
-/** "CAI · DXB" from the trip's cities, in order, each once. */
-export function routeCodes(cityIds: string[]): string {
-  const codes = [...new Set(cityIds)].map(
-    (id) => destinationByCity(id)?.code ?? id.slice(0, 3).toUpperCase(),
-  );
-  return codes.slice(0, 4).join(" · ") + (codes.length > 4 ? " …" : "");
+/**
+ * "EG · AE": a trip's code, from the countries chosen when it was made
+ * (GEN-17, F42). The same on every card and header, before and after days
+ * are added; the cities are written out in the card's line.
+ */
+export function tripCode(countries: string[]): string {
+  return countries.slice(0, 4).join(" · ") + (countries.length > 4 ? " …" : "");
 }
 
 /** "Cairo" for a city id, falling back to the id itself. */
@@ -130,14 +132,9 @@ export function totalsText(totals: CurrencyTotals): string {
   return parts.length ? parts.join(" + ") : "Nothing yet";
 }
 
-/** "1 Dec 2026" for an ISO date. */
+/** "Tue 1 Dec 2026": a trip's calendar date, as every travel date (GEN-17). */
 export function tripDate(iso: string): string {
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(iso));
+  return localDate(iso.slice(0, 10));
 }
 
 export function initials(name: string): string {

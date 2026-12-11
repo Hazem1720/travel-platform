@@ -17,6 +17,7 @@ import { serverApi } from "@/lib/api/server";
 import { requireUser } from "@/lib/auth/session";
 import { loadAirports } from "@/lib/flights/airports";
 import { cn } from "@/lib/utils";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 // Rendering: Dynamic SSR (session).
 export const metadata: Metadata = { title: "Flights" };
@@ -26,9 +27,6 @@ const TABS = [
   { value: "Departed", label: "Departed" },
   { value: "Cancelled", label: "Cancelled" },
 ] as const;
-
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-3 font-semibold shadow-none dark:bg-muted";
 
 /**
  * FLT-03 to FLT-06: my airline's flights, next departure first, by status;
@@ -130,7 +128,7 @@ export default async function AirlineFlightsPage({
             placeholder="e.g. NP1"
             maxLength={7}
             autoCapitalize="characters"
-            className={`${tile} font-mono uppercase`}
+            className={`${FIELD_TILE} font-mono uppercase`}
           />
         </FormField>
         <FormField label="Departure date" htmlFor="f-date">
@@ -139,7 +137,7 @@ export default async function AirlineFlightsPage({
             name="date"
             type="date"
             defaultValue={filters.date}
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
         <FormField label="From" htmlFor="f-from">
@@ -151,7 +149,7 @@ export default async function AirlineFlightsPage({
             placeholder="CAI"
             maxLength={3}
             autoCapitalize="characters"
-            className={`${tile} font-mono uppercase`}
+            className={`${FIELD_TILE} font-mono uppercase`}
           />
         </FormField>
         <FormField label="To" htmlFor="f-to">
@@ -163,7 +161,7 @@ export default async function AirlineFlightsPage({
             placeholder="DXB"
             maxLength={3}
             autoCapitalize="characters"
-            className={`${tile} font-mono uppercase`}
+            className={`${FIELD_TILE} font-mono uppercase`}
           />
         </FormField>
         <Button type="submit" className="h-11 rounded-xl px-5 font-bold">

@@ -25,7 +25,7 @@ import type { Schema } from "@/lib/api/types";
 import { routeBars } from "@/lib/barcode";
 import { BOOKING_STATUS, holdIsActive } from "@/lib/bookings/status";
 import { destinationByCity } from "@/lib/destinations";
-import { plural, stayDate } from "@/lib/hotels/search";
+import { plural, roomLabel, stayDate } from "@/lib/hotels/search";
 import { formatCents } from "@/lib/money";
 
 // Rendering: Dynamic SSR (session; the status changes when the payment lands).
@@ -218,7 +218,6 @@ export default async function HotelBookingPage({
 function StayPass({ booking }: { booking: Booking }) {
   const hotel = booking.hotel;
   const place = hotel ? destinationByCity(hotel.cityId) : undefined;
-  const status = BOOKING_STATUS[booking.status];
   return (
     <div className="grid drop-shadow-[0_24px_30px_color-mix(in_oklch,var(--shadow-ink),transparent_84%)] lg:grid-cols-[minmax(0,1fr)_260px]">
       <div className="relative overflow-hidden rounded-t-[22px] bg-card text-card-foreground lg:rounded-l-[22px] lg:rounded-tr-none lg:ticket-notch lg:[--notch-x:100%]">
@@ -272,7 +271,7 @@ function StayPass({ booking }: { booking: Booking }) {
                 {
                   l: "Rooms",
                   v: String(booking.rooms.length),
-                  sub: booking.rooms.map((r) => r.name).join(", "),
+                  sub: booking.rooms.map(roomLabel).join(", "),
                 },
               ].map((c, i) => (
                 <div
@@ -292,17 +291,19 @@ function StayPass({ booking }: { booking: Booking }) {
           </div>
         </div>
       </div>
-      <div className="relative grid content-between gap-5 rounded-b-[22px] bg-chrome p-6 text-chrome-foreground before:absolute before:inset-x-6 before:top-0 before:border-t-[2.5px] before:border-dashed before:border-current/30 lg:rounded-l-none lg:rounded-r-[22px] lg:ticket-notch lg:[--notch-x:0] lg:before:inset-x-auto lg:before:inset-y-6 lg:before:left-0 lg:before:border-t-0 lg:before:border-l-[2.5px]">
+      <div className="relative grid content-between gap-5 rounded-b-[22px] bg-accent p-6 text-accent-foreground before:absolute before:inset-x-6 before:top-0 before:border-t-[2.5px] before:border-dashed before:border-current/30 lg:rounded-l-none lg:rounded-r-[22px] lg:ticket-notch lg:[--notch-x:0] lg:before:inset-x-auto lg:before:inset-y-6 lg:before:left-0 lg:before:border-t-0 lg:before:border-l-[2.5px]">
         <div>
           <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-75">
             Reference
           </p>
           <p className="font-heading text-[1.7rem] leading-tight font-extrabold break-all">
-            {booking.reference ?? "Pending"}
+            {booking.reference ?? "Not yet"}
           </p>
-          <p className="mt-1 text-sm font-semibold opacity-80">
-            {status.label}
-          </p>
+          {!booking.reference && (
+            <p className="mt-1 text-sm font-semibold opacity-80">
+              Given once you pay
+            </p>
+          )}
         </div>
         {booking.reference && (
           <Barcode bars={routeBars(booking.reference, 40)} />

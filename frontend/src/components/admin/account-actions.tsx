@@ -10,9 +10,7 @@ import { useMutate } from "@/components/itineraries/use-mutate";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api, unwrap } from "@/lib/api/client";
-
-const tile =
-  "h-10 rounded-xl border-transparent bg-muted px-3 font-semibold shadow-none dark:bg-muted";
+import { FIELD_TILE_COMPACT } from "@/lib/field-styles";
 
 /**
  * ACC-15 / ACC-16 / ACC-07a for one account: suspend (with an optional
@@ -73,7 +71,7 @@ export function AccountActions({
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   maxLength={500}
-                  className={tile}
+                  className={FIELD_TILE_COMPACT}
                 />
               </span>
             }
@@ -138,7 +136,7 @@ export function AccountActions({
               autoComplete="off"
               value={temp}
               onChange={(e) => setTemp(e.target.value)}
-              className={`${tile} w-56 font-mono`}
+              className={`${FIELD_TILE_COMPACT} w-56 font-mono`}
             />
           </FormField>
           <Button type="submit" size="sm" disabled={pending || temp.length < 8}>

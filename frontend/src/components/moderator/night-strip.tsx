@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { localDate } from "@/lib/flights/format";
 import { cn } from "@/lib/utils";
 
 export type StripNight = {
@@ -11,6 +12,8 @@ export type StripNight = {
   day: string;
   label: string;
   cell: string;
+  /** A letter or sign beside the colour (F17). */
+  mark: string;
   reference: string | null;
 };
 
@@ -61,12 +64,14 @@ export function NightStrip({
                   onClick={() => setPicked(n)}
                   onFocus={() => setPicked(n)}
                   className={cn(
-                    "block h-9 w-7 cursor-pointer rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60",
+                    "grid h-9 w-7 cursor-pointer place-items-center rounded-md font-mono text-[11px] font-bold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60",
                     n.cell,
                     on &&
                       "ring-2 ring-foreground ring-offset-2 ring-offset-card",
                   )}
-                />
+                >
+                  <span aria-hidden>{n.mark}</span>
+                </button>
               </li>
             );
           })}
@@ -79,7 +84,7 @@ export function NightStrip({
         {picked ? (
           <>
             <span className="font-semibold text-foreground">
-              {longDate(picked.date)}
+              {localDate(picked.date)}
             </span>
             {" · "}
             {picked.label}
@@ -91,15 +96,4 @@ export function NightStrip({
       </p>
     </div>
   );
-}
-
-/** "Fri 11 Dec 2026": the night's own calendar date, whatever the timezone. */
-function longDate(date: string): string {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
 }

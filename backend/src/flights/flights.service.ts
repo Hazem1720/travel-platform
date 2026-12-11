@@ -338,7 +338,7 @@ export class FlightsService {
     if (!this.bookings) return;
     const userIds = await this.bookings.confirmedUserIds(view._id);
     const message =
-      `Flight ${view.flightNumber} ${view.from.code}-${view.to.code} now ` +
+      `Flight ${view.flightNumber} ${view.from.code} → ${view.to.code} now ` +
       `departs ${view.departure.local.replace('T', ' ')} ` +
       `(${view.from.timeZone}) and arrives ` +
       `${view.arrival.local.replace('T', ' ')} (${view.to.timeZone})`;

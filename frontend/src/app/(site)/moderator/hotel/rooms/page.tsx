@@ -18,26 +18,39 @@ import type { Schema } from "@/lib/api/types";
 import { requireUser } from "@/lib/auth/session";
 import { addDays } from "@/lib/hotels/search";
 import { cn } from "@/lib/utils";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 // Rendering: Dynamic SSR (session).
 export const metadata: Metadata = { title: "Rooms" };
 
 type Night = Schema<"RoomNightDto"> & { bookingStatus?: string };
 
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
-
 // Each status keeps one colour everywhere: free is a pale aqua wash, booked
 // is airline teal, a hold awaiting payment is mustard, blocked is the warning
 // tint, and closed nights are bare paper with a dashed edge.
-const STATUS: Record<string, { cell: string; label: string }> = {
-  Available: { cell: "bg-secondary", label: "Free" },
-  Booked: { cell: "bg-primary", label: "Booked" },
-  Held: { cell: "bg-accent", label: "Held, awaiting payment" },
-  Blocked: { cell: "bg-warning/45", label: "Blocked" },
+// F17: each status has a mark as well as a colour, so it reads without
+// colour vision (and in print).
+const STATUS: Record<string, { cell: string; label: string; mark: string }> = {
+  Available: { cell: "bg-secondary", label: "Free", mark: "" },
+  Booked: {
+    cell: "bg-primary text-primary-foreground",
+    label: "Booked",
+    mark: "B",
+  },
+  Held: {
+    cell: "bg-accent text-accent-foreground",
+    label: "Held, awaiting payment",
+    mark: "H",
+  },
+  Blocked: {
+    cell: "bg-warning/45 text-foreground",
+    label: "Blocked",
+    mark: "×",
+  },
   Unavailable: {
-    cell: "border border-dashed border-border bg-transparent",
+    cell: "border border-dashed border-border bg-transparent text-muted-foreground",
     label: "Not open for booking",
+    mark: "–",
   },
 };
 
@@ -116,7 +129,7 @@ export default async function RoomsPage({
             name="from"
             type="date"
             defaultValue={from}
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
         <FormField label="Show" htmlFor="nights">
@@ -124,7 +137,7 @@ export default async function RoomsPage({
             id="nights"
             name="nights"
             defaultValue={String(nights)}
-            className={tile}
+            className={FIELD_TILE}
           >
             {[7, 14, 21, 31].map((n) => (
               <option key={n} value={n}>
@@ -139,7 +152,15 @@ export default async function RoomsPage({
         <ul className="ml-auto flex flex-wrap gap-x-4 gap-y-1 text-sm">
           {Object.values(STATUS).map((s) => (
             <li key={s.label} className="flex items-center gap-1.5">
-              <span aria-hidden className={cn("size-3.5 rounded", s.cell)} />
+              <span
+                aria-hidden
+                className={cn(
+                  "grid size-4 place-items-center rounded font-mono text-[11px] leading-none font-bold",
+                  s.cell,
+                )}
+              >
+                {s.mark}
+              </span>
               {s.label}
             </li>
           ))}
@@ -187,6 +208,7 @@ export default async function RoomsPage({
                   day: n.date.slice(8, 10),
                   label: st.label,
                   cell: st.cell,
+                  mark: st.mark,
                   reference: n.reference ?? null,
                 };
               })}

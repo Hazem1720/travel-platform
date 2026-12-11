@@ -98,7 +98,7 @@ export class FlightConfirmationService {
 
     // GEN-01. A failed notification must not undo a paid booking.
     const route = confirmed.segments
-      .map((s) => `${s.flightNumber} ${s.from}-${s.to}`)
+      .map((s) => `${s.flightNumber} ${s.from} → ${s.to}`)
       .join(', ');
     await this.notifications
       .create(

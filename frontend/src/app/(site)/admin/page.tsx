@@ -13,12 +13,10 @@ import { requireUser } from "@/lib/auth/session";
 import { loadPlaces } from "@/lib/hotels/places";
 import { stayDate } from "@/lib/hotels/search";
 import { formatCents } from "@/lib/money";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 // Rendering: Dynamic SSR (session).
 export const metadata: Metadata = { title: "Admin dashboard" };
-
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
 
 type Stats = {
   providerId: string;
@@ -186,7 +184,7 @@ export default async function AdminDashboardPage({
                 name="from"
                 type="date"
                 defaultValue={stats?.from ?? from}
-                className={tile}
+                className={FIELD_TILE}
               />
             </FormField>
             <FormField label="To" htmlFor="to">
@@ -195,7 +193,7 @@ export default async function AdminDashboardPage({
                 name="to"
                 type="date"
                 defaultValue={stats?.to ?? to}
-                className={tile}
+                className={FIELD_TILE}
               />
             </FormField>
             <Button type="submit" className="h-11 rounded-xl px-5 font-bold">
@@ -207,12 +205,13 @@ export default async function AdminDashboardPage({
         {stats ? (
           <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start">
             {/* The period's totals, printed as the stub of a receipt. */}
-            <div className="grid gap-4 rounded-[22px] bg-accent p-6 text-accent-foreground">
+            <div className="@container grid gap-4 rounded-[22px] bg-accent p-6 text-accent-foreground">
               <div>
                 <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-70">
                   Revenue · {stayDate(stats.from)} to {stayDate(stats.to)}
                 </p>
-                <p className="mt-1 font-heading text-[2rem] leading-tight font-extrabold tabular-nums">
+                {/* F22: sized to the card, so a large total never reaches its edge. */}
+                <p className="mt-1 font-heading text-[clamp(1.25rem,13cqi,2rem)] leading-tight font-extrabold break-all tabular-nums">
                   {formatCents(stats.totals.revenue)}
                 </p>
               </div>

@@ -21,12 +21,11 @@ import type { Role } from "@/lib/api/types";
 import { requireUser } from "@/lib/auth/session";
 import { ROLE_LABELS } from "@/lib/auth/roles";
 import { postDate } from "@/lib/blog";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 // Rendering: Dynamic SSR (session).
 export const metadata: Metadata = { title: "Users" };
 
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
 const ROLES = [
   "user",
   "hotel_moderator",
@@ -140,7 +139,7 @@ export default async function UsersPage({
             type="search"
             defaultValue={search}
             placeholder="Name or email"
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
         <FormField label="Role" htmlFor="role">
@@ -148,7 +147,7 @@ export default async function UsersPage({
             id="role"
             name="role"
             defaultValue={role ?? ""}
-            className={tile}
+            className={FIELD_TILE}
           >
             <option value="">All roles</option>
             {ROLES.map((r) => (
@@ -163,7 +162,7 @@ export default async function UsersPage({
             id="status"
             name="status"
             defaultValue={status ?? ""}
-            className={tile}
+            className={FIELD_TILE}
           >
             <option value="">All statuses</option>
             {STATUSES.map((s) => (

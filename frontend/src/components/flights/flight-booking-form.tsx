@@ -17,7 +17,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
 import { ApiError, api, errorMessage, unwrap } from "@/lib/api/client";
 import type { FieldErrors } from "@/lib/api/errors";
 import type { Schema } from "@/lib/api/types";
@@ -29,6 +28,7 @@ import {
   passengerSummary,
 } from "@/lib/flights/format";
 import type { CabinCategory } from "@/lib/flights/search";
+import { cn } from "@/lib/utils";
 
 type Flight = Schema<"FlightDetailsDto">;
 type Quote = Schema<"FlightQuoteResultDto">;
@@ -474,67 +474,68 @@ export function FlightBookingForm({
         )}
       </form>
 
-      <aside className="lg:sticky lg:top-24">
-        {/* The trip summary is the ticket's stub: teal header, perforation,
-            and the one mustard action once the price is known. */}
-        <Card className="gap-5 overflow-hidden pt-0">
-          <div className="bg-chrome px-6 py-4 text-chrome-foreground">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-80">
-              Your trip
-            </p>
-            <p className="mt-1 font-heading text-xl font-extrabold">
-              {flights.map((f) => f.from.code).join(" · ")}
-              {" → "}
-              {flights[flights.length - 1].to.code}
-            </p>
-            <p className="text-sm font-semibold opacity-80">
-              {cabin} · {passengerSummary(current)}
-            </p>
-          </div>
-          <CardContent className="grid gap-4">
-            {flights.map((f, i) => (
-              <div key={f._id} className="text-sm">
-                <p className="font-medium">
-                  {i === 0 ? "Out" : "Back"}: {f.from.code} → {f.to.code}
-                </p>
-                <p className="text-muted-foreground">
-                  {f.airline.name} {f.flightNumber} ·{" "}
-                  {localDate(f.departure.local)}
-                </p>
-                <p className="text-muted-foreground">
-                  {localTime(f.departure.local)} → {localTime(f.arrival.local)}{" "}
-                  ({duration(f.durationMinutes)})
-                </p>
-              </div>
-            ))}
-            <Separator />
-            {quote ? (
-              <div className="grid gap-2 text-sm">
-                <Row label="Fares" value={money(quote.price.fares)} />
-                <Row
-                  label="Extra bags"
-                  value={money(quote.price.baggageFees)}
-                />
-                <Separator />
-                <Row label="Total" value={money(quote.price.total)} strong />
-                <HoldButton
-                  pending={pending}
-                  onHold={onHold}
-                  className="mt-2 hidden lg:inline-flex"
-                />
-                <p className="text-xs text-muted-foreground">
-                  The seats are held for 10 minutes at this price while you
-                  accept the policies and pay.
-                </p>
-              </div>
-            ) : (
-              <p className="text-sm text-muted-foreground">
-                Fill in the passengers and choose &quot;Review the price&quot;
-                to see the total.
+      {/* F10: the same mustard stub as the hotel booking summary (DESIGN.md:
+          one mustard stub per ticket, a stub-ink button on it). */}
+      <aside className="grid gap-4 rounded-[22px] bg-accent p-6 text-accent-foreground lg:sticky lg:top-24">
+        <div>
+          <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-70">
+            Your trip
+          </p>
+          <p className="mt-1 font-heading text-xl font-extrabold">
+            {flights.map((f) => f.from.code).join(" · ")}
+            {" → "}
+            {flights[flights.length - 1].to.code}
+          </p>
+          <p className="text-sm font-semibold opacity-80">
+            {cabin} · {passengerSummary(current)}
+          </p>
+        </div>
+        <div className="grid gap-3 border-t-[2.5px] border-dashed border-current/30 pt-4">
+          {flights.map((f, i) => (
+            <div key={f._id} className="text-sm">
+              <p className="font-bold">
+                {i === 0 ? "Out" : "Back"}: {f.from.code} → {f.to.code}
               </p>
-            )}
-          </CardContent>
-        </Card>
+              <p className="opacity-80">
+                {f.airline.name} {f.flightNumber} ·{" "}
+                {localDate(f.departure.local)}
+              </p>
+              <p className="font-mono tabular-nums opacity-80">
+                {localTime(f.departure.local)} → {localTime(f.arrival.local)} (
+                {duration(f.durationMinutes)})
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="border-t-[2.5px] border-dashed border-current/30 pt-4">
+          {quote ? (
+            <div className="grid gap-2 text-sm">
+              <Row label="Fares" value={money(quote.price.fares)} />
+              <Row label="Extra bags" value={money(quote.price.baggageFees)} />
+              <p className="mt-2 font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-70">
+                Total
+              </p>
+              <p className="font-heading text-[2rem] leading-tight font-extrabold tabular-nums">
+                {money(quote.price.total)}
+              </p>
+              <HoldButton
+                pending={pending}
+                onHold={onHold}
+                tone="stub"
+                className="mt-2 hidden lg:inline-flex"
+              />
+              <p className="text-xs font-semibold opacity-75">
+                The seats are held for 10 minutes at this price while you accept
+                the policies and pay.
+              </p>
+            </div>
+          ) : (
+            <p className="text-sm font-semibold opacity-80">
+              Fill in the passengers and choose &quot;Review the price&quot; to
+              see the total.
+            </p>
+          )}
+        </div>
       </aside>
     </div>
   );
@@ -543,17 +544,24 @@ export function FlightBookingForm({
 function HoldButton({
   pending,
   onHold,
+  tone = "accent",
   className,
 }: {
   pending: "quote" | "hold" | null;
   onHold: () => void;
+  /** "stub": the dark button on the mustard stub, as on the hotel summary. */
+  tone?: "accent" | "stub";
   className?: string;
 }) {
   return (
     <Button
       size="lg"
       variant="accent"
-      className={className}
+      className={cn(
+        tone === "stub" &&
+          "h-13 rounded-2xl bg-stub-ink text-chrome-foreground hover:bg-stub-ink/90",
+        className,
+      )}
       onClick={onHold}
       disabled={!!pending}
     >

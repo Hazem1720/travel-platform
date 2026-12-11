@@ -14,9 +14,8 @@ import type { FieldErrors } from "@/lib/api/errors";
 import { badImage } from "@/lib/upload";
 
 import { TiersEditor, type Tier } from "./tiers-editor";
+import { FIELD_TILE } from "@/lib/field-styles";
 
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
 const card =
   "grid gap-5 rounded-[20px] border bg-card p-5 text-card-foreground sm:p-6";
 const title = "font-sans text-xl font-bold tracking-normal";
@@ -138,7 +137,7 @@ export function AirlineProfileForm({ airline }: { airline: Airline }) {
             id="a-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
         <FormField label="Code" htmlFor="a-code" errors={errors.code}>
@@ -147,7 +146,7 @@ export function AirlineProfileForm({ airline }: { airline: Airline }) {
             value={code}
             maxLength={3}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
-            className={`${tile} font-mono uppercase`}
+            className={`${FIELD_TILE} font-mono uppercase`}
           />
         </FormField>
       </div>
@@ -204,7 +203,7 @@ export function BaggagePolicyForm({ airline }: { airline: Airline }) {
             step="0.01"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
-            className={`${tile} tabular-nums`}
+            className={`${FIELD_TILE} tabular-nums`}
           />
         </FormField>
         <FormField
@@ -218,7 +217,7 @@ export function BaggagePolicyForm({ airline }: { airline: Airline }) {
             min={0}
             value={max}
             onChange={(e) => setMax(e.target.value)}
-            className={`${tile} tabular-nums`}
+            className={`${FIELD_TILE} tabular-nums`}
           />
         </FormField>
       </div>

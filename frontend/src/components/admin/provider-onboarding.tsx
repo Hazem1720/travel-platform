@@ -12,9 +12,8 @@ import { Input } from "@/components/ui/input";
 import { ApiError, api, errorMessage, unwrap } from "@/lib/api/client";
 import type { FieldErrors } from "@/lib/api/errors";
 import { cn } from "@/lib/utils";
+import { FIELD_TILE } from "@/lib/field-styles";
 
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
 const card =
   "grid content-start gap-5 rounded-[20px] border bg-card p-5 text-card-foreground sm:p-6";
 
@@ -180,7 +179,7 @@ export function ProviderOnboarding({
               id="p-name"
               value={p.name}
               onChange={(e) => setP({ ...p, name: e.target.value })}
-              className={tile}
+              className={FIELD_TILE}
             />
           </FormField>
           {kind === "airline" ? (
@@ -193,7 +192,7 @@ export function ProviderOnboarding({
                 onChange={(e) =>
                   setP({ ...p, code: e.target.value.toUpperCase() })
                 }
-                className={`${tile} font-mono uppercase`}
+                className={`${FIELD_TILE} font-mono uppercase`}
               />
             </FormField>
           ) : (
@@ -208,7 +207,7 @@ export function ProviderOnboarding({
                   id="p-address"
                   value={p.address}
                   onChange={(e) => setP({ ...p, address: e.target.value })}
-                  className={tile}
+                  className={FIELD_TILE}
                 />
               </FormField>
               <FormField label="City" htmlFor="p-city" errors={errors.cityId}>
@@ -216,7 +215,7 @@ export function ProviderOnboarding({
                   id="p-city"
                   value={p.cityId}
                   onChange={(e) => setP({ ...p, cityId: e.target.value })}
-                  className={tile}
+                  className={FIELD_TILE}
                 >
                   {cities.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -230,7 +229,7 @@ export function ProviderOnboarding({
                   id="p-stars"
                   value={p.stars}
                   onChange={(e) => setP({ ...p, stars: e.target.value })}
-                  className={tile}
+                  className={FIELD_TILE}
                 >
                   {[1, 2, 3, 4, 5].map((n) => (
                     <option key={n}>{n}</option>
@@ -272,7 +271,7 @@ export function ProviderOnboarding({
               options.some((o) => o.id === m.providerId) ? m.providerId : ""
             }
             onChange={(e) => setM({ ...m, providerId: e.target.value })}
-            className={tile}
+            className={FIELD_TILE}
           >
             <option value="">Choose a hotel or airline</option>
             {(["hotel", "airline"] as const).map((type) => (
@@ -298,7 +297,7 @@ export function ProviderOnboarding({
               id="m-name"
               value={m.name}
               onChange={(e) => setM({ ...m, name: e.target.value })}
-              className={tile}
+              className={FIELD_TILE}
             />
           </FormField>
           <FormField label="Email" htmlFor="m-email" errors={errors.email}>
@@ -308,7 +307,7 @@ export function ProviderOnboarding({
               autoComplete="off"
               value={m.email}
               onChange={(e) => setM({ ...m, email: e.target.value })}
-              className={tile}
+              className={FIELD_TILE}
             />
           </FormField>
         </div>
@@ -324,7 +323,7 @@ export function ProviderOnboarding({
             autoComplete="off"
             value={m.temp}
             onChange={(e) => setM({ ...m, temp: e.target.value })}
-            className={`${tile} font-mono`}
+            className={`${FIELD_TILE} font-mono`}
           />
         </FormField>
         <div>

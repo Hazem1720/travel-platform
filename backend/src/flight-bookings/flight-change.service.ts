@@ -151,7 +151,7 @@ export class FlightChangeService implements PaymentHandler {
       if (s.from.code !== old.from || s.to.code !== old.to) {
         throw fieldError(
           i === 0 ? 'outboundFlightId' : 'returnFlightId',
-          `The new flight must fly ${old.from}-${old.to} like the booking`,
+          `The new flight must fly ${old.from} → ${old.to} like the booking`,
         );
       }
     });
@@ -427,7 +427,7 @@ export class FlightChangeService implements PaymentHandler {
       .map((i) => {
         const s = c.segments[i];
         return (
-          `${s.flightNumber} ${s.from}-${s.to} on ` +
+          `${s.flightNumber} ${s.from} → ${s.to} on ` +
           new Date(s.departureAt).toISOString().slice(0, 10)
         );
       })

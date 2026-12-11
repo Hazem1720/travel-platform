@@ -12,7 +12,7 @@ import { DESTINATIONS } from "@/lib/destinations";
 import {
   cityName,
   initials,
-  routeCodes,
+  tripCode,
   tripDate,
   type PublicTripPage,
 } from "@/lib/itineraries/public";
@@ -190,8 +190,8 @@ export default async function HomePage() {
               <PlannerDemo />
             </Link>
             <p className="mt-3 text-right text-xs font-semibold text-muted-foreground">
-              Illustration with sample trips and prices. Click it to start
-              your own.
+              Illustration with sample trips and prices. Click it to start your
+              own.
             </p>
           </FadeIn>
         </div>
@@ -221,7 +221,7 @@ export default async function HomePage() {
                 <StaggerItem key={trip._id}>
                   <TripCard
                     href={`/itineraries/${trip._id}`}
-                    route={routeCodes(trip.cities)}
+                    route={tripCode(trip.countries)}
                     days={trip.dayCount}
                     title={trip.title}
                     line={[...new Set(trip.cities)].map(cityName).join(", ")}

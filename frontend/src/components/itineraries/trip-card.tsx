@@ -56,7 +56,9 @@ export function TripCard({
       <span
         className={`flex items-center justify-between gap-3 px-5 py-4 ${BANDS[i]}`}
       >
-        <b className="truncate font-heading text-xl font-extrabold">{route}</b>
+        <b className="min-w-0 font-heading text-xl leading-tight font-extrabold text-balance">
+          {route}
+        </b>
         <span className="shrink-0 font-mono text-xs font-semibold tracking-[0.08em] uppercase">
           {days} day{days === 1 ? "" : "s"}
         </span>

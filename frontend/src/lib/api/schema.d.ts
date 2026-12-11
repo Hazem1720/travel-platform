@@ -5310,7 +5310,7 @@ export interface components {
             provider: components["schemas"]["BookingProviderDto"];
             /**
              * @description Flight route(s), or the hotel name for a hotel
-             * @example CAI-CDG
+             * @example CAI → CDG
              */
             summary: string;
             /**

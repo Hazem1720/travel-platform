@@ -24,7 +24,8 @@ export default async function ProfilePage() {
     ["Name", user.name],
     ["Email", user.email],
     ["Phone", user.phone || "Not set"],
-    ["Preferred currency", user.preferredCurrency],
+    // F27: older accounts have no stored currency; the backend treats them as USD.
+    ["Preferred currency", user.preferredCurrency || "USD"],
     [
       "Email verified",
       user.emailVerified ? (
@@ -105,7 +106,7 @@ export default async function ProfilePage() {
           user={{
             name: user.name,
             phone: user.phone,
-            preferredCurrency: user.preferredCurrency,
+            preferredCurrency: user.preferredCurrency || "USD",
           }}
         />
 

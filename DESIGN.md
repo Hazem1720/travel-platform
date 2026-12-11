@@ -229,6 +229,8 @@ A cool teal ink and chrome on warm paper, lit by a mustard action colour and thr
 
 **The Departures Board Rule.** Labels and every time of day (local clocks, departure and arrival times) are mono with tabular figures, so they never jitter.
 
+**The One Clock Rule.** Times are 24-hour ("14:00") everywhere, including time pickers (`TimeSelect`, never the browser's time input, which follows the computer's locale). A travel date (a flight, a stay, a trip day) is written "Wed 2 Dec 2026" (`localDate`); the date something happened (posted, reviewed, reported, joined) is "2 Dec 2026" (`postDate`). Routes are "CAI → DXB", rooms "Double · Room 11", and a trip's code is its countries ("FR · DE"), which never change as days are added (GEN-17).
+
 ## Layout
 
 One page width for header, footer and every page: centred, max 1280px, with 16px gutters on phones, 24px from 640px and 32px from 1024px. The homepage breaks out of it into full-bleed bands that alternate chrome, paper and muted, each 96px tall in padding (112px from 1024px). Section heads are a two-column grid on desktop: the headline left, a short muted lead right, aligned to the baseline.

@@ -59,7 +59,10 @@ export type Post = {
 /** BLG-05: a comment is 1 to 500 characters. */
 export const MAX_COMMENT_LENGTH = 500;
 
-/** "18 Nov 2026". */
+/**
+ * "18 Nov 2026": when something was posted, reviewed, reported or joined.
+ * Travel dates carry the weekday instead (localDate, GEN-17).
+ */
 export function postDate(iso: string | null): string {
   if (!iso) return "";
   return new Intl.DateTimeFormat("en-GB", {

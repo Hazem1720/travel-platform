@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { KeyRound, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -44,6 +44,13 @@ export function ChangePasswordForm({
   const { user, reload } = useSession();
   const [pending, setPending] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  // F8: like the booking forms, a summary at the top takes focus after a
+  // failed submit, and each message stays under its field.
+  const errorBox = useRef<HTMLDivElement>(null);
+  const showErrors = (errors: FieldErrors) => {
+    setFieldErrors(errors);
+    requestAnimationFrame(() => errorBox.current?.focus());
+  };
 
   const mustChangePassword = user?.mustChangePassword ?? mustChangeOnServer;
 
@@ -66,7 +73,7 @@ export function ChangePasswordForm({
       local.confirmPassword = ["The passwords do not match"];
     }
     if (Object.keys(local).length) {
-      setFieldErrors(local);
+      showErrors(local);
       return;
     }
 
@@ -93,9 +100,9 @@ export function ChangePasswordForm({
           pattern.test(err.message),
         );
         if (Object.keys(fields).length) {
-          setFieldErrors(fields);
+          showErrors(fields);
         } else if (match) {
-          setFieldErrors({ [match[1]]: [err.message] });
+          showErrors({ [match[1]]: [err.message] });
         } else {
           toast.error(errorMessage(err));
         }
@@ -109,6 +116,17 @@ export function ChangePasswordForm({
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5">
+      {Object.keys(fieldErrors).length > 0 && (
+        <Alert
+          ref={errorBox}
+          tabIndex={-1}
+          variant="destructive"
+          className="outline-none"
+        >
+          <AlertTitle>Some details need fixing</AlertTitle>
+          <AlertDescription>Check the fields marked below.</AlertDescription>
+        </Alert>
+      )}
       {mustChangePassword && (
         <Alert variant="warning">
           <KeyRound />

@@ -15,14 +15,13 @@ import { ApiError } from "@/lib/api/errors";
 import { serverApi } from "@/lib/api/server";
 import { requireUser } from "@/lib/auth/session";
 import { BOOKING_STATUS } from "@/lib/bookings/status";
-import { plural, stayDate } from "@/lib/hotels/search";
+import { plural, roomLabel, stayDate } from "@/lib/hotels/search";
 import { formatCents } from "@/lib/money";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 // Rendering: Dynamic SSR (session).
 export const metadata: Metadata = { title: "Bookings" };
 
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
 const STATUSES = ["Confirmed", "Completed", "Cancelled"] as const;
 
 function one(v: string | string[] | undefined): string {
@@ -104,7 +103,7 @@ export default async function ReservationsPage({
             id="status"
             name="status"
             defaultValue={status ?? ""}
-            className={tile}
+            className={FIELD_TILE}
           >
             <option value="">All statuses</option>
             {STATUSES.map((s) => (
@@ -120,7 +119,7 @@ export default async function ReservationsPage({
             name="from"
             type="date"
             defaultValue={from}
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
         <FormField label="Staying to" htmlFor="to">
@@ -130,7 +129,7 @@ export default async function ReservationsPage({
             type="date"
             defaultValue={to}
             min={from || undefined}
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
         <Button type="submit" className="h-11 rounded-xl px-5 font-bold">
@@ -216,10 +215,7 @@ export default async function ReservationsPage({
                         <td className="px-4 py-3.5">
                           {r.rooms.map((room) => (
                             <span key={room.name} className="block">
-                              {room.name}{" "}
-                              <span className="text-muted-foreground">
-                                {room.type}
-                              </span>
+                              {roomLabel(room)}
                             </span>
                           ))}
                         </td>

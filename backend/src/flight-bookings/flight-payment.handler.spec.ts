@@ -58,7 +58,7 @@ describe('FlightPaymentHandler (PAY-01, FLT-22)', () => {
       currency: 'USD',
       expiresAt: booking.expiresAt,
       policiesAcceptedAt: null,
-      description: 'Flight NP101 CAI-DXB, NP102 DXB-CAI',
+      description: 'Flight NP101 CAI → DXB, NP102 DXB → CAI',
     });
   });
 
