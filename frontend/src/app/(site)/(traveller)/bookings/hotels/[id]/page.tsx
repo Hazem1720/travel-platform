@@ -151,10 +151,7 @@ export default async function HotelBookingPage({
           )}
 
           <section aria-labelledby="rooms-title" className="grid gap-3">
-            <h2
-              id="rooms-title"
-              className="text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold"
-            >
+            <h2 id="rooms-title" className="text-section font-extrabold">
               Rooms and guests
             </h2>
             <ul className="grid gap-3">

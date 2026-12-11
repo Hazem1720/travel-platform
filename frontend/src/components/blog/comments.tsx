@@ -107,10 +107,7 @@ export function Comments({
 
   return (
     <section aria-labelledby="comments-title" className="space-y-5">
-      <h2
-        id="comments-title"
-        className="text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold"
-      >
+      <h2 id="comments-title" className="text-section font-extrabold">
         Comments{" "}
         <span className="font-mono text-lg font-semibold text-muted-foreground tabular-nums">
           {total}

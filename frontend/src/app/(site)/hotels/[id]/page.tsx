@@ -174,7 +174,7 @@ export default async function HotelDetailsPage({
             <div className="grid content-between gap-5 px-5 pt-7 pb-5 sm:px-7">
               <div className="space-y-2">
                 <StarClass stars={hotel.starClass} />
-                <h1 className="text-[clamp(1.8rem,3.4vw,2.9rem)] leading-[1.05] font-extrabold text-balance">
+                <h1 className="text-headline leading-[1.05] font-extrabold text-balance">
                   {hotel.name}
                 </h1>
                 <p className="flex items-start gap-1.5 font-semibold text-muted-foreground">
@@ -356,10 +356,7 @@ export default async function HotelDetailsPage({
         className="scroll-mt-24 space-y-4"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2
-            id="rooms-title"
-            className="text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold"
-          >
+          <h2 id="rooms-title" className="text-section font-extrabold">
             Rooms
           </h2>
           {dated && (
@@ -406,10 +403,7 @@ export default async function HotelDetailsPage({
 
       <section aria-labelledby="reviews-title" className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2
-            id="reviews-title"
-            className="text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold"
-          >
+          <h2 id="reviews-title" className="text-section font-extrabold">
             Guest reviews
           </h2>
           <GuestRating

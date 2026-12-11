@@ -25,7 +25,7 @@ export function PageHeader({
       )}
     >
       <div className="space-y-3">
-        <h1 className="text-[clamp(1.8rem,3.4vw,2.9rem)] leading-[1.05] font-extrabold text-balance">
+        <h1 className="text-headline leading-[1.05] font-extrabold text-balance">
           {title}
         </h1>
         {description && (

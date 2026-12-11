@@ -82,7 +82,7 @@ export default async function ItineraryPage({
       <header className="overflow-hidden rounded-[22px] chrome-scope bg-chrome text-chrome-foreground">
         <div className="grid gap-6 px-6 pt-7 pb-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div className="space-y-4">
-            <h1 className="max-w-3xl text-[clamp(2rem,4vw,3.2rem)] leading-[1.04] font-extrabold text-balance">
+            <h1 className="max-w-3xl text-headline leading-[1.04] font-extrabold text-balance">
               {trip.title}
             </h1>
             {/* The trip's code is a mustard tag beside the facts, so the
@@ -127,10 +127,7 @@ export default async function ItineraryPage({
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
         <section aria-labelledby="days-title" className="space-y-4">
-          <h2
-            id="days-title"
-            className="text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold"
-          >
+          <h2 id="days-title" className="text-section font-extrabold">
             Day by day
           </h2>
           {days.length ? (
@@ -260,7 +257,7 @@ function DayTicket({
         <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-chrome-muted uppercase">
           Day {day.number}
         </p>
-        <p className="font-heading text-3xl leading-none font-extrabold text-accent">
+        <p className="font-heading text-2xl leading-none font-extrabold text-accent">
           {place?.code ?? cityName(day.cityId).slice(0, 3).toUpperCase()}
         </p>
         <p className="font-semibold">{cityName(day.cityId)}</p>

@@ -20,7 +20,7 @@ function isoDate(d: Date) {
 /** Airport code letters that drop into place when the code changes. */
 function Code({ code }: { code: string }) {
   return (
-    <span className="inline-flex overflow-hidden font-heading text-[clamp(2rem,6vw,4.8rem)] leading-[0.95] font-extrabold tracking-[-0.02em]">
+    <span className="inline-flex overflow-hidden font-heading text-code leading-[0.95] font-extrabold tracking-[-0.02em]">
       {[...code].map((ch, i) => (
         <span
           key={`${code}-${i}`}

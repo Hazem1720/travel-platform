@@ -171,10 +171,7 @@ export default async function AdminDashboardPage({
 
       <section aria-labelledby="money-title" className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2
-            id="money-title"
-            className="text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold"
-          >
+          <h2 id="money-title" className="text-section font-extrabold">
             Bookings and revenue
           </h2>
           <form method="get" className="flex flex-wrap items-end gap-3">

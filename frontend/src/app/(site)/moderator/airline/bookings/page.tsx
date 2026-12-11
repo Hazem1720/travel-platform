@@ -169,7 +169,7 @@ export default async function AirlineBookingsPage({
               <>
                 <header className="flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-[22px] chrome-scope bg-chrome px-6 py-5 text-chrome-foreground">
                   <div>
-                    <p className="font-heading text-[clamp(1.6rem,3.6vw,2.4rem)] leading-none font-extrabold">
+                    <p className="font-heading text-headline leading-none font-extrabold">
                       {bookings.flight.from} → {bookings.flight.to}
                     </p>
                     <p className="mt-1.5 font-semibold text-chrome-muted">

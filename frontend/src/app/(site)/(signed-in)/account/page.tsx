@@ -74,7 +74,7 @@ export default async function ProfilePage() {
               <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-75">
                 Wayfare member
               </p>
-              <p className="truncate font-heading text-[clamp(1.4rem,3vw,2rem)] leading-tight font-extrabold">
+              <p className="truncate font-heading text-headline leading-tight font-extrabold">
                 {user.name}
               </p>
               <p className="truncate text-sm font-semibold opacity-80">

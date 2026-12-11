@@ -1839,3 +1839,13 @@ i want to redesign something i dont like that the text is almost all white and i
 How the output was used:
 Claude measured the shared trip page in dark mode: the trip code "AE" was bigger than the title (32px vs 29px, same font, weight and colour), grey text sat at 7-9:1 so it barely differed from white, and the header, cards and day strips were only 1.15-1.38:1 apart. Following DESIGN.md and the impeccable and unslop skills (animate and review-animations confirmed nothing should move), it dimmed the dark-mode grey tokens for the whole site (muted-foreground 0.76 to 0.68, chrome-muted 0.78 to 0.70, still 5:1 or more on every night surface), made the trip title the one big line with the code as a small mustard tag beside the author, days and date, coloured the day codes mustard, gave the day cards a hairline edge at night, and split text levels in the day footer. Checked in both themes at 1440px and 375px (contrast measured in the page, no sideways scroll, the date no longer breaks on phones) and on the hotels, blog and flights pages. DESIGN.md and .impeccable/design.json record the new values and the trip header and day ticket patterns. Typecheck clean; the Impeccable detector found 0 problems.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+i dont like it tbh the yellow addition is good but i dont like the font is too big redisgn everything nowww
+How the output was used:
+Kept the mustard additions and brought the Panchang display type down across the whole site with the impeccable typeset guidance. The heading sizes were 19 different one-off clamp() values in 23 files; Claude replaced them with seven named role sizes in globals.css (text-display, text-headline, text-section, text-banner, text-closing, text-code, text-code-sm), about 25 to 30 percent smaller (a page title now tops out near 34px instead of 46-51px, section headings near 22px instead of 32px), and shrank the fixed luggage-tag, day and stat codes one step. It also raised the hotel "Choose a city" hint from 2.1:1 to readable contrast (a detector finding that predated the change). Checked 11 pages at 375px (no sideways scroll, codes not clipped) and the trip, home and hotels pages at 1440px in both themes; typecheck and eslint clean; the detector's only other finding is the decorative, screen-reader-hidden code marquee on the home page. DESIGN.md records the role sizes and a new Modest Wide Face Rule.
+================================================

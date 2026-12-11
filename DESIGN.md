@@ -31,19 +31,19 @@ colors:
 typography:
   display:
     fontFamily: "Panchang, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 4.4vw, 3.7rem)"
+    fontSize: "clamp(1.75rem, 3.2vw, 2.75rem)"
     fontWeight: 800
     lineHeight: 1.04
     letterSpacing: "-0.02em"
   headline:
     fontFamily: "Panchang, system-ui, sans-serif"
-    fontSize: "clamp(1.8rem, 3.4vw, 2.9rem)"
+    fontSize: "clamp(1.5rem, 2.4vw, 2.1rem)"
     fontWeight: 800
     lineHeight: 1.05
     letterSpacing: "-0.02em"
   code:
     fontFamily: "Panchang, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 6vw, 4.8rem)"
+    fontSize: "clamp(1.75rem, 4.6vw, 3.5rem)"
     fontWeight: 800
     lineHeight: 0.95
     letterSpacing: "-0.02em"
@@ -216,15 +216,17 @@ A cool teal ink and chrome on warm paper, lit by a mustard action colour and thr
 **Character:** Panchang is very wide and blocky, the lettering on a 1970s fuselage; it sets the big lines and the codes. Switzer is a clean neo-grotesk that does all the reading and operating. Azeret Mono is the departures board: labels, clocks, money.
 
 ### Hierarchy
-- **Display** (Panchang 800, clamp(2rem, 4.4vw, 3.7rem), 1.04): the hero h1, set in two lines top-left.
-- **Headline** (Panchang 800, clamp(1.8rem, 3.4vw, 2.9rem), 1.05): section h2s. The closing band runs larger (to 4rem); the route banner h2 runs clamp(2.2rem, 5vw, 3.6rem).
-- **Code** (Panchang 800, clamp(2rem, 6vw, 4.8rem), 0.95): airport codes on the homepage pass; clamp(1.6rem, 6.6vw, 3.6rem) for the editable codes on the flights pass; 48px on luggage tags, 28px for the stub route, 18px for fares, 20px for trip-card routes, and the logo wordmark at 700.
+- **Display** (Panchang 800, `text-display`, clamp(1.75rem, 3.2vw, 2.75rem), 1.04): the hero h1, set in two lines top-left.
+- **Headline** (Panchang 800, `text-headline`, clamp(1.5rem, 2.4vw, 2.1rem), 1.05): page titles and the homepage section h2s. Section headings inside a page (Day by day, Rooms, Comments) are `text-section`, clamp(1.15rem, 1.6vw, 1.4rem). The closing band is `text-closing` (to 2.75rem); the route and stay banners are `text-banner`, clamp(1.75rem, 3.4vw, 2.5rem).
+- **Code** (Panchang 800, `text-code`, clamp(1.75rem, 4.6vw, 3.5rem), 0.95): airport codes on the homepage pass; `text-code-sm`, clamp(1.5rem, 4.4vw, 2.75rem), for the editable codes on the flights pass and the hotel city; 36px on luggage tags, 24px for day codes, 28px for the stub route, 18px for fares, 20px for trip-card routes, and the logo wordmark at 700.
 - **Title** (Switzer 700, 1.25rem): card titles, tag city names, plan points (1.125rem).
 - **Body** (Switzer 400, 1rem, 1.5) and **Lead** (Switzer 400, 1.125rem, muted): section intros held to about 28rem wide.
 - **Label** (Azeret Mono 600, 11px, 0.12em, uppercase): field labels on tickets (From, To, Depart, Route, Local now).
 - **Clock** (Azeret Mono 600–700, 13–24px, tabular figures): local clocks on stubs and tags, departure and arrival times on result tickets (24px bold), trip totals, day counts.
 
 ### Named Rules
+**The Modest Wide Face Rule.** Panchang is very wide, so it stays modest in size: headings use the role sizes in `globals.css` (`text-display`, `text-headline`, `text-section`, `text-banner`, `text-closing`, `text-code`, `text-code-sm`), never a one-off `clamp()`. Hierarchy comes from the face, the mustard and the three text levels, not from scale; a page title never runs past about 2.1rem.
+
 **The Wide Face Rule.** Panchang sets display lines, airport codes, routes and fares only. Running text, buttons, form controls and nav are Switzer. The base layer applies Panchang to h1 and h2; everything else opts in with `font-heading`.
 
 **The Departures Board Rule.** Labels and every time of day (local clocks, departure and arrival times) are mono with tabular figures, so they never jitter.
@@ -284,7 +286,7 @@ Chunky and confident, always bold Switzer.
 - **Flight result ticket:** a stock Card at 22px with no border, the main part carrying a 6px livery band, airline, and 24px bold mono times on a dotted flight line, with a later-day shift ("+1") in bold `primary`; the stub part in `muted` lists each cabin as a card row with a Panchang fare and Select. Notched and perforated from 768px.
 - **Skeleton:** loading placeholders are `muted` shapes at the radius of what they stand in for. They pulse, and hold still under reduced motion. On the teal header they take `secondary` (translucent paper), because `chrome-scope` does not remap `muted`.
 - **Empty state:** an empty ticket: paper fill, 20px corners, a 2px dashed edge, a `secondary` icon disc, a Switzer bold title and a muted line, with an optional action. Whole-page messages (not found, errors) add a livery cap.
-- **Page header:** the Panchang 800 headline (clamp(1.8rem, 3.4vw, 2.9rem)) with a muted 1.125rem lead held to 28rem, actions to the right on wide screens. It does not animate: it is on every page, and a fade would hide the title until JavaScript loads.
+- **Page header:** the Panchang 800 headline (`text-headline`) with a muted 1.125rem lead held to 28rem, actions to the right on wide screens. It does not animate: it is on every page, and a fade would hide the title until JavaScript loads.
 - **Pagination:** outline Previous and Next buttons either side of a mono "Page 2 of 5" with tabular figures.
 - **Unread count:** a mono figure on an `accent` pill (20px tall, "99+" past 99), on the user-menu button and its Notifications item. On phones, where that menu sits inside the ☰ menu, the ☰ button carries a plain accent dot. Screen readers get the number as text.
 - **Notification list:** one paper card (20px corners) with dashed rules between rows. Unread rows have a light `secondary` tint, a `primary` dot and semibold text; read rows are muted. Times are mono with tabular figures. Above it, a mono "3 unread" (or "All read") and the Mark all as read button.

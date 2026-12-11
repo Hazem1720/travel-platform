@@ -271,10 +271,7 @@ export default async function FlightDetailsPage({
         className="scroll-mt-24 space-y-4"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2
-            id="cabins-title"
-            className="text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold"
-          >
+          <h2 id="cabins-title" className="text-section font-extrabold">
             Cabins
           </h2>
           <p className="text-sm text-muted-foreground">

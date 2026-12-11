@@ -113,6 +113,16 @@
   --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);
 
+  /* Type roles for Panchang. It is very wide, so its sizes stay modest:
+     the hierarchy comes from the face and the mustard, not from scale. */
+  --text-display: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-headline: clamp(1.5rem, 2.4vw, 2.1rem);
+  --text-section: clamp(1.15rem, 1.6vw, 1.4rem);
+  --text-banner: clamp(1.75rem, 3.4vw, 2.5rem);
+  --text-closing: clamp(1.75rem, 3.6vw, 2.75rem);
+  --text-code: clamp(1.75rem, 4.6vw, 3.5rem);
+  --text-code-sm: clamp(1.5rem, 4.4vw, 2.75rem);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

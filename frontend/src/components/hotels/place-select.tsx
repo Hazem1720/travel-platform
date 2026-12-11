@@ -25,7 +25,7 @@ export function PlaceSelect({
     <span className="relative flex items-center">
       <span
         aria-hidden
-        className={`block truncate pr-10 font-heading text-[clamp(1.5rem,5.4vw,3.2rem)] leading-tight font-extrabold tracking-[-0.02em] ${label ? "" : "text-muted-foreground/45"}`}
+        className={`block truncate pr-10 font-heading text-code-sm leading-tight font-extrabold tracking-[-0.02em] ${label ? "" : "text-muted-foreground/75"}`}
       >
         {label ?? "Choose a city"}
       </span>

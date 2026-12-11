@@ -23,7 +23,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         <div className="relative flex h-full flex-col gap-8">
           <Logo />
           <div className="hidden lg:mt-auto lg:mb-40 lg:block">
-            <p className="font-heading text-[clamp(2rem,3.4vw,3.2rem)] leading-[1.04] font-extrabold tracking-[-0.02em]">
+            <p className="font-heading text-headline leading-[1.04] font-extrabold tracking-[-0.02em]">
               Your trip starts
               <br />
               <span className="text-accent">at the gate.</span>

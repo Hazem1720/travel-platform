@@ -60,7 +60,7 @@ export function LuggageTags() {
                 aria-hidden
                 className="absolute top-3 left-1/2 size-[18px] -translate-x-1/2 rounded-full bg-background shadow-[inset_0_0_0_3px_color-mix(in_oklch,var(--foreground),transparent_88%)]"
               />
-              <span className="font-heading text-5xl leading-[0.95] font-extrabold tracking-[-0.03em]">
+              <span className="font-heading text-4xl leading-[0.95] font-extrabold tracking-[-0.03em]">
                 {d.code}
               </span>
               <span className="text-xl font-bold">{d.city}</span>

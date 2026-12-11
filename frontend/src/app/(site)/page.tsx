@@ -98,7 +98,7 @@ export default async function HomePage() {
             <FadeIn>
               <h1
                 id="hero-title"
-                className="text-[clamp(2rem,4.4vw,3.7rem)] leading-[1.04] font-extrabold"
+                className="text-display leading-[1.04] font-extrabold"
               >
                 Plan the trip.
                 <br />
@@ -125,7 +125,7 @@ export default async function HomePage() {
             <FadeIn inView>
               <h2
                 id="tags-title"
-                className="text-[clamp(1.8rem,3.4vw,2.9rem)] leading-[1.05] font-extrabold"
+                className="text-headline leading-[1.05] font-extrabold"
               >
                 Pick a tag, we&apos;ll pack the rest
               </h2>
@@ -147,7 +147,7 @@ export default async function HomePage() {
             <FadeIn inView>
               <h2
                 id="plan-title"
-                className="text-[clamp(1.8rem,3.2vw,2.7rem)] leading-[1.06] font-extrabold"
+                className="text-headline leading-[1.06] font-extrabold"
               >
                 Book it, and it&apos;s already in the plan
               </h2>
@@ -203,7 +203,7 @@ export default async function HomePage() {
             <FadeIn inView>
               <h2
                 id="trips-title"
-                className="text-[clamp(1.8rem,3.4vw,2.9rem)] leading-[1.05] font-extrabold"
+                className="text-headline leading-[1.05] font-extrabold"
               >
                 Trips people shared
               </h2>
@@ -253,7 +253,7 @@ export default async function HomePage() {
       >
         <div
           aria-hidden
-          className="mb-10 flex w-max animate-marquee gap-10 font-heading text-[clamp(3.5rem,11vw,8rem)] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap motion-reduce:animate-none"
+          className="mb-10 flex w-max animate-marquee gap-10 font-heading text-[clamp(2.75rem,8vw,5.5rem)] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap motion-reduce:animate-none"
         >
           {[...codes, ...codes].map((c, i) => (
             <span
@@ -274,7 +274,7 @@ export default async function HomePage() {
           <FadeIn inView>
             <h2
               id="close-title"
-              className="text-[clamp(2.2rem,5vw,4rem)] leading-none font-extrabold"
+              className="text-closing leading-none font-extrabold"
             >
               Where to next?
             </h2>

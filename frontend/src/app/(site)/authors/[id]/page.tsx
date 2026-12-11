@@ -69,7 +69,7 @@ export default async function AuthorPage({
             {initials(author.name)}
           </span>
           <div className="min-w-0 space-y-1">
-            <h1 className="text-[clamp(1.8rem,3.4vw,2.9rem)] leading-[1.05] font-extrabold text-balance">
+            <h1 className="text-headline leading-[1.05] font-extrabold text-balance">
               {author.name}
             </h1>
             <p className="font-semibold text-chrome-muted">
@@ -85,7 +85,7 @@ export default async function AuthorPage({
                 <dt className="font-mono text-[11px] font-semibold tracking-[0.12em] text-chrome-muted uppercase">
                   {s.l}
                 </dt>
-                <dd className="font-heading text-3xl font-extrabold tabular-nums">
+                <dd className="font-heading text-2xl font-extrabold tabular-nums">
                   {s.v}
                 </dd>
               </div>
@@ -96,10 +96,7 @@ export default async function AuthorPage({
       </header>
 
       <section aria-labelledby="stories-title" className="space-y-4">
-        <h2
-          id="stories-title"
-          className="text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold"
-        >
+        <h2 id="stories-title" className="text-section font-extrabold">
           Stories
         </h2>
         {posts.data.length ? (
@@ -120,10 +117,7 @@ export default async function AuthorPage({
       </section>
 
       <section aria-labelledby="trips-title" className="space-y-4">
-        <h2
-          id="trips-title"
-          className="text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold"
-        >
+        <h2 id="trips-title" className="text-section font-extrabold">
           Shared trips
         </h2>
         {itineraries.data.length ? (

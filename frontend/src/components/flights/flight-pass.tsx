@@ -61,7 +61,7 @@ export function FlightPass({
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(48px,0.8fr)_minmax(0,1fr)] items-center gap-3 py-5">
           <div className="min-w-0">
             <p className={label}>From</p>
-            <p className="font-heading text-[clamp(1.6rem,6vw,4.2rem)] leading-none font-extrabold tracking-[-0.02em]">
+            <p className="font-heading text-code-sm leading-none font-extrabold tracking-[-0.02em]">
               {from.code}
             </p>
             <p className="mt-1 truncate font-semibold text-muted-foreground">
@@ -88,7 +88,7 @@ export function FlightPass({
           </div>
           <div className="min-w-0 text-right">
             <p className={label}>To</p>
-            <p className="font-heading text-[clamp(1.6rem,6vw,4.2rem)] leading-none font-extrabold tracking-[-0.02em]">
+            <p className="font-heading text-code-sm leading-none font-extrabold tracking-[-0.02em]">
               {to.code}
             </p>
             <p className="mt-1 truncate font-semibold text-muted-foreground">

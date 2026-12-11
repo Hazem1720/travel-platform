@@ -139,10 +139,10 @@ export default async function MyItineraryPage({
 
       <header className="overflow-hidden rounded-[22px] bg-chrome text-chrome-foreground">
         <div className="space-y-3 px-6 pt-7 pb-8 sm:px-8">
-          <p className="font-heading text-[clamp(1.6rem,4vw,2.6rem)] leading-none font-extrabold">
+          <p className="font-heading text-headline leading-none font-extrabold">
             {tripCode(trip.countries)}
           </p>
-          <h1 className="max-w-3xl text-[clamp(1.8rem,3.4vw,2.9rem)] leading-[1.05] font-extrabold text-balance">
+          <h1 className="max-w-3xl text-headline leading-[1.05] font-extrabold text-balance">
             {trip.title}
           </h1>
           <p className="font-semibold text-chrome-muted">
@@ -170,10 +170,7 @@ export default async function MyItineraryPage({
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
         <section aria-labelledby="days-title" className="space-y-4">
-          <h2
-            id="days-title"
-            className="text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold"
-          >
+          <h2 id="days-title" className="text-section font-extrabold">
             Day by day
           </h2>
           {days.length === 0 && (
