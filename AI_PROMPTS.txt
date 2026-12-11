@@ -1922,3 +1922,14 @@ ok i think the homepage is two short what do u think adn make sure the demo anim
 How the output was used:
 Claude compared the homepage trip-planner illustration with the real trip page and changed its look, not its story or timing: days became teal chrome stubs with "Day n", the date and the airport code (CDG, HND) in mustard Fraunces, as on the trip page; the trip title is Fraunces; every amount is "EUR 12.00" style with the currency code first (zero amounts in grey) instead of "$389" and "Free"; the "Left to spend" budget became a mustard card with a mono caps label and Fraunces figures; the window's big drop shadow and the dragged card's lift shadow were replaced by the 1px edge and a 2px ring; the tray card keeps its time and price each on one line. Watched full Paris and Tokyo loops at 1440px in light and dark and the compact layout at 375px; drag targets still line up. Typecheck and eslint clean. DESIGN.md gains a Trip Planner Demo section. The new homepage sections are a separate PR.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+ok i think the homepage is two short what do u think adn make sure the demo animation for trips for example matches our website
+(after Claude proposed two new sections and a demo fix) Yes, do both
+How the output was used:
+Claude agreed the homepage was short (about four screens, five sections) and that hotels and the blog were missing from it. It added two sections fed by real data on the same 5-minute ISR as the shared trips: "Places to stay" (each course city searched for one night two weeks out for two guests, best-rated hotel per city, top three shown, TEST data left out) drawn with a new StayCard cut like the destination postcards (ring, dashed perforation, no shadow, Fraunces price), and "Stories from the road" reusing the blog's PostCard for the three newest stories. Both fall back to a link when the backend is unreachable. A hotel without a photo shows the shorter chrome city placeholder and the stub drops the repeated city. Checked at 1440px in both themes and at 375px (no sideways scroll); typecheck, eslint and the Impeccable detector (only the existing decorative marquee) are clean. DESIGN.md and the home page brief describe the sections. The planner demo fix is a separate PR.
+================================================

@@ -4,10 +4,14 @@ import { ArrowRight, BedDouble, Coins, PlaneLanding } from "lucide-react";
 import { BoardingPassSearch } from "@/components/home/boarding-pass-search";
 import { DestinationPostcards } from "@/components/home/destination-postcards";
 import { PlannerDemo } from "@/components/home/planner-demo";
+import { StayCard } from "@/components/home/stay-card";
+import { PostCard } from "@/components/blog/post-card";
 import { TripCard } from "@/components/itineraries/trip-card";
 import { FadeIn, Stagger, StaggerItem } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import { publicApi } from "@/lib/api/server";
+import type { Schema } from "@/lib/api/types";
+import type { PostPage, PostSummary } from "@/lib/blog";
 import { DESTINATIONS } from "@/lib/destinations";
 import {
   cityName,
@@ -19,9 +23,10 @@ import {
 import { SITE } from "@/lib/site";
 
 // Rendering: ISR, regenerated at most every 5 minutes, for the newest
-// shared trips. Everything else here is the same for every visitor; clocks,
+// shared trips, the hotels to stay at and the newest stories. Everything else here is the same for every visitor; clocks,
 // dates and animations run in the browser. `next build` runs without the
-// backend, so the trips fall back to a link until the first regeneration.
+// backend, so those sections fall back to a link until the first
+// regeneration.
 export const revalidate = 300;
 
 const PLAN_POINTS = [
@@ -58,6 +63,61 @@ async function loadSharedTrips(): Promise<PublicTripPage["data"]> {
   }
 }
 
+type HotelResult = Schema<"HotelSearchResultDto">;
+
+/**
+ * Three hotels to stay at: each course city is searched for one night two
+ * weeks out for two guests, and the best-rated hotel of each city is kept,
+ * so the three come from different cities. Test data is left out.
+ */
+async function loadStays(): Promise<{ hotel: HotelResult; city: string }[]> {
+  const day = (offset: number) =>
+    new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+  const checkIn = day(14);
+  const checkOut = day(15);
+  const better = (a: HotelResult, b: HotelResult) =>
+    b.ratingAverage - a.ratingAverage ||
+    b.ratingCount - a.ratingCount ||
+    a.fromPricePerNight - b.fromPricePerNight;
+  try {
+    const perCity = await Promise.all(
+      DESTINATIONS.map(async (d) => {
+        const city = d.city.toLowerCase().replace(/ /g, "_");
+        const { data } = await publicApi.GET("/api/hotels/search", {
+          params: {
+            query: { city, checkIn, checkOut, guests: 2, rooms: 1, limit: 10 },
+          },
+        });
+        const best = (data?.data ?? [])
+          .filter((h) => !h.name.startsWith("TEST "))
+          .sort(better)[0];
+        return best ? { hotel: best, city: d.city } : null;
+      }),
+    );
+    return perCity
+      .filter((s) => s !== null)
+      .sort((a, b) => better(a.hotel, b.hotel))
+      .slice(0, 3);
+  } catch {
+    return [];
+  }
+}
+
+/** The newest 3 published stories, or none. */
+async function loadStories(): Promise<PostSummary[]> {
+  try {
+    const { data, response } = await publicApi.GET("/api/posts", {
+      params: { query: { page: 1, limit: 3 } },
+    });
+    if (!response.ok) return [];
+    return ((data as unknown as PostPage | undefined)?.data ?? []).filter(
+      (p) => !p.title.startsWith("TEST "),
+    );
+  } catch {
+    return [];
+  }
+}
+
 /** The three livery stripes sweeping through a band. */
 function LiveryStripes() {
   return (
@@ -80,7 +140,11 @@ function LiveryStripes() {
 }
 
 export default async function HomePage() {
-  const trips = await loadSharedTrips();
+  const [trips, stays, stories] = await Promise.all([
+    loadSharedTrips(),
+    loadStays(),
+    loadStories(),
+  ]);
   const codes = DESTINATIONS.map((d) => d.code);
   return (
     // Full-bleed bands, edge to edge between the header and footer. cqw is
@@ -242,6 +306,88 @@ export default async function HomePage() {
           >
             <Link href="/itineraries">
               See all shared trips <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="stays-title"
+        className="bg-muted py-24 lg:py-28"
+      >
+        <div className="container-page">
+          <div className="mb-10 grid items-end gap-4 lg:grid-cols-[1fr_0.75fr]">
+            <FadeIn inView>
+              <h2
+                id="stays-title"
+                className="text-headline leading-[1.05] font-bold"
+              >
+                Places to stay
+              </h2>
+            </FadeIn>
+            <FadeIn inView delay={0.1}>
+              <p className="max-w-md text-lg text-muted-foreground">
+                The best-rated hotel in each city, with the cheapest room for
+                two on a night in two weeks.
+              </p>
+            </FadeIn>
+          </div>
+          {stays.length > 0 && (
+            <Stagger className="grid gap-6 md:grid-cols-3">
+              {stays.map(({ hotel, city }) => (
+                <StaggerItem key={hotel.id}>
+                  <StayCard hotel={hotel} city={city} />
+                </StaggerItem>
+              ))}
+            </Stagger>
+          )}
+          <Button
+            asChild
+            variant={stays.length ? "ghost" : "outline"}
+            size="lg"
+            className="mt-6 rounded-xl font-bold"
+          >
+            <Link href="/hotels">
+              Search all hotels <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
+      <section aria-labelledby="stories-title" className="py-24 lg:py-28">
+        <div className="container-page">
+          <div className="mb-10 grid items-end gap-4 lg:grid-cols-[1fr_0.75fr]">
+            <FadeIn inView>
+              <h2
+                id="stories-title"
+                className="text-headline leading-[1.05] font-bold"
+              >
+                Stories from the road
+              </h2>
+            </FadeIn>
+            <FadeIn inView delay={0.1}>
+              <p className="max-w-md text-lg text-muted-foreground">
+                What travellers saw, ate and would do again, newest first.
+              </p>
+            </FadeIn>
+          </div>
+          {stories.length > 0 && (
+            <Stagger className="grid gap-6 md:grid-cols-3">
+              {stories.map((post) => (
+                <StaggerItem key={post._id}>
+                  <PostCard post={post} />
+                </StaggerItem>
+              ))}
+            </Stagger>
+          )}
+          <Button
+            asChild
+            variant={stories.length ? "ghost" : "outline"}
+            size="lg"
+            className="mt-6 rounded-xl font-bold"
+          >
+            <Link href="/blog">
+              Read all stories <ArrowRight />
             </Link>
           </Button>
         </div>
