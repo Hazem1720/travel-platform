@@ -1,4 +1,5 @@
 import {
+  loadOfficialData,
   loadReferenceData,
   parseCsv,
   ReferenceData,
@@ -6,13 +7,38 @@ import {
 } from './reference-data';
 
 describe('reference seed data (GEN-12)', () => {
+  const official = loadOfficialData();
   const data = loadReferenceData();
 
+  it('keeps the official datasets exactly as published', () => {
+    expect(official.countries).toHaveLength(8);
+    expect(official.cities).toHaveLength(8);
+    expect(official.airports).toHaveLength(8);
+    expect(official.attractions).toHaveLength(8);
+    expect(official.cities.map((c) => c._id)).not.toContain('luxor');
+  });
+
+  it('adds Luxor and LXR for the evaluation Seed List after the official rows', () => {
+    expect(data.cities).toHaveLength(9);
+    expect(data.airports).toHaveLength(9);
+    expect(data.cities.slice(0, 8)).toEqual(official.cities);
+    expect(data.cities[8]).toEqual({
+      _id: 'luxor',
+      name: 'Luxor',
+      countryCode: 'EG',
+    });
+    expect(data.airports[8]).toEqual({
+      _id: 'LXR',
+      name: 'Luxor International Airport',
+      cityId: 'luxor',
+      countryCode: 'EG',
+      timeZone: 'Africa/Cairo',
+    });
+    expect(data.countries).toEqual(official.countries);
+    expect(data.attractions).toEqual(official.attractions);
+  });
+
   it('contains every record of the official datasets', () => {
-    expect(data.countries).toHaveLength(8);
-    expect(data.cities).toHaveLength(8);
-    expect(data.airports).toHaveLength(8);
-    expect(data.attractions).toHaveLength(8);
     expect(data.airports.map((a) => a._id)).toEqual(
       expect.arrayContaining([
         'CAI',

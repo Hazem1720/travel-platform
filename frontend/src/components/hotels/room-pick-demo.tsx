@@ -5,6 +5,7 @@ import { Check } from "lucide-react";
 import { Bar, Roll, Stage, Swap, type Act } from "@/components/stageshow/kit";
 
 import "./room-pick-demo.css";
+import { formatCents } from "@/lib/money";
 
 // A Stageshow demo for the empty hotel search: how picking rooms works, drawn
 // as the real room picker in miniature. Beats: the pointer ticks the Double,
@@ -19,14 +20,11 @@ import "./room-pick-demo.css";
 type S = { double: boolean; twin: boolean };
 
 const ROOMS = [
-  { key: "double", type: "Double", no: "101", total: 30000, night: "$100" },
-  { key: "twin", type: "Twin", no: "102", total: 27000, night: "$90" },
+  { key: "double", type: "Double", no: "101", total: 30000, night: 10000 },
+  { key: "twin", type: "Twin", no: "102", total: 27000, night: 9000 },
 ] as const;
 
-const usd = (cents: number) =>
-  new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(
-    cents / 100,
-  );
+const usd = (cents: number) => formatCents(cents);
 
 async function script(a: Act<S>) {
   await a.wait(800);
@@ -88,7 +86,7 @@ export function RoomPickDemo() {
                     <span className="rpd-room__price">
                       <span className="rpd-fare">{usd(r.total)}</span>
                       <span className="rpd-room__night">
-                        {r.night} × 3 nights
+                        {formatCents(r.night)} × 3 nights
                       </span>
                     </span>
                   </div>

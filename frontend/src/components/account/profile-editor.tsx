@@ -16,6 +16,7 @@ import { ApiError, api, errorMessage, unwrap } from "@/lib/api/client";
 import type { FieldErrors } from "@/lib/api/errors";
 import { CURRENCIES, type Currency } from "@/lib/itineraries/edit";
 import { FIELD_TILE } from "@/lib/field-styles";
+import { PLATFORM_CURRENCY_NAME } from "@/lib/money";
 
 /**
  * ACC-09: edit my name, phone and preferred currency. Saved only when every
@@ -117,7 +118,7 @@ export function ProfileEditor({
             label="Preferred currency"
             htmlFor="p-currency"
             errors={errors.preferredCurrency}
-            hint="Trip budgets are shown in it. Booking prices stay in US dollars."
+            hint={`Trip budgets are shown in it. Booking prices stay in ${PLATFORM_CURRENCY_NAME}.`}
           >
             <NativeSelect
               id="p-currency"
