@@ -67,16 +67,18 @@ export function evalDatabase(): { uri: string; name: string } {
 }
 
 /**
- * Points this process at the evaluation database, in EGP, with email off.
+ * Points this process at the evaluation database, in EGP. Email is off unless
+ * `email` is true: the seed scripts must not email the evaluation accounts,
+ * but the running server (eval:start) keeps the SMTP test inbox from
+ * backend/.env so the email bonuses (GEN-01-B, ACC-02, ACC-07) can be shown.
  * Must run before AppModule is imported (ConfigModule reads process.env then).
  */
-export function useEvaluationEnv(): string {
+export function useEvaluationEnv({ email = false } = {}): string {
   loadDotEnv();
   const db = evalDatabase();
   process.env.MONGODB_URI = db.uri;
   process.env.PLATFORM_CURRENCY = PLATFORM_CURRENCY;
-  // Seeding must not email the evaluation accounts.
-  process.env.SMTP_HOST = '';
+  if (!email) process.env.SMTP_HOST = '';
   return db.name;
 }
 

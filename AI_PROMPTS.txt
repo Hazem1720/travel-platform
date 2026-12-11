@@ -1956,3 +1956,15 @@ How the output was used:
 Claude checked the five open PRs (#335-#339: mergeable, CI green, none merged) and the pushed evaluation-seed branch, then finished the branch: an AI_PROMPTS entry for Mohamad's seed scripts and evaluation/README.md, the runbook for the evaluation. The README covers which database the scripts use (wayfare-eval, never the shared one), the backend/.env and frontend/.env.local values they need, each eval:* command, what evaluation/output holds and that it must never be committed, the day setup from the instructor's email (stripe listen forwarding to localhost:3000/api/payments/webhook with its whsec_ in STRIPE_WEBHOOK_SECRET, the frontend with NEXT_PUBLIC_PLATFORM_CURRENCY=EGP, Swagger at /api/docs, the Stripe dashboard and a DB viewer open) and a checklist for the day before and just before the slot. Backend build, eslint and all 1180 unit tests pass on the branch.
 Claude ran the runbook end to end on this machine with a stand-in date (D = 2026-12-20): eval:reset seeded wayfare-eval, every seeded login worked through the API (U3 refused as suspended), U1's bookings showed in EGP in the browser, and eval:files made the upload files. eval:check then stopped at 73/74 because FX1 could never pass: the scripts read the exchangerates collection while the rates are stored in exchange_rates, so eval:check never found them and eval:reset did not keep them. Claude fixed the name in both; after eval:slot, eval:check reports 74/74. The frontend next build output was saved to evaluation/output for the BUILD row, and the README says how to make it.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Hasan Saeid
+Tool: Claude Code
+Related Requirement: GEN-12
+Prompt:
+memo's limit is finished, so please i want to take over and finish everything left, he told me that he made me an admin, so i think we have access to everything
+do whats left dont leave anything for any one suppose im the one who will submit
+(with the evaluation pack xlsx) this is the data that uni gave us is it here ??
+How the output was used:
+Claude merged the handover PRs (#335-#340) into develop after CI passed on each, rebuilding AI_PROMPTS.txt each time and keeping both homepage sections where #335 and #336 met in DESIGN.md. It then compared the university's evaluation pack (Seed List sheet, 81 rows) with eval:check: every seeded row is checked, and the rest are prepared another way. Two gaps were fixed. eval:start turned email off like the seed scripts, so the email bonuses (GEN-01-B, ACC-02, ACC-07) could not be shown during the evaluation; now only the seed scripts turn it off. The runbook now covers the rows that are not seeded (NEW-MOD, AL3/H3, EMPTY, FXF with FXRATES_URL, REN1-REN3, BUILD, BON-MAIL, BON-CHG with FB1/FB3 to F8/F11, BON-AN by booking creation date) and the SMTP test inbox. Backend build and eslint clean.
+================================================
