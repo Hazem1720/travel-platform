@@ -130,9 +130,13 @@ export default async function HotelBookingPage({
               }}
             />
           )}
-          {booking.status === "PendingPayment" && !pending && (
+          {/* F32: also once the server has marked it Expired (the minute
+              job, or the traveller released it), not only in the minute
+              before that. */}
+          {((booking.status === "PendingPayment" && !pending) ||
+            booking.status === "Expired") && (
             <Alert variant="destructive">
-              <AlertTitle>The 10-minute hold has ended</AlertTitle>
+              <AlertTitle>The hold has ended</AlertTitle>
               <AlertDescription>
                 The rooms were released.{" "}
                 <Link

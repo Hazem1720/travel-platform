@@ -140,9 +140,13 @@ export default async function FlightBookingPage({
               again={{ href: searchAgain, label: "Search this route again" }}
             />
           )}
-          {booking.status === "PendingPayment" && !pending && (
+          {/* F32: also once the server has marked it Expired (the minute
+              job, or the traveller released it), not only in the minute
+              before that. */}
+          {((booking.status === "PendingPayment" && !pending) ||
+            booking.status === "Expired") && (
             <Alert variant="destructive">
-              <AlertTitle>The 10-minute hold has ended</AlertTitle>
+              <AlertTitle>The hold has ended</AlertTitle>
               <AlertDescription>
                 The seats were released.{" "}
                 <Link
