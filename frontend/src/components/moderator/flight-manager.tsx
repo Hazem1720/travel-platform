@@ -23,6 +23,7 @@ import {
 import { CABINS, type CabinCategory } from "@/lib/flights/search";
 import { cn } from "@/lib/utils";
 import { FIELD_TILE_COMPACT } from "@/lib/field-styles";
+import { PLATFORM_CURRENCY_SYMBOL } from "@/lib/money";
 
 type Flight = Schema<"FlightDto">;
 type Cabin = Schema<"CabinDto">;
@@ -457,7 +458,10 @@ function CabinTile({
             }}
             className="grid grid-cols-2 gap-2"
           >
-            <FormField label="Price ($)" htmlFor={`cp-${cabin._id}`}>
+            <FormField
+              label={`Price (${PLATFORM_CURRENCY_SYMBOL})`}
+              htmlFor={`cp-${cabin._id}`}
+            >
               <Input
                 id={`cp-${cabin._id}`}
                 type="number"
@@ -576,7 +580,10 @@ function AddCabinForm({
           className={`${FIELD_TILE_COMPACT} tabular-nums`}
         />
       </FormField>
-      <FormField label="Price ($)" htmlFor={`ac-price-${flightId}`}>
+      <FormField
+        label={`Price (${PLATFORM_CURRENCY_SYMBOL})`}
+        htmlFor={`ac-price-${flightId}`}
+      >
         <Input
           id={`ac-price-${flightId}`}
           type="number"
