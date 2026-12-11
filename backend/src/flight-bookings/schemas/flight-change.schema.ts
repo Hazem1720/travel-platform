@@ -2,6 +2,7 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument, Schema as MongooseSchema, Types } from 'mongoose';
 import { BookingStatus } from '../../common/enums/booking-status.enum';
 import { BookingSegment, BookingSegmentSchema } from './flight-booking.schema';
+import { platformCurrency } from '../../common/helpers/money';
 
 // FLT-27 (bonus): one change of a Confirmed flight booking. The new seats
 // are held while it waits for the fare difference (PendingPayment, 10
@@ -58,7 +59,7 @@ export class FlightChange {
   @Prop({ type: Number, required: true })
   difference: number;
 
-  @Prop({ type: String, required: true, default: 'USD' })
+  @Prop({ type: String, required: true, default: () => platformCurrency() })
   currency: string;
 
   @Prop({ type: Date, default: null })
