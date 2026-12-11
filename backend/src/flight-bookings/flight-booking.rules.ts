@@ -1,5 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 import { CabinCategory } from '../flights/schemas/flight.schema';
+import { platformCurrency } from '../common/helpers/money';
 
 // Business rules for flight search and booking (FLT-11, FLT-12, FLT-15,
 // FLT-19, FLT-21). Pure functions: no database, so they are unit tested on
@@ -238,7 +239,8 @@ export interface SegmentPrice {
 }
 
 export interface PriceBreakdown {
-  currency: 'USD';
+  // PAY-04: the platform currency (PLATFORM_CURRENCY, USD unless set).
+  currency: string;
   segments: SegmentPrice[];
   fares: number;
   baggageFees: number;
@@ -307,7 +309,7 @@ export function priceBooking(
   const fares = sum(priced.map((s) => s.fares));
   const baggageFees = sum(priced.map((s) => s.baggageFees));
   return {
-    currency: 'USD',
+    currency: platformCurrency(),
     segments: priced,
     fares,
     baggageFees,

@@ -15,6 +15,7 @@ import { badImage } from "@/lib/upload";
 
 import { TiersEditor, type Tier } from "./tiers-editor";
 import { FIELD_TILE } from "@/lib/field-styles";
+import { PLATFORM_CURRENCY_SYMBOL } from "@/lib/money";
 
 const card =
   "grid gap-5 rounded-[20px] border bg-card p-5 text-card-foreground sm:p-6";
@@ -192,7 +193,7 @@ export function BaggagePolicyForm({ airline }: { airline: Airline }) {
       <h2 className={title}>Extra bags</h2>
       <div className="grid grid-cols-2 gap-4">
         <FormField
-          label="Price per bag ($)"
+          label={`Price per bag (${PLATFORM_CURRENCY_SYMBOL})`}
           htmlFor="b-price"
           errors={errors.extraBagPrice}
         >
