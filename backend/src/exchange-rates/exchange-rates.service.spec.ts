@@ -23,7 +23,12 @@ describe('ExchangeRatesService (ITN-18)', () => {
   });
 
   function setup(
-    opts: { cachedToday?: boolean; older?: boolean; key?: string } = {},
+    opts: {
+      cachedToday?: boolean;
+      older?: boolean;
+      key?: string;
+      url?: string;
+    } = {},
   ) {
     const docs: any[] = [];
     if (opts.older) {
@@ -53,7 +58,13 @@ describe('ExchangeRatesService (ITN-18)', () => {
       })),
     };
     const config = {
-      get: jest.fn(() => ('key' in opts ? opts.key : 'test-key')),
+      get: jest.fn((name: string) =>
+        name === 'FXRATES_URL'
+          ? opts.url
+          : 'key' in opts
+            ? opts.key
+            : 'test-key',
+      ),
     };
     return {
       service: new ExchangeRatesService(model as any, config as any),
@@ -86,6 +97,27 @@ describe('ExchangeRatesService (ITN-18)', () => {
     const url = String((global.fetch as jest.Mock).mock.calls[0][0]);
     expect(url).toContain('base=USD');
     expect(url).toContain('api_key=test-key');
+  });
+
+  it('calls FXRATES_URL instead of FXRatesAPI when it is set', async () => {
+    apiAnswers(200, { success: true, base: 'USD', rates: RATES });
+    const { service } = setup({ url: 'http://127.0.0.1:9/latest' });
+    await service.getRates();
+    const url = String((global.fetch as jest.Mock).mock.calls[0][0]);
+    expect(url.startsWith('http://127.0.0.1:9/latest?')).toBe(true);
+    expect(url).toContain('api_key=test-key');
+  });
+
+  it('uses the last cached rates when FXRATES_URL does not answer', async () => {
+    global.fetch = jest.fn(async () => {
+      throw new TypeError('fetch failed');
+    }) as any;
+    const { service } = setup({
+      older: true,
+      url: 'http://127.0.0.1:9/latest',
+    });
+    const rates = await service.getRates();
+    expect(rates).toMatchObject({ date: '2026-11-10', stale: true });
   });
 
   it('uses the last cached rates and their older date when the API is down (wrong key)', async () => {

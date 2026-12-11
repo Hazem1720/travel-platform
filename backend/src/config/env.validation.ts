@@ -82,6 +82,14 @@ class EnvironmentVariables {
   })
   STRIPE_WEBHOOK_SECRET?: string;
 
+  // ITN-18: replaces the FXRatesAPI address. Only for showing the API
+  // failing (point it at an address that does not answer); unset normally.
+  @IsOptional()
+  @Matches(/^https?:\/\/\S+$/, {
+    message: 'FXRATES_URL must be an http(s) URL',
+  })
+  FXRATES_URL?: string;
+
   // ACC-02 (bonus): where the API is reached, for the email verification
   // link. Default http://localhost:PORT.
   @IsOptional()
