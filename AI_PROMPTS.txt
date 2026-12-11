@@ -1911,3 +1911,14 @@ Prompt:
 How the output was used:
 Claude added an optional FXRATES_URL backend setting that replaces the FXRatesAPI address (validated as an http(s) URL at startup, documented in .env.example, unset normally). Pointing it at an address that does not answer makes the fetch fail, so the app falls back to the latest cached rates marked with their date, or answers 503 when none are cached; the key never changes or leaves the backend. Two new unit tests: the override address is called with the key, and a failing override falls back to cached rates as stale. Exchange-rate and config tests pass (20), eslint clean.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+ok i think the homepage is two short what do u think adn make sure the demo animation for trips for example matches our website
+(after Claude proposed two new sections and a demo fix) Yes, do both
+How the output was used:
+Claude compared the homepage trip-planner illustration with the real trip page and changed its look, not its story or timing: days became teal chrome stubs with "Day n", the date and the airport code (CDG, HND) in mustard Fraunces, as on the trip page; the trip title is Fraunces; every amount is "EUR 12.00" style with the currency code first (zero amounts in grey) instead of "$389" and "Free"; the "Left to spend" budget became a mustard card with a mono caps label and Fraunces figures; the window's big drop shadow and the dragged card's lift shadow were replaced by the 1px edge and a 2px ring; the tray card keeps its time and price each on one line. Watched full Paris and Tokyo loops at 1440px in light and dark and the compact layout at 375px; drag targets still line up. Typecheck and eslint clean. DESIGN.md gains a Trip Planner Demo section. The new homepage sections are a separate PR.
+================================================
