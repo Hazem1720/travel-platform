@@ -1,3 +1,4 @@
+import { localDate } from '../common/helpers/time-zone';
 import { ConflictException, ForbiddenException } from '@nestjs/common';
 import { Types } from 'mongoose';
 import { BookingStatus } from '../common/enums/booking-status.enum';
@@ -82,7 +83,13 @@ describe('Cancel a flight (FLT-06)', () => {
     };
     const flightsService = {
       getOwned: o.getOwned ?? jest.fn(async () => f),
-      toViews: jest.fn(async (list: any[]) => list),
+      // GEN-06: the real toViews adds the departure airport's local date.
+      toViews: jest.fn(async (list: any[]) =>
+        list.map((f) => ({
+          ...f,
+          departureDate: localDate(f.departureAt, 'Africa/Cairo'),
+        })),
+      ),
     };
     const payments = {
       releaseInventory: jest.fn(async () => undefined),
