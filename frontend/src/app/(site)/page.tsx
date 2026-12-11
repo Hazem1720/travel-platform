@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BedDouble, Coins, PlaneLanding } from "lucide-react";
 
 import { BoardingPassSearch } from "@/components/home/boarding-pass-search";
-import { LuggageTags } from "@/components/home/luggage-tags";
+import { DestinationPostcards } from "@/components/home/destination-postcards";
 import { PlannerDemo } from "@/components/home/planner-demo";
 import { TripCard } from "@/components/itineraries/trip-card";
 import { FadeIn, Stagger, StaggerItem } from "@/components/motion";
@@ -127,17 +127,17 @@ export default async function HomePage() {
                 id="tags-title"
                 className="text-headline leading-[1.05] font-bold"
               >
-                Pick a tag, we&apos;ll pack the rest
+                Pick a city, we&apos;ll pack the rest
               </h2>
             </FadeIn>
             <FadeIn inView delay={0.1}>
               <p className="max-w-md text-lg text-muted-foreground">
-                Eight cities to start. The clock on each tag is the local time
-                there right now.
+                Eight cities to start, with the local time there right now and
+                whether the sun is up.
               </p>
             </FadeIn>
           </div>
-          <LuggageTags />
+          <DestinationPostcards />
         </div>
       </section>
 
