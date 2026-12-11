@@ -1819,3 +1819,13 @@ not now i need u to test first on everything / Yes, fix all three
 How the output was used:
 During the full release test a TEST airline cancelled a TEST flight leaving New York at 21:00 on 28 Dec, and the passenger's notification said the flight was "on 2026-12-29": the UTC date. Four places built a flight's date with toISOString().slice(0, 10): the airline-cancellation notice, the traveller-cancellation notice, the flight-change notice and the passenger CSV file name. Claude added local-departure-date.ts (looks up the departure airport's time zone and uses the shared localDate helper, the same way flight-confirmation.service.ts already does), used it in the traveller-cancellation and flight-change notices, and used the departureDate that FlightsService.toViews already gives (the airport's local date) for the airline cancellation and the CSV name. The specs' mocks now give a time zone; the traveller-cancellation spec checks that a flight leaving Cairo at 23:30 UTC on 5 Dec is described as 6 Dec, and that check fails on the old code. Backend build, eslint and all unit tests pass.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-10
+Prompt:
+not now i need u to test first on everything / Yes, fix all three
+How the output was used:
+During the full release test an admin hid a TEST story, and its author (and the admin) then got "Page not found" on the story page, although GEN-10 says hidden content stays visible to its author and admins and the backend does return it to them. The story page is cached for 5 minutes and always loads as a guest, so drafts showed the same 404 (BLG-03). Reading the login there would break the caching, so Claude moved the story's markup into components/blog/story-article.tsx, kept /blog/[id] cached for published stories, and added /blog/[id]/private, rendered per request with the visitor's login (noindex), which shows "Hidden by a moderator, only you and admins can see it" or "Draft, only you can see it". My stories' View and the admin reports' "Open in context" use it for hidden stories and drafts. Checked in the running app with TEST accounts (deleted afterwards): the admin hid a reported TEST story from the Reports page and History links to the private view; the author sees the hidden story and a draft there; another traveller gets Page not found for both; a guest is sent to log in and back; a published story renders as before. Frontend typecheck, eslint and the Impeccable detector are clean.
+================================================
