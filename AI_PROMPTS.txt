@@ -1803,6 +1803,16 @@ Claude found Hasan's four design-review PRs (#324 to #327) merged and the releas
 Date: 2026-12-11
 Student: Mohamad Amr Khallaf
 Tool: Claude Code
+Related Requirement: BLG-05
+Prompt:
+not now i need u to test first on everything / and payment right / Yes, fix all three
+How the output was used:
+During the full release test Claude posted a comment on a TEST story as a second TEST traveller and the story page crashed with "Something went wrong" (TypeError reading author.id in the Comments list). POST /api/posts/{id}/comments answers with the stored comment (authorId, no author object), unlike the comments list, and the component put that reply straight into the list. The component now adds the new comment with the logged-in user as its author. Checked in the running app: the second comment appears under "TEST Other Traveller", the count goes to 2 and the edit and delete buttons show; liking and reporting the story work. Frontend typecheck and eslint are clean. The TEST accounts, story and comments were deleted afterwards.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
 Related Requirement: GEN-06
 Prompt:
 not now i need u to test first on everything / Yes, fix all three
