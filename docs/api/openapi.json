@@ -2476,7 +2476,7 @@
       "get": {
         "operationId": "AirlineFlightsController_list",
         "summary": "Your airline's flights, next departure first (FLT-03)",
-        "description": "Paginated, 10 per page. Optional ?status filter.",
+        "description": "Paginated, 10 per page. Optional filters: ?status, ?number (flight number or its beginning), ?from and ?to (IATA), ?date (local departure date).",
         "parameters": [
           {
             "name": "id",
@@ -2531,6 +2531,46 @@
               ],
               "type": "string"
             }
+          },
+          {
+            "name": "number",
+            "required": false,
+            "in": "query",
+            "description": "Flight number or its beginning (NP1 finds NP101, NP120...)",
+            "schema": {
+              "example": "NP1",
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Departure airport",
+            "schema": {
+              "example": "CAI",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Arrival airport",
+            "schema": {
+              "example": "DXB",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "required": false,
+            "in": "query",
+            "description": "Local departure date at the departure airport",
+            "schema": {
+              "example": "2026-12-01",
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2556,6 +2596,9 @@
                     "details": {
                       "status": [
                         "status must be one of the following values: ..."
+                      ],
+                      "from": [
+                        "from must be a 3-letter IATA code"
                       ]
                     },
                     "path": "/api/...",
@@ -3605,6 +3648,137 @@
           },
           "409": {
             "description": "The booking is no longer waiting for payment, or \"The hold has expired; please book again\"",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 409,
+                    "error": "Conflict",
+                    "message": "This booking is not waiting for payment",
+                    "path": "/api/...",
+                    "timestamp": "2026-11-08T10:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Payments"
+        ],
+        "security": [
+          {
+            "access_token": []
+          }
+        ]
+      }
+    },
+    "/api/bookings/{type}/{id}/release": {
+      "post": {
+        "operationId": "BookingPoliciesController_release",
+        "summary": "Release your hold before it ends (FLT-22, HTL-18)",
+        "description": "Gives up your PendingPayment booking now instead of waiting for the 10 minutes to end: it becomes Expired and its seats or rooms go back at once. An open card payment is cancelled at Stripe first; if it already went through, the booking is confirmed instead (status Confirmed in the answer).",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "6736f0a1c1a2b3c4d5e6fa10",
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "enum": [
+                "flight",
+                "hotel",
+                "flight-change"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HoldReleasedDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "type is not flight or hotel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 400,
+                    "error": "Bad Request",
+                    "message": "Validation failed (enum string is expected)",
+                    "path": "/api/...",
+                    "timestamp": "2026-11-08T10:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No session, an expired or revoked access token, or 30 minutes without activity (ACC-06)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 401,
+                    "error": "Unauthorized",
+                    "message": "Authentication required",
+                    "path": "/api/...",
+                    "timestamp": "2026-11-08T10:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a registered user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 403,
+                    "error": "Forbidden",
+                    "message": "You do not have permission for this action",
+                    "path": "/api/...",
+                    "timestamp": "2026-11-08T10:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such booking, or another user's booking",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "statusCode": 404,
+                    "error": "Not Found",
+                    "message": "Booking not found",
+                    "path": "/api/...",
+                    "timestamp": "2026-11-08T10:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The booking is no longer waiting for payment, or \"Your payment is still being processed, so the hold cannot be released\"",
             "content": {
               "application/json": {
                 "schema": {
@@ -19103,6 +19277,29 @@
           "bookingId",
           "accepted",
           "policiesAcceptedAt"
+        ]
+      },
+      "HoldReleasedDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "flight"
+          },
+          "bookingId": {
+            "type": "string",
+            "example": "6736f0a1c1a2b3c4d5e6fa10"
+          },
+          "status": {
+            "type": "string",
+            "example": "Expired",
+            "description": "Expired once released; Confirmed if the payment had already gone through"
+          }
+        },
+        "required": [
+          "type",
+          "bookingId",
+          "status"
         ]
       },
       "CreatedPaymentDto": {

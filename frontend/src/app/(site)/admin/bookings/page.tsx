@@ -162,8 +162,61 @@ export default async function AdminBookingsPage({
               {data.meta.total} booking{data.meta.total === 1 ? "" : "s"}
               {filtered ? " match" : ""}.
             </p>
-            <div className="overflow-x-auto rounded-[20px] border bg-card text-card-foreground">
-              <table className="w-full min-w-[880px] text-sm">
+            {/* F25: on phones each booking is a card, so Amount and Status are never off screen. */}
+            <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 md:hidden">
+              {data.data.map((b) => {
+                const s = BOOKING_STATUS[b.status] ?? {
+                  label: b.status,
+                  variant: "secondary" as const,
+                };
+                const Icon = b.type === "flight" ? Plane : BedDouble;
+                return (
+                  <li
+                    key={b._id}
+                    className="grid min-w-0 gap-2 rounded-[20px] border bg-card p-4 text-sm text-card-foreground"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="flex min-w-0 items-center gap-2">
+                        <Icon
+                          className="size-4 shrink-0 text-primary"
+                          aria-label={b.type === "flight" ? "Flight" : "Hotel"}
+                        />
+                        <span className="truncate font-mono font-semibold tabular-nums">
+                          {b.reference ?? "Not paid"}
+                        </span>
+                      </span>
+                      <Badge variant={s.variant}>{s.label}</Badge>
+                    </div>
+                    <div>
+                      <span className="block font-semibold">
+                        {b.provider.name}
+                      </span>
+                      <span className="block">{b.summary}</span>
+                      <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                        {stayDate(b.startDate.slice(0, 10))}
+                        {b.endDate.slice(0, 10) !== b.startDate.slice(0, 10) &&
+                          ` to ${stayDate(b.endDate.slice(0, 10))}`}
+                      </span>
+                    </div>
+                    <div className="flex items-end justify-between gap-3 border-t border-dashed pt-2">
+                      <span className="min-w-0">
+                        <span className="block truncate font-semibold">
+                          {b.user.name}
+                        </span>
+                        <span className="block truncate text-muted-foreground">
+                          {b.user.email}
+                        </span>
+                      </span>
+                      <span className="font-mono text-base font-semibold tabular-nums">
+                        {formatCents(b.amount)}
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="hidden overflow-x-auto rounded-[20px] border bg-card text-card-foreground md:block">
+              <table className="w-full min-w-[720px] text-sm">
                 <thead>
                   <tr className="border-b text-left">
                     {[

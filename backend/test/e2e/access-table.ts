@@ -109,6 +109,7 @@ export const ACCESS: Record<string, Access> = {
   'POST /api/activities/:id/images': 'user',
   'POST /api/bookings/:type/:id/accept-policies': 'user',
   'POST /api/bookings/:type/:id/pay': 'user',
+  'POST /api/bookings/:type/:id/release': 'user',
   'POST /api/favourites': 'user',
   'POST /api/flight-bookings': 'user',
   'POST /api/flight-bookings/:id/cancel': 'user',

@@ -465,7 +465,7 @@ export interface paths {
         };
         /**
          * Your airline's flights, next departure first (FLT-03)
-         * @description Paginated, 10 per page. Optional ?status filter.
+         * @description Paginated, 10 per page. Optional filters: ?status, ?number (flight number or its beginning), ?from and ?to (IATA), ?date (local departure date).
          */
         get: operations["AirlineFlightsController_list"];
         put?: never;
@@ -625,6 +625,26 @@ export interface paths {
          * @description Send { "accepted": true } (the ticked checkbox). Stores policiesAcceptedAt with the current time on your PendingPayment booking; payment (PAY-01) answers 400 until it is set. Accepting again keeps the first timestamp.
          */
         post: operations["BookingPoliciesController_accept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{type}/{id}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Release your hold before it ends (FLT-22, HTL-18)
+         * @description Gives up your PendingPayment booking now instead of waiting for the 10 minutes to end: it becomes Expired and its seats or rooms go back at once. An open card payment is cancelled at Stripe first; if it already went through, the booking is confirmed instead (status Confirmed in the answer).
+         */
+        post: operations["BookingPoliciesController_release"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3474,6 +3494,17 @@ export interface components {
             accepted: boolean;
             /** @example 2026-11-18T10:02:00.000Z */
             policiesAcceptedAt: string;
+        };
+        HoldReleasedDto: {
+            /** @example flight */
+            type: string;
+            /** @example 6736f0a1c1a2b3c4d5e6fa10 */
+            bookingId: string;
+            /**
+             * @description Expired once released; Confirmed if the payment had already gone through
+             * @example Expired
+             */
+            status: string;
         };
         CreatedPaymentDto: {
             /** @example 6737c0a1c1a2b3c4d5e6fc01 */
@@ -6649,6 +6680,14 @@ export interface operations {
                 /** @description field:asc or field:desc */
                 sort?: string;
                 status?: "Scheduled" | "Cancelled" | "Departed";
+                /** @description Flight number or its beginning (NP1 finds NP101, NP120...) */
+                number?: string;
+                /** @description Departure airport */
+                from?: string;
+                /** @description Arrival airport */
+                to?: string;
+                /** @description Local departure date at the departure airport */
+                date?: string;
             };
             header?: never;
             path: {
@@ -7209,6 +7248,73 @@ export interface operations {
                 };
             };
             /** @description The booking is no longer waiting for payment, or "The hold has expired; please book again" */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    BookingPoliciesController_release: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                type: "flight" | "hotel" | "flight-change";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HoldReleasedDto"];
+                };
+            };
+            /** @description type is not flight or hotel */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description No session, an expired or revoked access token, or 30 minutes without activity (ACC-06) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Not a registered user */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description No such booking, or another user's booking */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description The booking is no longer waiting for payment, or "Your payment is still being processed, so the hold cannot be released" */
             409: {
                 headers: {
                     [name: string]: unknown;

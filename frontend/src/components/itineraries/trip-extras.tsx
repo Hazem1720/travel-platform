@@ -192,7 +192,7 @@ export function TransportCosts({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="size-8 text-destructive"
+                  className="size-11 text-destructive sm:size-8"
                   aria-label={`Delete ${cityName(t.fromCityId)} to ${cityName(t.toCityId)}`}
                   disabled={pending}
                 >

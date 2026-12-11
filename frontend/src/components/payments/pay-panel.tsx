@@ -3,7 +3,16 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { CreditCard, Loader2, ShieldCheck, TimerReset } from "lucide-react";
+import {
+  CreditCard,
+  Loader2,
+  ShieldCheck,
+  TimerReset,
+  Undo2,
+} from "lucide-react";
+import { toast } from "sonner";
+
+import { ConfirmDialog } from "@/components/common/confirm-dialog";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -191,6 +200,26 @@ export function PayPanel({
     setStep("waiting");
   }
 
+  async function release() {
+    try {
+      const done = await unwrap(
+        api.POST("/api/bookings/{type}/{id}/release", {
+          params: { path: { type, id: bookingId } },
+        }),
+      );
+      toast.success(
+        done.status === "Confirmed"
+          ? "Your payment had already gone through: the booking is confirmed"
+          : type === "flight"
+            ? "Hold released; the seats are back on sale"
+            : "Hold released; the rooms are back on sale",
+      );
+      router.refresh();
+    } catch (err) {
+      toast.error(errorMessage(err));
+    }
+  }
+
   if (!left) {
     return (
       <Alert id="pay" variant="destructive" className="scroll-mt-40">
@@ -317,6 +346,29 @@ export function PayPanel({
               Card details go straight to Stripe. Test card: 4242 4242 4242
               4242, any future date, any CVC.
             </p>
+          </div>
+        )}
+
+        {/* F35: give the seats or rooms back now instead of waiting. Not
+            while a card payment is under way. */}
+        {(step === "idle" || step === "ready" || step === "loading") && (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dashed pt-4 text-sm text-muted-foreground">
+            <span>Changed your mind?</span>
+            <ConfirmDialog
+              title={
+                type === "flight"
+                  ? "Release the held seats?"
+                  : "Release the held rooms?"
+              }
+              description="They go back on sale now and this booking ends. Nothing is charged. To travel, you will need to book again."
+              confirmLabel="Release the hold"
+              cancelLabel="Keep my hold"
+              onConfirm={release}
+            >
+              <Button variant="ghost" size="sm">
+                <Undo2 /> Release the hold
+              </Button>
+            </ConfirmDialog>
           </div>
         )}
       </CardContent>

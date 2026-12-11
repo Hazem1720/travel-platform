@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 import { mainNav } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
-import { UserMenu } from "./user-menu";
+import { MobileAccountLinks, UserMenu } from "./user-menu";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -133,8 +133,11 @@ export function SiteHeader() {
                   {link.label}
                 </Link>
               ))}
-              <div className="pt-2">
-                <UserMenu />
+              <div className="mt-2 border-t border-dashed pt-3">
+                <MobileAccountLinks
+                  isActive={isActive}
+                  onNavigate={() => setOpen(false)}
+                />
               </div>
             </div>
           </motion.nav>

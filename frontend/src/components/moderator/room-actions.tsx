@@ -3,7 +3,10 @@
 import { useState } from "react";
 import {
   CalendarCheck,
+  CalendarDays,
+  CalendarPlus,
   CalendarX,
+  ChevronDown,
   Pencil,
   Plus,
   Power,
@@ -15,6 +18,12 @@ import { FormField } from "@/components/common/form-field";
 import { Reveal } from "@/components/itineraries/reveal";
 import { useMutate } from "@/components/itineraries/use-mutate";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { api, unwrap } from "@/lib/api/client";
 
@@ -130,30 +139,26 @@ export function RoomActions({
         >
           <Pencil /> Edit
         </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          aria-expanded={panel === "open"}
-          onClick={() => toggle("open")}
-        >
-          <CalendarCheck /> Open dates
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          aria-expanded={panel === "block"}
-          onClick={() => toggle("block")}
-        >
-          <CalendarX /> Block
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          aria-expanded={panel === "unblock"}
-          onClick={() => toggle("unblock")}
-        >
-          Unblock
-        </Button>
+        {/* F19: Edit, plus one "Nights" menu for the three date actions. */}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" size="sm">
+              <CalendarDays /> Nights <ChevronDown className="opacity-60" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="w-52">
+            <DropdownMenuItem onSelect={() => setPanel("open")}>
+              <CalendarCheck /> Open dates for booking
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => setPanel("block")}>
+              <CalendarX /> Block nights
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => setPanel("unblock")}>
+              <CalendarPlus /> Unblock nights
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <span className="flex-1" aria-hidden />
         {room.isActive ? (
           <ConfirmDialog
             title={`Deactivate room ${room.name}?`}
