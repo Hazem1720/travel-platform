@@ -49,7 +49,7 @@ export class FlightPaymentHandler implements PaymentHandler {
       expiresAt: b.expiresAt ?? null,
       policiesAcceptedAt: b.policiesAcceptedAt ?? null,
       description: `Flight ${b.segments
-        .map((s) => `${s.flightNumber} ${s.from}-${s.to}`)
+        .map((s) => `${s.flightNumber} ${s.from} → ${s.to}`)
         .join(', ')}`,
     };
   }

@@ -3,6 +3,8 @@
 // links. Like the flight search, the URL is the single source of truth: every
 // search, filter, sort and page is a shareable link and works without
 // JavaScript.
+
+import { localDate } from "@/lib/flights/format";
 //
 // `where` is one field for "city or country" (HTL-11): a city id from the
 // reference data is lower case ("cairo", "new_york"), a country is its ISO
@@ -89,14 +91,17 @@ export function addDays(date: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** "Sun 20 Dec" for a YYYY-MM-DD date. */
+/**
+ * "Sun 20 Dec 2026" for a YYYY-MM-DD date: the one travel-date format of
+ * the site (GEN-17), the same as flights' localDate.
+ */
 export function stayDate(date: string): string {
-  return new Intl.DateTimeFormat("en-GB", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  }).format(new Date(`${date}T00:00:00Z`));
+  return localDate(date);
+}
+
+/** "Double · Room 11": a room as travellers see it everywhere (GEN-17, F15). */
+export function roomLabel(room: { type: string; name: string }): string {
+  return `${room.type} · Room ${room.name}`;
 }
 
 export function plural(n: number, word: string): string {

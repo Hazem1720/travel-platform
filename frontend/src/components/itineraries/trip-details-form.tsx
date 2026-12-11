@@ -11,9 +11,7 @@ import { Input } from "@/components/ui/input";
 import { ApiError, api, errorMessage, unwrap } from "@/lib/api/client";
 import type { FieldErrors } from "@/lib/api/errors";
 import { cn } from "@/lib/utils";
-
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 type Country = { code: string; name: string };
 
@@ -119,7 +117,7 @@ export function TripDetailsForm({
             placeholder="Four days in Tokyo"
             required
             aria-invalid={!!errors.title}
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
         <FormField
@@ -138,7 +136,7 @@ export function TripDetailsForm({
             }}
             required
             aria-invalid={!!errors.startDate}
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
       </div>

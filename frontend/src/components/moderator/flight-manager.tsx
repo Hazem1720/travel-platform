@@ -13,15 +13,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api, unwrap } from "@/lib/api/client";
 import type { Schema } from "@/lib/api/types";
-import { duration, localDate, localTime, money } from "@/lib/flights/format";
+import {
+  dayShift,
+  duration,
+  localDate,
+  localTime,
+  money,
+} from "@/lib/flights/format";
 import { CABINS, type CabinCategory } from "@/lib/flights/search";
 import { cn } from "@/lib/utils";
+import { FIELD_TILE_COMPACT } from "@/lib/field-styles";
 
 type Flight = Schema<"FlightDto">;
 type Cabin = Schema<"CabinDto">;
-
-const tile =
-  "h-10 rounded-xl border-transparent bg-muted px-3 font-semibold shadow-none dark:bg-muted";
 
 const cents = (dollars: string) => Math.round(Number(dollars) * 100);
 /** "2026-12-01T14:30" for a datetime-local input. */
@@ -112,7 +116,7 @@ export function NewFlightForm() {
               onChange={(e) => setF({ ...f, flightNumber: e.target.value })}
               placeholder="NP101"
               required
-              className={`${tile} font-mono uppercase`}
+              className={`${FIELD_TILE_COMPACT} font-mono uppercase`}
             />
           </FormField>
           <FormField label="From" htmlFor="nf-from">
@@ -124,7 +128,7 @@ export function NewFlightForm() {
               onChange={(e) => setF({ ...f, from: e.target.value })}
               placeholder="CAI"
               required
-              className={`${tile} font-mono uppercase`}
+              className={`${FIELD_TILE_COMPACT} font-mono uppercase`}
             />
           </FormField>
           <FormField label="To" htmlFor="nf-to">
@@ -136,7 +140,7 @@ export function NewFlightForm() {
               onChange={(e) => setF({ ...f, to: e.target.value })}
               placeholder="DXB"
               required
-              className={`${tile} font-mono uppercase`}
+              className={`${FIELD_TILE_COMPACT} font-mono uppercase`}
             />
           </FormField>
           <FormField label="Departs (local)" htmlFor="nf-dep">
@@ -146,7 +150,7 @@ export function NewFlightForm() {
               value={f.departureLocal}
               onChange={(e) => setF({ ...f, departureLocal: e.target.value })}
               required
-              className={`${tile} tabular-nums`}
+              className={`${FIELD_TILE_COMPACT} tabular-nums`}
             />
           </FormField>
           <FormField label="Arrives (local)" htmlFor="nf-arr">
@@ -157,7 +161,7 @@ export function NewFlightForm() {
               value={f.arrivalLocal}
               onChange={(e) => setF({ ...f, arrivalLocal: e.target.value })}
               required
-              className={`${tile} tabular-nums`}
+              className={`${FIELD_TILE_COMPACT} tabular-nums`}
             />
           </FormField>
           <Button
@@ -216,8 +220,18 @@ export function FlightManager({ flight }: { flight: Flight }) {
           <p className="font-mono text-sm text-muted-foreground tabular-nums">
             {localDate(flight.departure.local)}{" "}
             {localTime(flight.departure.local)} →{" "}
-            {localTime(flight.arrival.local)} ·{" "}
-            {duration(flight.durationMinutes)} · local times
+            {localTime(flight.arrival.local)}
+            {/* F21: overnight flights say so, like the traveller's cards. */}
+            {dayShift(flight.departure.local, flight.arrival.local) && (
+              <sup
+                className="ml-0.5 text-xs font-bold text-primary"
+                title="Arrives on a later day"
+              >
+                {dayShift(flight.departure.local, flight.arrival.local)}
+                <span className="sr-only"> day</span>
+              </sup>
+            )}{" "}
+            · {duration(flight.durationMinutes)} · local times
           </p>
         </div>
         {scheduled && (
@@ -298,7 +312,7 @@ export function FlightManager({ flight }: { flight: Flight }) {
               maxLength={3}
               value={times.from}
               onChange={(e) => setTimes({ ...times, from: e.target.value })}
-              className={`${tile} font-mono uppercase`}
+              className={`${FIELD_TILE_COMPACT} font-mono uppercase`}
             />
           </FormField>
           <FormField label="To" htmlFor={`ef-to-${flight._id}`}>
@@ -308,7 +322,7 @@ export function FlightManager({ flight }: { flight: Flight }) {
               maxLength={3}
               value={times.to}
               onChange={(e) => setTimes({ ...times, to: e.target.value })}
-              className={`${tile} font-mono uppercase`}
+              className={`${FIELD_TILE_COMPACT} font-mono uppercase`}
             />
           </FormField>
           <FormField label="Departs (local)" htmlFor={`ef-dep-${flight._id}`}>
@@ -319,7 +333,7 @@ export function FlightManager({ flight }: { flight: Flight }) {
               onChange={(e) =>
                 setTimes({ ...times, departureLocal: e.target.value })
               }
-              className={`${tile} tabular-nums`}
+              className={`${FIELD_TILE_COMPACT} tabular-nums`}
             />
           </FormField>
           <FormField label="Arrives (local)" htmlFor={`ef-arr-${flight._id}`}>
@@ -330,7 +344,7 @@ export function FlightManager({ flight }: { flight: Flight }) {
               onChange={(e) =>
                 setTimes({ ...times, arrivalLocal: e.target.value })
               }
-              className={`${tile} tabular-nums`}
+              className={`${FIELD_TILE_COMPACT} tabular-nums`}
             />
           </FormField>
           <p className="col-span-2 text-sm text-muted-foreground lg:col-span-3">
@@ -451,7 +465,10 @@ function CabinTile({
                 step="0.01"
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                className={cn(tile, "bg-card tabular-nums dark:bg-card")}
+                className={cn(
+                  FIELD_TILE_COMPACT,
+                  "bg-card tabular-nums dark:bg-card",
+                )}
               />
             </FormField>
             <FormField label="Seats" htmlFor={`cs-${cabin._id}`}>
@@ -461,7 +478,10 @@ function CabinTile({
                 min={Math.max(1, taken)}
                 value={seats}
                 onChange={(e) => setSeats(e.target.value)}
-                className={cn(tile, "bg-card tabular-nums dark:bg-card")}
+                className={cn(
+                  FIELD_TILE_COMPACT,
+                  "bg-card tabular-nums dark:bg-card",
+                )}
               />
             </FormField>
             <Button type="submit" size="sm" disabled={pending}>
@@ -539,7 +559,7 @@ function AddCabinForm({
           onChange={(e) =>
             setC({ ...c, category: e.target.value as CabinCategory })
           }
-          className={tile}
+          className={FIELD_TILE_COMPACT}
         >
           {free.map((x) => (
             <option key={x}>{x}</option>
@@ -553,7 +573,7 @@ function AddCabinForm({
           min={1}
           value={c.seats}
           onChange={(e) => setC({ ...c, seats: e.target.value })}
-          className={`${tile} tabular-nums`}
+          className={`${FIELD_TILE_COMPACT} tabular-nums`}
         />
       </FormField>
       <FormField label="Price ($)" htmlFor={`ac-price-${flightId}`}>
@@ -564,7 +584,7 @@ function AddCabinForm({
           step="0.01"
           value={c.price}
           onChange={(e) => setC({ ...c, price: e.target.value })}
-          className={`${tile} tabular-nums`}
+          className={`${FIELD_TILE_COMPACT} tabular-nums`}
         />
       </FormField>
       <FormField label="Free bags" htmlFor={`ac-bags-${flightId}`}>
@@ -574,7 +594,7 @@ function AddCabinForm({
           min={0}
           value={c.bags}
           onChange={(e) => setC({ ...c, bags: e.target.value })}
-          className={`${tile} tabular-nums`}
+          className={`${FIELD_TILE_COMPACT} tabular-nums`}
         />
       </FormField>
       <FormField label="Kg per bag" htmlFor={`ac-kg-${flightId}`}>
@@ -584,7 +604,7 @@ function AddCabinForm({
           min={1}
           value={c.kg}
           onChange={(e) => setC({ ...c, kg: e.target.value })}
-          className={`${tile} tabular-nums`}
+          className={`${FIELD_TILE_COMPACT} tabular-nums`}
         />
       </FormField>
       <Button

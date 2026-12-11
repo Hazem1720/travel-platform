@@ -122,7 +122,7 @@ describe('FlightConfirmationService (FLT-23)', () => {
     expect(notifications.create).toHaveBeenCalledWith(
       USER,
       NotificationType.BOOKING_CONFIRMED,
-      expect.stringContaining('NP101 CAI-DXB'),
+      expect.stringContaining('NP101 CAI → DXB'),
       expect.objectContaining({ bookingId: String(b._id) }),
     );
   });

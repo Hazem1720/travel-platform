@@ -19,9 +19,7 @@ import { formatAmount } from "@/lib/money";
 
 import { Reveal } from "./reveal";
 import { useMutate } from "./use-mutate";
-
-const tile =
-  "h-10 rounded-xl border-transparent bg-muted px-3 font-semibold shadow-none dark:bg-muted";
+import { FIELD_TILE_COMPACT } from "@/lib/field-styles";
 
 type City = { id: string; name: string };
 
@@ -69,7 +67,7 @@ export function AddDayForm({
           id="new-day-city"
           value={cityId}
           onChange={(e) => setCityId(e.target.value)}
-          className={tile}
+          className={FIELD_TILE_COMPACT}
         >
           {cities.map((c) => (
             <option key={c.id} value={c.id}>
@@ -217,7 +215,7 @@ export function TransportCosts({
               id="tc-from"
               value={from}
               onChange={(e) => setFrom(e.target.value)}
-              className={tile}
+              className={FIELD_TILE_COMPACT}
             >
               {cities.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -231,7 +229,7 @@ export function TransportCosts({
               id="tc-to"
               value={to}
               onChange={(e) => setTo(e.target.value)}
-              className={tile}
+              className={FIELD_TILE_COMPACT}
             >
               {cities.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -245,7 +243,7 @@ export function TransportCosts({
               id="tc-mode"
               value={mode}
               onChange={(e) => setMode(e.target.value)}
-              className={tile}
+              className={FIELD_TILE_COMPACT}
             >
               {TRANSPORT_MODES.map((m) => (
                 <option key={m.value} value={m.value}>
@@ -259,7 +257,7 @@ export function TransportCosts({
               id="tc-day"
               value={dayId}
               onChange={(e) => setDayId(e.target.value)}
-              className={tile}
+              className={FIELD_TILE_COMPACT}
             >
               {days.map((d) => (
                 <option key={d._id} value={d._id}>
@@ -279,13 +277,13 @@ export function TransportCosts({
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 required
-                className={`${tile} tabular-nums`}
+                className={`${FIELD_TILE_COMPACT} tabular-nums`}
               />
               <NativeSelect
                 aria-label="Currency"
                 value={cur}
                 onChange={(e) => setCur(e.target.value)}
-                className={`${tile} w-28`}
+                className={`${FIELD_TILE_COMPACT} w-28`}
               >
                 {CURRENCIES.map((c) => (
                   <option key={c}>{c}</option>

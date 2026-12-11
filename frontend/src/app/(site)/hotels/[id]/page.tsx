@@ -26,6 +26,7 @@ import { ApiError } from "@/lib/api/errors";
 import { publicApi } from "@/lib/api/server";
 import type { Schema } from "@/lib/api/types";
 import { routeBars } from "@/lib/barcode";
+import { postDate } from "@/lib/blog";
 import { countryOf, loadPlaces, placeName } from "@/lib/hotels/places";
 import {
   amenityLabel,
@@ -36,6 +37,7 @@ import {
   stayParams,
 } from "@/lib/hotels/search";
 import { formatCents } from "@/lib/money";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 // Rendering: Dynamic SSR: the free rooms change with every booking.
 
@@ -43,10 +45,6 @@ type HotelDetails = Schema<"HotelDetailsDto">;
 
 const label =
   "font-mono text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase";
-
-// Field tiles, as in the filter bar (DESIGN.md, Inputs: Field tile).
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
 
 // The four ruled cells: two by two on phones, one row from `sm`.
 const CELL_EDGES = [
@@ -444,11 +442,7 @@ export default async function HotelDetailsPage({
                     dateTime={review.createdAt}
                     className="font-mono text-xs font-semibold text-muted-foreground uppercase"
                   >
-                    {new Intl.DateTimeFormat("en-GB", {
-                      day: "numeric",
-                      month: "short",
-                      year: "numeric",
-                    }).format(new Date(review.createdAt))}
+                    {postDate(review.createdAt)}
                   </time>
                 </div>
                 <p className="text-pretty">
@@ -526,7 +520,7 @@ function DatesForm({
           min={today}
           defaultValue={stay.checkIn}
           required
-          className={tile}
+          className={FIELD_TILE}
         />
       </FormField>
       <FormField label="Check-out" htmlFor="stayCheckOut">
@@ -537,7 +531,7 @@ function DatesForm({
           min={stay.checkIn || today}
           defaultValue={stay.checkOut}
           required
-          className={tile}
+          className={FIELD_TILE}
         />
       </FormField>
       <FormField label="Guests" htmlFor="stayGuests">
@@ -548,7 +542,7 @@ function DatesForm({
           min={1}
           max={50}
           defaultValue={stay.guests}
-          className={`${tile} tabular-nums`}
+          className={`${FIELD_TILE} tabular-nums`}
         />
       </FormField>
       <FormField label="Rooms" htmlFor="stayRooms">
@@ -559,7 +553,7 @@ function DatesForm({
           min={1}
           max={20}
           defaultValue={stay.rooms}
-          className={`${tile} tabular-nums`}
+          className={`${FIELD_TILE} tabular-nums`}
         />
       </FormField>
       <Button

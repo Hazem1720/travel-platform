@@ -5,9 +5,7 @@ import { NativeSelect } from "@/components/common/native-select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { HOTEL_SORTS, RATINGS, type HotelSearch } from "@/lib/hotels/search";
-
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 /**
  * HTL-12: price per night (inclusive, in dollars), minimum guest rating and
@@ -52,7 +50,7 @@ export function HotelFilters({
           defaultValue={search.minPrice}
           placeholder="No minimum"
           aria-invalid={!!error}
-          className={tile}
+          className={FIELD_TILE}
         />
       </FormField>
       <FormField label="Max per night ($)" htmlFor="maxPrice">
@@ -66,7 +64,7 @@ export function HotelFilters({
           defaultValue={search.maxPrice}
           placeholder="No maximum"
           aria-invalid={!!error}
-          className={tile}
+          className={FIELD_TILE}
         />
       </FormField>
       <FormField label="Guest rating" htmlFor="minRating">
@@ -74,7 +72,7 @@ export function HotelFilters({
           id="minRating"
           name="minRating"
           defaultValue={search.minRating}
-          className={tile}
+          className={FIELD_TILE}
         >
           {RATINGS.map((r) => (
             <option key={r.value} value={r.value}>
@@ -88,7 +86,7 @@ export function HotelFilters({
           id="sort"
           name="sort"
           defaultValue={search.sort}
-          className={tile}
+          className={FIELD_TILE}
         >
           {HOTEL_SORTS.map((s) => (
             <option key={s.value} value={s.value}>

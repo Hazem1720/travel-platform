@@ -17,12 +17,11 @@ import { requireUser } from "@/lib/auth/session";
 import { BOOKING_STATUS } from "@/lib/bookings/status";
 import { stayDate } from "@/lib/hotels/search";
 import { formatCents } from "@/lib/money";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 // Rendering: Dynamic SSR (session).
 export const metadata: Metadata = { title: "All bookings" };
 
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
 const STATUSES = [
   "PendingPayment",
   "Confirmed",
@@ -98,7 +97,7 @@ export default async function AdminBookingsPage({
             id="type"
             name="type"
             defaultValue={type ?? ""}
-            className={tile}
+            className={FIELD_TILE}
           >
             <option value="">Flights and hotels</option>
             <option value="flight">Flights</option>
@@ -110,7 +109,7 @@ export default async function AdminBookingsPage({
             id="status"
             name="status"
             defaultValue={status ?? ""}
-            className={tile}
+            className={FIELD_TILE}
           >
             <option value="">All statuses</option>
             {STATUSES.map((s) => (
@@ -126,7 +125,7 @@ export default async function AdminBookingsPage({
             name="from"
             type="date"
             defaultValue={from}
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
         <FormField label="Travel to" htmlFor="to">
@@ -136,7 +135,7 @@ export default async function AdminBookingsPage({
             type="date"
             defaultValue={to}
             min={from || undefined}
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
         <Button type="submit" className="h-11 rounded-xl px-5 font-bold">

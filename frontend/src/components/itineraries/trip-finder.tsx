@@ -19,9 +19,7 @@ import { cityName } from "@/lib/itineraries/public";
 import { cn } from "@/lib/utils";
 
 import { Reveal } from "./reveal";
-
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 type Group = { cityId: string; fromDay: number; toDay: number };
 type HotelResult = Schema<"HotelSearchResultDto">;
@@ -200,7 +198,7 @@ function HotelsForGroup({
             id="fh-group"
             value={groupIndex}
             onChange={(e) => setGroupIndex(Number(e.target.value))}
-            className={tile}
+            className={FIELD_TILE}
           >
             {groups.map((g, i) => (
               <option key={`${g.cityId}-${g.fromDay}`} value={i}>
@@ -220,7 +218,7 @@ function HotelsForGroup({
             max={50}
             value={guests}
             onChange={(e) => setGuests(e.target.value)}
-            className={`${tile} tabular-nums`}
+            className={`${FIELD_TILE} tabular-nums`}
           />
         </FormField>
         <FormField label="Rooms" htmlFor="fh-rooms">
@@ -231,7 +229,7 @@ function HotelsForGroup({
             max={20}
             value={rooms}
             onChange={(e) => setRooms(e.target.value)}
-            className={`${tile} tabular-nums`}
+            className={`${FIELD_TILE} tabular-nums`}
           />
         </FormField>
         <Button
@@ -374,7 +372,7 @@ function FlightsToTrip({
             onChange={(e) => setOrigin(e.target.value)}
             placeholder="CAI"
             required
-            className={`${tile} font-mono uppercase`}
+            className={`${FIELD_TILE} font-mono uppercase`}
           />
         </FormField>
         {(
@@ -394,7 +392,7 @@ function FlightsToTrip({
               onChange={(e) =>
                 setCounts({ ...counts, [key]: Number(e.target.value) })
               }
-              className={`${tile} tabular-nums`}
+              className={`${FIELD_TILE} tabular-nums`}
             />
           </FormField>
         ))}

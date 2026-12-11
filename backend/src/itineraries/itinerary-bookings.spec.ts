@@ -131,7 +131,7 @@ describe('ITN-27: link bookings to itinerary days', () => {
       bookingId: String(flightId),
       dayId: String(doc.days[0]._id),
     });
-    expect(res.data[0].label).toBe('NP101 CAI-LXR');
+    expect(res.data[0].label).toBe('NP101 CAI → LXR');
     expect(res.budget.byCategory.intercity_transport).toEqual({ USD: 120.5 });
   });
 

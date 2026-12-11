@@ -9,9 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SORTS, type FlightSearch } from "@/lib/flights/search";
 import { cn } from "@/lib/utils";
-
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 /**
  * FLT-15: price range (inclusive, in dollars) and sort. Keeps every other
@@ -102,7 +100,7 @@ export function FlightFilters({
             defaultValue={search.minPrice}
             placeholder="No minimum"
             aria-invalid={!!error}
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
         <FormField label="Max price ($)" htmlFor="maxPrice">
@@ -116,7 +114,7 @@ export function FlightFilters({
             defaultValue={search.maxPrice}
             placeholder="No maximum"
             aria-invalid={!!error}
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
         <FormField
@@ -128,7 +126,7 @@ export function FlightFilters({
             id="sort"
             name="sort"
             defaultValue={search.sort}
-            className={tile}
+            className={FIELD_TILE}
           >
             {SORTS.map((s) => (
               <option key={s.value} value={s.value}>

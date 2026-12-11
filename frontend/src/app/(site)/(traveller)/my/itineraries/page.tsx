@@ -9,7 +9,7 @@ import { TripDetailsForm } from "@/components/itineraries/trip-details-form";
 import { serverApi } from "@/lib/api/server";
 import { requireUser } from "@/lib/auth/session";
 import { loadPlaces } from "@/lib/hotels/places";
-import { initials, tripDate } from "@/lib/itineraries/public";
+import { initials, tripCode, tripDate } from "@/lib/itineraries/public";
 
 // Rendering: Dynamic SSR (session).
 export const metadata: Metadata = { title: "My trips" };
@@ -72,7 +72,7 @@ export default async function MyItinerariesPage({
               <li key={trip._id}>
                 <TripCard
                   href={`/my/itineraries/${trip._id}`}
-                  route={trip.countries.join(" · ")}
+                  route={tripCode(trip.countries)}
                   days={trip.dayCount}
                   title={trip.title}
                   line={`${trip.countries.map((c) => names.get(c) ?? c).join(", ")} · from ${tripDate(trip.startDate)}`}

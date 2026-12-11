@@ -15,9 +15,7 @@ import { Input } from "@/components/ui/input";
 import { ApiError, api, errorMessage, unwrap } from "@/lib/api/client";
 import type { FieldErrors } from "@/lib/api/errors";
 import { CURRENCIES, type Currency } from "@/lib/itineraries/edit";
-
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 /**
  * ACC-09: edit my name, phone and preferred currency. Saved only when every
@@ -96,7 +94,7 @@ export function ProfileEditor({
               autoComplete="name"
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               aria-invalid={!!errors.name}
-              className={tile}
+              className={FIELD_TILE}
             />
           </FormField>
           <FormField
@@ -112,7 +110,7 @@ export function ProfileEditor({
               autoComplete="tel"
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
               aria-invalid={!!errors.phone}
-              className={`${tile} tabular-nums`}
+              className={`${FIELD_TILE} tabular-nums`}
             />
           </FormField>
           <FormField
@@ -130,7 +128,7 @@ export function ProfileEditor({
                   preferredCurrency: e.target.value as Currency,
                 })
               }
-              className={tile}
+              className={FIELD_TILE}
             >
               {CURRENCIES.map((c) => (
                 <option key={c}>{c}</option>

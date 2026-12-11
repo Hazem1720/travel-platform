@@ -36,7 +36,8 @@ const FLIGHT_ROW: PipelineStage.Project['$project'] = {
           '$$value',
           { $cond: [{ $eq: ['$$value', ''] }, '', ', '] },
           '$$this.from',
-          '-',
+          // "CAI → DXB", as everywhere else on the site (GEN-17, F30).
+          ' → ',
           '$$this.to',
         ],
       },

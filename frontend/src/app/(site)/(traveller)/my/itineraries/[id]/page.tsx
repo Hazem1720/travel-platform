@@ -26,7 +26,7 @@ import type { BudgetSummary } from "@/lib/itineraries/edit";
 import {
   CATEGORY_LABELS,
   cityName,
-  routeCodes,
+  tripCode,
   tripDate,
   type BudgetCategory,
   type PublicTrip,
@@ -102,7 +102,8 @@ export default async function MyItineraryPage({
 
   // ITN-27: links on this trip, and my paid bookings that could be linked.
   const links =
-    (linksRes.data as unknown as { data: BookingLink[] } | undefined)?.data ?? [];
+    (linksRes.data as unknown as { data: BookingLink[] } | undefined)?.data ??
+    [];
   const paid = (status: string) =>
     status === "Confirmed" || status === "Completed";
   const linkable: Linkable[] = [
@@ -139,9 +140,7 @@ export default async function MyItineraryPage({
       <header className="overflow-hidden rounded-[22px] bg-chrome text-chrome-foreground">
         <div className="space-y-3 px-6 pt-7 pb-8 sm:px-8">
           <p className="font-heading text-[clamp(1.6rem,4vw,2.6rem)] leading-none font-extrabold">
-            {days.length
-              ? routeCodes(days.map((d) => d.cityId))
-              : trip.countries.join(" · ")}
+            {tripCode(trip.countries)}
           </p>
           <h1 className="max-w-3xl text-[clamp(1.8rem,3.4vw,2.9rem)] leading-[1.05] font-extrabold text-balance">
             {trip.title}

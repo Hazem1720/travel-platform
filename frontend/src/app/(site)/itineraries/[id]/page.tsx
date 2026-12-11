@@ -12,7 +12,7 @@ import { destinationByCity } from "@/lib/destinations";
 import {
   CATEGORY_LABELS,
   cityName,
-  routeCodes,
+  tripCode,
   totalsText,
   tripDate,
   type BudgetCategory,
@@ -83,7 +83,7 @@ export default async function ItineraryPage({
         <div className="grid gap-6 px-6 pt-7 pb-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div className="space-y-3">
             <p className="font-heading text-[clamp(1.6rem,4vw,2.6rem)] leading-none font-extrabold">
-              {routeCodes(days.map((d) => d.cityId))}
+              {tripCode(trip.countries)}
             </p>
             <h1 className="max-w-3xl text-[clamp(1.8rem,3.4vw,2.9rem)] leading-[1.05] font-extrabold text-balance">
               {trip.title}

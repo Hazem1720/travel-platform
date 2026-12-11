@@ -15,6 +15,7 @@ import type { Schema } from "@/lib/api/types";
 import { BOOKING_STATUS } from "@/lib/bookings/status";
 import { destination } from "@/lib/destinations";
 import { localDate, money } from "@/lib/flights/format";
+import { roomLabel } from "@/lib/hotels/search";
 import { cn } from "@/lib/utils";
 
 // Rendering: Dynamic SSR (session).
@@ -302,7 +303,7 @@ function HotelRow({
       reference={b.reference}
       lines={[
         `${localDate(b.checkIn)} to ${localDate(b.checkOut)} · ${b.nights} night${b.nights === 1 ? "" : "s"}`,
-        `${b.rooms.map((r) => r.name).join(", ")} · ${guests} guest${guests === 1 ? "" : "s"}`,
+        `${b.rooms.map(roomLabel).join(", ")} · ${guests} guest${guests === 1 ? "" : "s"}`,
       ]}
       status={b.status}
       expiresAt={b.expiresAt}

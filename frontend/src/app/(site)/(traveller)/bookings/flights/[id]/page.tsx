@@ -281,7 +281,6 @@ function SegmentPass({
           sub: `${booking.passengers.length} passenger${booking.passengers.length === 1 ? "" : "s"}`,
         },
       ]}
-      stubTone="chrome"
       stub={
         <>
           <div>
@@ -289,11 +288,13 @@ function SegmentPass({
               Reference
             </p>
             <p className="font-heading text-[1.7rem] leading-tight font-extrabold break-all">
-              {booking.reference ?? "Pending"}
+              {booking.reference ?? "Not yet"}
             </p>
-            <p className="mt-1 text-sm font-semibold opacity-80">
-              {BOOKING_STATUS[booking.status].label}
-            </p>
+            {!booking.reference && (
+              <p className="mt-1 text-sm font-semibold opacity-80">
+                Given once you pay
+              </p>
+            )}
           </div>
           {booking.reference && (
             <Barcode bars={routeBars(booking.reference + s.flightNumber, 40)} />

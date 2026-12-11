@@ -26,9 +26,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { api, unwrap } from "@/lib/api/client";
-
-const tile =
-  "h-10 rounded-xl border-transparent bg-muted px-3 font-semibold shadow-none dark:bg-muted";
+import { FIELD_TILE_COMPACT } from "@/lib/field-styles";
 
 type Panel = "edit" | "open" | "block" | "unblock" | null;
 
@@ -219,7 +217,7 @@ export function RoomActions({
               min={1}
               value={edit.beds}
               onChange={(e) => setEdit({ ...edit, beds: e.target.value })}
-              className={`${tile} tabular-nums`}
+              className={`${FIELD_TILE_COMPACT} tabular-nums`}
             />
           </FormField>
           <FormField label="Sleeps" htmlFor={`occ-${room.id}`}>
@@ -229,7 +227,7 @@ export function RoomActions({
               min={1}
               value={edit.occ}
               onChange={(e) => setEdit({ ...edit, occ: e.target.value })}
-              className={`${tile} tabular-nums`}
+              className={`${FIELD_TILE_COMPACT} tabular-nums`}
             />
           </FormField>
           <FormField label="Per night ($)" htmlFor={`price-${room.id}`}>
@@ -240,7 +238,7 @@ export function RoomActions({
               step="0.01"
               value={edit.price}
               onChange={(e) => setEdit({ ...edit, price: e.target.value })}
-              className={`${tile} tabular-nums`}
+              className={`${FIELD_TILE_COMPACT} tabular-nums`}
             />
           </FormField>
           <div className="col-span-3 flex gap-2">
@@ -284,7 +282,7 @@ export function RoomActions({
               value={range.from}
               onChange={(e) => setRange({ ...range, from: e.target.value })}
               required
-              className={tile}
+              className={FIELD_TILE_COMPACT}
             />
           </FormField>
           <FormField label="Up to" htmlFor={`to-${room.id}`}>
@@ -295,7 +293,7 @@ export function RoomActions({
               value={range.to}
               onChange={(e) => setRange({ ...range, to: e.target.value })}
               required
-              className={tile}
+              className={FIELD_TILE_COMPACT}
             />
           </FormField>
           <div className="col-span-2 flex gap-2">
@@ -380,7 +378,7 @@ export function AddRoomForm({ hotelId }: { hotelId: string }) {
               onChange={(e) => setF({ ...f, name: e.target.value })}
               required
               placeholder="101"
-              className={tile}
+              className={FIELD_TILE_COMPACT}
             />
           </FormField>
           <FormField label="Type" htmlFor="r-type">
@@ -390,7 +388,7 @@ export function AddRoomForm({ hotelId }: { hotelId: string }) {
               onChange={(e) => setF({ ...f, type: e.target.value })}
               required
               placeholder="Double"
-              className={tile}
+              className={FIELD_TILE_COMPACT}
             />
           </FormField>
           <FormField label="Beds" htmlFor="r-beds">
@@ -400,7 +398,7 @@ export function AddRoomForm({ hotelId }: { hotelId: string }) {
               min={1}
               value={f.beds}
               onChange={(e) => setF({ ...f, beds: e.target.value })}
-              className={`${tile} tabular-nums`}
+              className={`${FIELD_TILE_COMPACT} tabular-nums`}
             />
           </FormField>
           <FormField label="Sleeps" htmlFor="r-occ">
@@ -410,7 +408,7 @@ export function AddRoomForm({ hotelId }: { hotelId: string }) {
               min={1}
               value={f.occ}
               onChange={(e) => setF({ ...f, occ: e.target.value })}
-              className={`${tile} tabular-nums`}
+              className={`${FIELD_TILE_COMPACT} tabular-nums`}
             />
           </FormField>
           <FormField label="Per night ($)" htmlFor="r-price">
@@ -422,7 +420,7 @@ export function AddRoomForm({ hotelId }: { hotelId: string }) {
               value={f.price}
               onChange={(e) => setF({ ...f, price: e.target.value })}
               required
-              className={`${tile} tabular-nums`}
+              className={`${FIELD_TILE_COMPACT} tabular-nums`}
             />
           </FormField>
           <Button

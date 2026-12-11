@@ -17,16 +17,14 @@ import { loadPlaces } from "@/lib/hotels/places";
 import {
   cityName,
   initials,
-  routeCodes,
+  tripCode,
   tripDate,
   type PublicTripPage,
 } from "@/lib/itineraries/public";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 // Rendering: Dynamic SSR: search depends on the URL.
 export const metadata: Metadata = { title: "Shared trips" };
-
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
 
 type Params = Record<string, string | string[] | undefined>;
 
@@ -120,7 +118,7 @@ export default async function PublicItinerariesPage({
             type="search"
             defaultValue={q.keyword}
             placeholder="A title, country or city"
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
         <FormField
@@ -132,7 +130,7 @@ export default async function PublicItinerariesPage({
             id="where"
             name="where"
             defaultValue={q.where}
-            className={tile}
+            className={FIELD_TILE}
           >
             <option value="">Anywhere</option>
             {countries.map((country) => (
@@ -161,7 +159,7 @@ export default async function PublicItinerariesPage({
             defaultValue={q.minDays}
             placeholder="Any"
             aria-invalid={!!rangeError}
-            className={`${tile} tabular-nums`}
+            className={`${FIELD_TILE} tabular-nums`}
           />
         </FormField>
         <FormField label="Days to" htmlFor="maxDays">
@@ -174,7 +172,7 @@ export default async function PublicItinerariesPage({
             defaultValue={q.maxDays}
             placeholder="Any"
             aria-invalid={!!rangeError}
-            className={`${tile} tabular-nums`}
+            className={`${FIELD_TILE} tabular-nums`}
           />
         </FormField>
         <Button
@@ -209,7 +207,7 @@ export default async function PublicItinerariesPage({
                 <li key={trip._id}>
                   <TripCard
                     href={`/itineraries/${trip._id}`}
-                    route={routeCodes(trip.cities)}
+                    route={tripCode(trip.countries)}
                     days={trip.dayCount}
                     title={trip.title}
                     line={[...new Set(trip.cities)].map(cityName).join(", ")}

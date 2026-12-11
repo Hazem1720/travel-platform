@@ -175,7 +175,7 @@ export class ItineraryBookingsService {
       return {
         reference: b.reference,
         label: b.segments
-          .map((s) => `${s.flightNumber} ${s.from}-${s.to}`)
+          .map((s) => `${s.flightNumber} ${s.from} → ${s.to}`)
           .join(', '),
         amount: b.totalAmount / 100,
         currency: b.currency,

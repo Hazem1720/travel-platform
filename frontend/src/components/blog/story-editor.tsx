@@ -15,9 +15,7 @@ import { ApiError, api, errorMessage, unwrap } from "@/lib/api/client";
 import type { FieldErrors } from "@/lib/api/errors";
 import { badImage, uploadImages } from "@/lib/upload";
 import { cn } from "@/lib/utils";
-
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 const MAX_TAGS = 5;
 const MAX_TAG = 30;
@@ -150,7 +148,7 @@ export function StoryEditor({
           required
           placeholder="Four days in Tokyo on a student budget"
           aria-invalid={!!errors.title}
-          className={tile}
+          className={FIELD_TILE}
         />
       </FormField>
 
@@ -193,7 +191,7 @@ export function StoryEditor({
               placeholder={
                 tags.length >= MAX_TAGS ? "Five tags is the most" : "japan"
               }
-              className={tile}
+              className={FIELD_TILE}
             />
             {tags.length > 0 && (
               <ul className="flex flex-wrap gap-1.5">
@@ -228,7 +226,7 @@ export function StoryEditor({
             value={tripId}
             onChange={(e) => setTripId(e.target.value)}
             disabled={!trips.length}
-            className={tile}
+            className={FIELD_TILE}
           >
             <option value="">No trip</option>
             {trips.map((t) => (

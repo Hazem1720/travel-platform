@@ -11,9 +11,7 @@ import { formatAmount } from "@/lib/money";
 
 import { Reveal } from "./reveal";
 import { useMutate } from "./use-mutate";
-
-const tile =
-  "h-10 rounded-xl border-transparent bg-muted px-3 font-semibold shadow-none dark:bg-muted";
+import { FIELD_TILE_COMPACT } from "@/lib/field-styles";
 
 export type BookingLink = {
   _id: string;
@@ -165,7 +163,7 @@ export function LinkedBookings({
               id="lb-booking"
               value={chosen ? `${chosen.type}:${chosen.id}` : ""}
               onChange={(e) => setPick(e.target.value)}
-              className={tile}
+              className={FIELD_TILE_COMPACT}
             >
               {free.map((b) => (
                 <option key={b.id} value={`${b.type}:${b.id}`}>
@@ -179,7 +177,7 @@ export function LinkedBookings({
               id="lb-day"
               value={dayId}
               onChange={(e) => setDayId(e.target.value)}
-              className={tile}
+              className={FIELD_TILE_COMPACT}
             >
               {days.map((d) => (
                 <option key={d._id} value={d._id}>

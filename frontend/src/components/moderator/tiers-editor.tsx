@@ -4,11 +4,9 @@ import { Plus, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { FIELD_TILE } from "@/lib/field-styles";
 
 export type Tier = { daysBefore: number; refundPercent: number };
-
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
 
 /**
  * HTL-10 / FLT-09: refund tiers, each a whole number of days before the stay
@@ -48,7 +46,7 @@ export function TiersEditor({
             min={0}
             value={t.daysBefore}
             onChange={(e) => set(i, "daysBefore", e.target.value)}
-            className={`${tile} w-20 tabular-nums`}
+            className={`${FIELD_TILE} w-20 tabular-nums`}
           />
           <span>or more days before {before}:</span>
           <Input
@@ -58,7 +56,7 @@ export function TiersEditor({
             max={100}
             value={t.refundPercent}
             onChange={(e) => set(i, "refundPercent", e.target.value)}
-            className={`${tile} w-20 tabular-nums`}
+            className={`${FIELD_TILE} w-20 tabular-nums`}
           />
           <span>% back</span>
           <Button

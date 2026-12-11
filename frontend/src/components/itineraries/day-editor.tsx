@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUp, Pencil, Plus, Trash2, Wallet } from "lucide-react";
 
 import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { FormField } from "@/components/common/form-field";
+import { TimeSelect } from "@/components/common/time-select";
 import { NativeSelect } from "@/components/common/native-select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,9 +30,7 @@ import { formatAmount } from "@/lib/money";
 import { ActivityPhotos } from "./activity-photos";
 import { Reveal } from "./reveal";
 import { useMutate } from "./use-mutate";
-
-const tile =
-  "h-10 rounded-xl border-transparent bg-muted px-3 font-semibold shadow-none dark:bg-muted";
+import { FIELD_TILE_COMPACT } from "@/lib/field-styles";
 
 type City = { id: string; name: string };
 
@@ -140,7 +139,7 @@ export function DayEditor({
               value={day.cityId}
               disabled={pending}
               onChange={(e) => updateDay({ cityId: e.target.value })}
-              className={tile}
+              className={FIELD_TILE_COMPACT}
             >
               {cities.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -460,16 +459,17 @@ function ActivityForm({
           maxLength={100}
           required
           placeholder="Giza Pyramids"
-          className={tile}
+          className={FIELD_TILE_COMPACT}
         />
       </FormField>
       <FormField label="Time" htmlFor={`a-time-${id}`}>
-        <Input
+        <TimeSelect
           id={`a-time-${id}`}
-          type="time"
           value={time}
-          onChange={(e) => setTime(e.target.value)}
-          className={`${tile} tabular-nums`}
+          onChange={setTime}
+          step={15}
+          emptyLabel="No set time"
+          className={`${FIELD_TILE_COMPACT} tabular-nums`}
         />
       </FormField>
       <FormField
@@ -487,13 +487,13 @@ function ActivityForm({
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             placeholder="Free"
-            className={`${tile} tabular-nums`}
+            className={`${FIELD_TILE_COMPACT} tabular-nums`}
           />
           <NativeSelect
             aria-label="Currency"
             value={cur}
             onChange={(e) => setCur(e.target.value)}
-            className={`${tile} w-28`}
+            className={`${FIELD_TILE_COMPACT} w-28`}
           >
             {CURRENCIES.map((c) => (
               <option key={c}>{c}</option>
@@ -570,7 +570,7 @@ function BudgetForm({
           id={`b-cat-${uid}`}
           value={category}
           onChange={(e) => setCategory(e.target.value as DayCategory)}
-          className={tile}
+          className={FIELD_TILE_COMPACT}
         >
           {DAY_CATEGORIES.map((c) => (
             <option key={c} value={c}>
@@ -590,13 +590,13 @@ function BudgetForm({
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             required
-            className={`${tile} tabular-nums`}
+            className={`${FIELD_TILE_COMPACT} tabular-nums`}
           />
           <NativeSelect
             aria-label="Currency"
             value={cur}
             onChange={(e) => setCur(e.target.value)}
-            className={`${tile} w-28`}
+            className={`${FIELD_TILE_COMPACT} w-28`}
           >
             {CURRENCIES.map((c) => (
               <option key={c}>{c}</option>
@@ -615,7 +615,7 @@ function BudgetForm({
           onChange={(e) => setNote(e.target.value)}
           maxLength={200}
           placeholder="Dinner on the Nile"
-          className={tile}
+          className={FIELD_TILE_COMPACT}
         />
       </FormField>
       <div className="flex gap-2 sm:col-span-2">

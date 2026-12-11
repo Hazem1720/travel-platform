@@ -7,6 +7,7 @@ import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { FormField } from "@/components/common/form-field";
+import { TimeSelect } from "@/components/common/time-select";
 import { NativeSelect } from "@/components/common/native-select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,9 +19,8 @@ import { badImage, uploadImages } from "@/lib/upload";
 import { cn } from "@/lib/utils";
 
 import { TiersEditor } from "./tiers-editor";
+import { FIELD_TILE } from "@/lib/field-styles";
 
-const tile =
-  "h-11 rounded-xl border-transparent bg-muted px-4 font-semibold shadow-none dark:bg-muted";
 const card =
   "grid gap-5 rounded-[20px] border bg-card p-5 text-card-foreground sm:p-6";
 const title = "font-sans text-xl font-bold tracking-normal";
@@ -108,7 +108,7 @@ export function HotelProfileForm({
             value={form.name}
             maxLength={120}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
         <FormField label="City" htmlFor="h-city" errors={errors.cityId}>
@@ -116,7 +116,7 @@ export function HotelProfileForm({
             id="h-city"
             value={form.cityId}
             onChange={(e) => setForm({ ...form, cityId: e.target.value })}
-            className={tile}
+            className={FIELD_TILE}
           >
             {cities.map((c) => (
               <option key={c.id} value={c.id}>
@@ -136,7 +136,7 @@ export function HotelProfileForm({
             value={form.address}
             maxLength={250}
             onChange={(e) => setForm({ ...form, address: e.target.value })}
-            className={tile}
+            className={FIELD_TILE}
           />
         </FormField>
         <FormField
@@ -201,7 +201,7 @@ export function HotelProfileForm({
                 addAmenity();
               }
             }}
-            className={tile}
+            className={FIELD_TILE}
           />
           {amenities.length > 0 && (
             <ul className="flex flex-wrap gap-1.5">
@@ -404,12 +404,11 @@ export function HotelPolicies({ hotel }: { hotel: Hotel }) {
           htmlFor="h-in"
           errors={errors.checkInTime}
         >
-          <Input
+          <TimeSelect
             id="h-in"
-            type="time"
             value={checkIn}
-            onChange={(e) => setCheckIn(e.target.value)}
-            className={`${tile} tabular-nums`}
+            onChange={setCheckIn}
+            className={`${FIELD_TILE} tabular-nums`}
           />
         </FormField>
         <FormField
@@ -417,12 +416,11 @@ export function HotelPolicies({ hotel }: { hotel: Hotel }) {
           htmlFor="h-out"
           errors={errors.checkOutTime}
         >
-          <Input
+          <TimeSelect
             id="h-out"
-            type="time"
             value={checkOut}
-            onChange={(e) => setCheckOut(e.target.value)}
-            className={`${tile} tabular-nums`}
+            onChange={setCheckOut}
+            className={`${FIELD_TILE} tabular-nums`}
           />
         </FormField>
       </div>
