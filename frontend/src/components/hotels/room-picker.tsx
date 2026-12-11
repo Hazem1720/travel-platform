@@ -5,7 +5,7 @@ import { ArrowRight, BedDouble, Check, Users } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
 import type { Schema } from "@/lib/api/types";
-import { formatCents } from "@/lib/money";
+import { PLATFORM_CURRENCY_NAME, formatCents } from "@/lib/money";
 
 import { RollingMoney } from "./rolling-money";
 import { cn } from "@/lib/utils";
@@ -121,7 +121,7 @@ export function RoomPicker({
                 </span>
               </span>
               <span className="col-span-2 border-t border-dashed pt-3 text-left sm:col-span-1 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5 sm:text-right">
-                <span className="block font-heading text-xl font-extrabold tabular-nums">
+                <span className="block font-heading text-xl font-bold tabular-nums">
                   {formatCents(room.totalPrice)}
                 </span>
                 <span className="block text-sm text-muted-foreground">
@@ -143,7 +143,7 @@ export function RoomPicker({
               tick reads as adding to the stay. */}
           <RollingMoney
             cents={total}
-            className="font-heading text-[2rem] leading-none font-extrabold"
+            className="font-heading text-[2rem] leading-none font-bold"
           />
           <p className="mt-1 text-sm font-semibold opacity-80">
             {chosen.length
@@ -176,7 +176,7 @@ export function RoomPicker({
         </button>
         <p className="text-xs font-semibold opacity-70">
           Each room takes up to the number of guests it sleeps. Prices are for
-          the whole stay, in US dollars.
+          the whole stay, in {PLATFORM_CURRENCY_NAME}.
         </p>
       </aside>
     </form>

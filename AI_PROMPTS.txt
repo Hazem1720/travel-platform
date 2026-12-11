@@ -1799,3 +1799,172 @@ check if anything was done new if not tell me what u will do next and do it
 How the output was used:
 Claude found Hasan's four design-review PRs (#324 to #327) merged and the release PR #328 open, rebuilt and restarted both servers on the latest develop, and smoke-tested the release with TEST accounts (deleted afterwards): every signed-in page loads for a traveller, an admin and both moderators; a TEST flight hold showed the pinned clock, the policy tick note ("Tick the box above to accept the policies first.") and the release confirmation. It found that the "Search this route again" link (F32) only appeared in the minute between the hold running out and the server marking the booking Expired: after that, and straight after "Release the hold", the page showed only an Expired badge with no way back. It changed the flight and hotel booking pages to show the "The hold has ended" message and link for Expired bookings too, and checked it on the released TEST booking. Frontend typecheck, eslint and the Impeccable detector are clean.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: BLG-05
+Prompt:
+not now i need u to test first on everything / and payment right / Yes, fix all three
+How the output was used:
+During the full release test Claude posted a comment on a TEST story as a second TEST traveller and the story page crashed with "Something went wrong" (TypeError reading author.id in the Comments list). POST /api/posts/{id}/comments answers with the stored comment (authorId, no author object), unlike the comments list, and the component put that reply straight into the list. The component now adds the new comment with the logged-in user as its author. Checked in the running app: the second comment appears under "TEST Other Traveller", the count goes to 2 and the edit and delete buttons show; liking and reporting the story work. Frontend typecheck and eslint are clean. The TEST accounts, story and comments were deleted afterwards.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-06
+Prompt:
+not now i need u to test first on everything / Yes, fix all three
+How the output was used:
+During the full release test a TEST airline cancelled a TEST flight leaving New York at 21:00 on 28 Dec, and the passenger's notification said the flight was "on 2026-12-29": the UTC date. Four places built a flight's date with toISOString().slice(0, 10): the airline-cancellation notice, the traveller-cancellation notice, the flight-change notice and the passenger CSV file name. Claude added local-departure-date.ts (looks up the departure airport's time zone and uses the shared localDate helper, the same way flight-confirmation.service.ts already does), used it in the traveller-cancellation and flight-change notices, and used the departureDate that FlightsService.toViews already gives (the airport's local date) for the airline cancellation and the CSV name. The specs' mocks now give a time zone; the traveller-cancellation spec checks that a flight leaving Cairo at 23:30 UTC on 5 Dec is described as 6 Dec, and that check fails on the old code. Backend build, eslint and all unit tests pass.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-10
+Prompt:
+not now i need u to test first on everything / Yes, fix all three
+How the output was used:
+During the full release test an admin hid a TEST story, and its author (and the admin) then got "Page not found" on the story page, although GEN-10 says hidden content stays visible to its author and admins and the backend does return it to them. The story page is cached for 5 minutes and always loads as a guest, so drafts showed the same 404 (BLG-03). Reading the login there would break the caching, so Claude moved the story's markup into components/blog/story-article.tsx, kept /blog/[id] cached for published stories, and added /blog/[id]/private, rendered per request with the visitor's login (noindex), which shows "Hidden by a moderator, only you and admins can see it" or "Draft, only you can see it". My stories' View and the admin reports' "Open in context" use it for hidden stories and drafts. Checked in the running app with TEST accounts (deleted afterwards): the admin hid a reported TEST story from the Reports page and History links to the private view; the author sees the hidden story and a draft there; another traveller gets Page not found for both; a guest is sent to log in and back; a published story renders as before. Frontend typecheck, eslint and the Impeccable detector are clean.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+i want to redesign something i dont like that the text is almost all white and i dont like the contrasts and here the AE and other texts seem to be the same so use all 8 skills and our design to redesign list the skills first / yes whole site and use skills
+How the output was used:
+Claude measured the shared trip page in dark mode: the trip code "AE" was bigger than the title (32px vs 29px, same font, weight and colour), grey text sat at 7-9:1 so it barely differed from white, and the header, cards and day strips were only 1.15-1.38:1 apart. Following DESIGN.md and the impeccable and unslop skills (animate and review-animations confirmed nothing should move), it dimmed the dark-mode grey tokens for the whole site (muted-foreground 0.76 to 0.68, chrome-muted 0.78 to 0.70, still 5:1 or more on every night surface), made the trip title the one big line with the code as a small mustard tag beside the author, days and date, coloured the day codes mustard, gave the day cards a hairline edge at night, and split text levels in the day footer. Checked in both themes at 1440px and 375px (contrast measured in the page, no sideways scroll, the date no longer breaks on phones) and on the hotels, blog and flights pages. DESIGN.md and .impeccable/design.json record the new values and the trip header and day ticket patterns. Typecheck clean; the Impeccable detector found 0 problems.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+i dont like it tbh the yellow addition is good but i dont like the font is too big redisgn everything nowww
+How the output was used:
+Kept the mustard additions and brought the Panchang display type down across the whole site with the impeccable typeset guidance. The heading sizes were 19 different one-off clamp() values in 23 files; Claude replaced them with seven named role sizes in globals.css (text-display, text-headline, text-section, text-banner, text-closing, text-code, text-code-sm), about 25 to 30 percent smaller (a page title now tops out near 34px instead of 46-51px, section headings near 22px instead of 32px), and shrank the fixed luggage-tag, day and stat codes one step. It also raised the hotel "Choose a city" hint from 2.1:1 to readable contrast (a detector finding that predated the change). Checked 11 pages at 375px (no sideways scroll, codes not clipped) and the trip, home and hotels pages at 1440px in both themes; typecheck and eslint clean; the detector's only other finding is the decorative, screen-reader-hidden code marquee on the home page. DESIGN.md records the role sizes and a new Modest Wide Face Rule.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+i still dont like this font and its shadow andhow its cenetered and its color can u fucking use all skills and do it better
+How the output was used:
+Following the impeccable typeset and new-work guidance (a display-face swap that keeps the Wayfare world), Claude rendered the live trip page in three candidate faces (Switzer Bold, Fraunces, Archivo Expanded) next to the current Panchang and sent the four screenshots; the student picked Fraunces. Claude replaced Panchang with Fraunces (next/font/google, SOFT axis at 100, weight 700) for every heading, airport code, tag and the wordmark, turned the 71 font-extrabold uses into font-bold, removed the unused Panchang files, and rewrote DESIGN.md and .impeccable/design.json (The Display Face Rule). The shadow and centring could not be traced to any heading in the code and the student was unsure what they meant, so those were left unchanged. Field placeholders were raised to full muted-foreground (the blog search hint was 3.4:1). Checked 11 pages at 375px (no sideways scroll, no clipped codes) and the trip and home pages at 1440px in both themes; typecheck and eslint clean; the detector's only finding is the decorative, screen-reader-hidden code marquee that predates this change.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+i dont like this part i want u to make it look better change colors or i dont know do something creative with animations using all skills u redisin it ur way
+How the output was used:
+Claude replaced the homepage's eight large luggage tags (about two screens tall, colours cycling with no meaning, dark tags lost on the dark page) with a split-flap departures board, the 1970s airport board that fits the Seventies Airline world: one row per city with the code in mustard flaps, city and sight, a time-of-day chip coloured by where the sun is (morning aqua, afternoon mustard, evening tangerine, night teal) and the local time in flaps; each row still opens the flight search. Following the animate and choreograph skills the flaps fall once when the board scrolls into view (300ms ease-out, 70ms per row and 45ms per character) and only changed digits fall again each minute; review-animations led to a fade under reduced motion and hover gated to fine pointers. The board keeps night tokens in both themes, has no shadow, is readable without JavaScript and reads one sentence per row to screen readers. Checked at 1440px in both themes and at 375px (64px rows, no sideways scroll), and watched a live minute change (19:59 to 20:00 flipped only the changed digits; Riyadh's chip turned from Evening to Night). DESIGN.md, the Impeccable sidecar and the home page brief now describe the board; the old tags component and swing animation are removed. Typecheck and eslint clean; the detector's only finding is the pre-existing decorative code marquee.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+i dont like it tbh and its not done in both dark adn white themes think of something that looks better and go all in with the skills and maybe even i have and idea but not dsure if it works we add a pic of the country or something maybe
+(then, asked real photos or drawn posters) i think the real phptos bette ror what do u think u do whats best or give example in both
+How the output was used:
+Claude replaced the split-flap departures board with destination postcards: one free Unsplash-License landmark photo per course city (downloaded at 900x1125 WebP into frontend/src/assets/destinations, photographers credited under the grid), each over a ticket stub in the normal theme tokens so it follows light and dark mode. Captions name what each photo really shows (Big Ben, the Empire State Building, the Eiffel Tower, Al Faisaliah Tower), because four photos are not the dataset's "sight". The photo carries the live local time and is tinted by the time of day there (deep teal at night, tangerine in the evening), so the grid shows where the sun is up. Motion from the animate, choreograph and review-animations skills: cards rise 16px and fade 60ms apart while photos settle from a 1.08 zoom, a fade only under reduced motion, hover gated to fine pointers. Checked at 1440px and 375px in both themes (no sideways scroll, all 8 photos load, screen-reader name per card); typecheck, eslint and the Impeccable detector (only the existing decorative marquee) are clean. DESIGN.md, PRODUCT.md and the Impeccable sidecar now allow these eight photos and describe the postcards.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-12
+Prompt:
+(the final evaluation Seed List needs flights CAI -> LXR, a Luxor hotel and Luxor itinerary days, but the official datasets have no Luxor) yes and add the luxor since they say that
+How the output was used:
+Claude kept backend/seed-data/*.csv an exact copy of the official Mock Data.xlsx and added Luxor in a separate backend/seed-data/additions/ folder (city luxor, EG; airport LXR, Luxor International Airport, Africa/Cairo) with a README giving the Seed List rows that need it. loadOfficialData() reads only the official files; loadReferenceData() appends the additions, and the same validation runs on the merged data. Tests check the official files still have 8 records each and that Luxor and LXR are appended after them; the reference-seed count test now expects 9 cities and 9 airports. The frontend's place lookup knows LXR (code, city, time zone) for bookings and trip pages without adding a homepage postcard. Backend: 1179 tests pass, eslint 0 problems; frontend typecheck and eslint clean. After a rebuild the server seeded the shared database (9 cities, 9 airports) and /api/airports returns LXR.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: PAY-04
+Prompt:
+(the final evaluation pack says the platform currency is EGP; the backend already reads PLATFORM_CURRENCY but the frontend had USD hard-coded) Yes, separate database
+How the output was used:
+Claude made the frontend's platform currency a setting: lib/money.ts reads NEXT_PUBLIC_PLATFORM_CURRENCY (USD unless set, documented in frontend/.env.example), so formatCents shows "EGP 1,234.50" when the backend runs with PLATFORM_CURRENCY=EGP. Field labels that said "($)" (flight and hotel price filters, moderator cabin, extra-bag and room prices) now show the currency's symbol, and the sentences "Prices are in US dollars" (hotel results, room picker, terms, profile hint) name the configured currency. The room-picking illustration formats through formatCents. Amounts stay integers in the smallest unit, so moderators still type 900 for 900.00. Typecheck and eslint clean; checked "$1,234.50" for USD and "EGP 1,234.50" for EGP.
+Running the evaluation seed with PLATFORM_CURRENCY=EGP then showed a real backend bug: flight prices were hard-coded to 'USD' (flight-bookings/flight-booking.rules.ts priceBooking), so every flight booking was refused at payment ("not in the platform currency"). Claude made priceBooking use platformCurrency(), changed the USD defaults of the flight booking and flight change schemas to the platform currency, and added a test that prices follow PLATFORM_CURRENCY. Backend: 1178 tests pass, eslint clean.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: ITN-18
+Prompt:
+(the final evaluation Seed List row FXF asks for "a prepared way to make the FX API call fail (e.g. env toggle / bad URL) without exposing the key") Yes, separate database
+How the output was used:
+Claude added an optional FXRATES_URL backend setting that replaces the FXRatesAPI address (validated as an http(s) URL at startup, documented in .env.example, unset normally). Pointing it at an address that does not answer makes the fetch fail, so the app falls back to the latest cached rates marked with their date, or answers 503 when none are cached; the key never changes or leaves the backend. Two new unit tests: the override address is called with the key, and a failing override falls back to cached rates as stale. Exchange-rate and config tests pass (20), eslint clean.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+ok i think the homepage is two short what do u think adn make sure the demo animation for trips for example matches our website
+(after Claude proposed two new sections and a demo fix) Yes, do both
+How the output was used:
+Claude compared the homepage trip-planner illustration with the real trip page and changed its look, not its story or timing: days became teal chrome stubs with "Day n", the date and the airport code (CDG, HND) in mustard Fraunces, as on the trip page; the trip title is Fraunces; every amount is "EUR 12.00" style with the currency code first (zero amounts in grey) instead of "$389" and "Free"; the "Left to spend" budget became a mustard card with a mono caps label and Fraunces figures; the window's big drop shadow and the dragged card's lift shadow were replaced by the 1px edge and a 2px ring; the tray card keeps its time and price each on one line. Watched full Paris and Tokyo loops at 1440px in light and dark and the compact layout at 375px; drag targets still line up. Typecheck and eslint clean. DESIGN.md gains a Trip Planner Demo section. The new homepage sections are a separate PR.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-17
+Prompt:
+ok i think the homepage is two short what do u think adn make sure the demo animation for trips for example matches our website
+(after Claude proposed two new sections and a demo fix) Yes, do both
+How the output was used:
+Claude agreed the homepage was short (about four screens, five sections) and that hotels and the blog were missing from it. It added two sections fed by real data on the same 5-minute ISR as the shared trips: "Places to stay" (each course city searched for one night two weeks out for two guests, best-rated hotel per city, top three shown, TEST data left out) drawn with a new StayCard cut like the destination postcards (ring, dashed perforation, no shadow, Fraunces price), and "Stories from the road" reusing the blog's PostCard for the three newest stories. Both fall back to a link when the backend is unreachable. A hotel without a photo shows the shorter chrome city placeholder and the stub drops the repeated city. Checked at 1440px in both themes and at 375px (no sideways scroll); typecheck, eslint and the Impeccable detector (only the existing decorative marquee) are clean. DESIGN.md and the home page brief describe the sections. The planner demo fix is a separate PR.
+================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-12
+Prompt:
+(seeding the SP1 Final Evaluation Seed List) yes and add the luxor since they say that
+(asked whether to seed the shared database or a separate one) Yes, separate database
+How the output was used:
+Claude wrote the final-evaluation scripts in backend/src/seed/evaluation (npm run eval:seed, eval:reset, eval:slot, eval:check, eval:files, eval:start). They only ever use a separate database: EVAL_MONGODB_URI, or MONGODB_URI renamed to wayfare-eval on the same cluster; any database whose name lacks "eval", or that equals the shared one, is refused, so the shared database is never touched. eval:seed creates every Seed List row relative to the evaluation date D (--date YYYY-MM-DD) through the real services, in EGP with email off, and pays the bookings with real Stripe test payments; it writes evaluation/output/handout.md (every login, ids and live inputs) and ids.json, and keeps the passwords in credentials.json so a reset gives the same logins (evaluation/output is git-ignored). eval:reset clears every collection except the reference data and cached rates and seeds again. eval:slot re-applies the rows that expire just before the slot (U4's 15-minute lock, U2 idle for 31 minutes, the HOLD-F5 10-minute hold, today's FX rates). eval:check reads every row and reports whether it is ready (70/74, the 4 missing being the eval:slot rows). eval:files makes the IMG upload files (valid JPG/PNG, a PDF, an image over 5 MB, 6 images, a logo). Seeding in EGP is what found the hard-coded USD flight price fixed in PAY-04. Tested with D = 2026-12-20: reset and seed ran end to end on wayfare-eval.
+================================================
+================================================
+Date: 2026-12-11
+Student: Hasan Saeid
+Tool: Claude Code
+Related Requirement: GEN-12
+Prompt:
+(given Mohamad's handover of the final-evaluation prep) mohamad was working and gave me this to continue on his work ... Yes, start
+(then) please do everything to finish the handover, you have access to everything work until you are done
+How the output was used:
+Claude checked the five open PRs (#335-#339: mergeable, CI green, none merged) and the pushed evaluation-seed branch, then finished the branch: an AI_PROMPTS entry for Mohamad's seed scripts and evaluation/README.md, the runbook for the evaluation. The README covers which database the scripts use (wayfare-eval, never the shared one), the backend/.env and frontend/.env.local values they need, each eval:* command, what evaluation/output holds and that it must never be committed, the day setup from the instructor's email (stripe listen forwarding to localhost:3000/api/payments/webhook with its whsec_ in STRIPE_WEBHOOK_SECRET, the frontend with NEXT_PUBLIC_PLATFORM_CURRENCY=EGP, Swagger at /api/docs, the Stripe dashboard and a DB viewer open) and a checklist for the day before and just before the slot. Backend build, eslint and all 1180 unit tests pass on the branch.
+Claude ran the runbook end to end on this machine with a stand-in date (D = 2026-12-20): eval:reset seeded wayfare-eval, every seeded login worked through the API (U3 refused as suspended), U1's bookings showed in EGP in the browser, and eval:files made the upload files. eval:check then stopped at 73/74 because FX1 could never pass: the scripts read the exchangerates collection while the rates are stored in exchange_rates, so eval:check never found them and eval:reset did not keep them. Claude fixed the name in both; after eval:slot, eval:check reports 74/74. The frontend next build output was saved to evaluation/output for the BUILD row, and the README says how to make it.
+================================================
+================================================
+Date: 2026-12-11
+Student: Hasan Saeid
+Tool: Claude Code
+Related Requirement: GEN-12
+Prompt:
+memo's limit is finished, so please i want to take over and finish everything left, he told me that he made me an admin, so i think we have access to everything
+do whats left dont leave anything for any one suppose im the one who will submit
+(with the evaluation pack xlsx) this is the data that uni gave us is it here ??
+How the output was used:
+Claude merged the handover PRs (#335-#340) into develop after CI passed on each, rebuilding AI_PROMPTS.txt each time and keeping both homepage sections where #335 and #336 met in DESIGN.md. It then compared the university's evaluation pack (Seed List sheet, 81 rows) with eval:check: every seeded row is checked, and the rest are prepared another way. Two gaps were fixed. eval:start turned email off like the seed scripts, so the email bonuses (GEN-01-B, ACC-02, ACC-07) could not be shown during the evaluation; now only the seed scripts turn it off. The runbook now covers the rows that are not seeded (NEW-MOD, AL3/H3, EMPTY, FXF with FXRATES_URL, REN1-REN3, BUILD, BON-MAIL, BON-CHG with FB1/FB3 to F8/F11, BON-AN by booking creation date) and the SMTP test inbox. Backend build and eslint clean.
+================================================

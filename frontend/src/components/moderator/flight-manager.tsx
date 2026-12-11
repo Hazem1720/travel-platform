@@ -23,6 +23,7 @@ import {
 import { CABINS, type CabinCategory } from "@/lib/flights/search";
 import { cn } from "@/lib/utils";
 import { FIELD_TILE_COMPACT } from "@/lib/field-styles";
+import { PLATFORM_CURRENCY_SYMBOL } from "@/lib/money";
 
 type Flight = Schema<"FlightDto">;
 type Cabin = Schema<"CabinDto">;
@@ -201,7 +202,7 @@ export function FlightManager({ flight }: { flight: Flight }) {
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <p className="flex flex-wrap items-baseline gap-3">
-            <span className="font-heading text-2xl leading-none font-extrabold">
+            <span className="font-heading text-2xl leading-none font-bold">
               {flight.from.code} → {flight.to.code}
             </span>
             <span className="font-mono text-sm font-semibold text-muted-foreground">
@@ -415,7 +416,7 @@ function CabinTile({
     <li className="grid content-start gap-2.5 rounded-2xl bg-muted p-4">
       <p className="flex items-baseline justify-between gap-2">
         <span className="font-bold">{cabin.category}</span>
-        <span className="font-heading text-base font-extrabold tabular-nums">
+        <span className="font-heading text-base font-bold tabular-nums">
           {money(cabin.price)}
         </span>
       </p>
@@ -457,7 +458,10 @@ function CabinTile({
             }}
             className="grid grid-cols-2 gap-2"
           >
-            <FormField label="Price ($)" htmlFor={`cp-${cabin._id}`}>
+            <FormField
+              label={`Price (${PLATFORM_CURRENCY_SYMBOL})`}
+              htmlFor={`cp-${cabin._id}`}
+            >
               <Input
                 id={`cp-${cabin._id}`}
                 type="number"
@@ -576,7 +580,10 @@ function AddCabinForm({
           className={`${FIELD_TILE_COMPACT} tabular-nums`}
         />
       </FormField>
-      <FormField label="Price ($)" htmlFor={`ac-price-${flightId}`}>
+      <FormField
+        label={`Price (${PLATFORM_CURRENCY_SYMBOL})`}
+        htmlFor={`ac-price-${flightId}`}
+      >
         <Input
           id={`ac-price-${flightId}`}
           type="number"

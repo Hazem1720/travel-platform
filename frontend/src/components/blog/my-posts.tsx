@@ -109,7 +109,13 @@ export function MyPosts({
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant={status.variant}>{status.label}</Badge>
                   <Button variant="ghost" size="sm" asChild>
-                    <Link href={`/blog/${p._id}`}>
+                    <Link
+                      href={
+                        p.hidden || p.status === "Draft"
+                          ? `/blog/${p._id}/private`
+                          : `/blog/${p._id}`
+                      }
+                    >
                       <Eye /> View
                     </Link>
                   </Button>

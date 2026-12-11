@@ -1,4 +1,4 @@
-import { readFileSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 
 // Folder with the official datasets (docs/requirements/official-datasets).
@@ -99,7 +99,12 @@ function readCsv(dir: string, name: string) {
   return parseCsv(readFileSync(join(dir, name), 'utf8'));
 }
 
-export function loadReferenceData(dir = SEED_DATA_DIR): ReferenceData {
+// Records the evaluation Seed List needs that the official datasets lack
+// (seed-data/additions/README.md). Same columns; a missing file adds nothing.
+export const ADDITIONS_DIR = 'additions';
+
+/** The official datasets only, exactly as the course published them. */
+export function loadOfficialData(dir = SEED_DATA_DIR): ReferenceData {
   return {
     countries: readCsv(dir, 'countries.csv').map((r) => ({
       _id: r.code,
@@ -123,6 +128,38 @@ export function loadReferenceData(dir = SEED_DATA_DIR): ReferenceData {
       name: r.name,
       cityId: r.city_id,
     })),
+  };
+}
+
+function readOptionalCsv(dir: string, name: string) {
+  const path = join(dir, ADDITIONS_DIR, name);
+  return existsSync(path) ? parseCsv(readFileSync(path, 'utf8')) : [];
+}
+
+/** The official datasets followed by the additions: what gets seeded. */
+export function loadReferenceData(dir = SEED_DATA_DIR): ReferenceData {
+  const data = loadOfficialData(dir);
+  return {
+    countries: data.countries,
+    cities: [
+      ...data.cities,
+      ...readOptionalCsv(dir, 'cities.csv').map((r) => ({
+        _id: r.city_id,
+        name: r.name,
+        countryCode: r.country_code,
+      })),
+    ],
+    airports: [
+      ...data.airports,
+      ...readOptionalCsv(dir, 'airports.csv').map((r) => ({
+        _id: r.iata_code,
+        name: r.name,
+        cityId: r.city_id,
+        countryCode: r.country_code,
+        timeZone: r.time_zone,
+      })),
+    ],
+    attractions: data.attractions,
   };
 }
 

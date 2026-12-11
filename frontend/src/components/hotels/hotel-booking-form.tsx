@@ -273,7 +273,7 @@ export function HotelBookingForm({
           </p>
           <RollingMoney
             cents={total}
-            className="font-heading text-[2rem] leading-tight font-extrabold"
+            className="font-heading text-[2rem] leading-tight font-bold"
           />
         </div>
         {noAdult && (

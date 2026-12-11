@@ -3,6 +3,7 @@ import { HydratedDocument, Schema as MongooseSchema, Types } from 'mongoose';
 import { BookingStatus } from '../../common/enums/booking-status.enum';
 import { CabinCategory } from '../../flights/schemas/flight.schema';
 import { PassengerType } from '../flight-booking.rules';
+import { platformCurrency } from '../../common/helpers/money';
 
 // FLT-22, FLT-23. Read by Hasan (ACC-12, ACC-17, FLT-25, FLT-26, FLT-29),
 // Hazem (FLT-05) and Moharm (ITN-26), so these field names are a contract:
@@ -114,7 +115,7 @@ export class FlightBooking {
   @Prop({ type: Number, required: true, min: 1 })
   totalAmount: number;
 
-  @Prop({ type: String, required: true, default: 'USD' })
+  @Prop({ type: String, required: true, default: () => platformCurrency() })
   currency: string;
 
   // End of the 10-minute hold while PendingPayment (FLT-22).

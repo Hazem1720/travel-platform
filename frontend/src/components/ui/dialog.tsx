@@ -100,7 +100,7 @@ function DialogTitle({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Title>) {
   return (
-    // Radix renders an h2, which the base layer sets in Panchang. Dialog
+    // Radix renders an h2, which the base layer sets in Fraunces. Dialog
     // titles are card titles: Switzer bold (DESIGN.md, Title).
     <DialogPrimitive.Title
       data-slot="dialog-title"

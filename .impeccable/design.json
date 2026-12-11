@@ -178,7 +178,7 @@
           "oklch(0.8 0.033 215)",
           "oklch(0.95 0.02 215)"
         ],
-        "dark": "oklch(0.76 0.025 205)"
+        "dark": "oklch(0.68 0.025 205)"
       },
       "border": {
         "role": "neutral",
@@ -338,7 +338,7 @@
           "oklch(0.8 0.037 200)",
           "oklch(0.95 0.023 200)"
         ],
-        "dark": "oklch(0.78 0.03 200)"
+        "dark": "oklch(0.7 0.03 200)"
       },
       "livery-1": {
         "role": "tertiary",
@@ -455,14 +455,16 @@
     },
     "fonts": [
       {
-        "family": "Panchang",
+        "family": "Fraunces",
         "weights": [
-          600,
-          700,
-          800
+          700
         ],
-        "source": "self-hosted, frontend/src/app/fonts",
-        "license": "ITF Free Font License",
+        "axes": {
+          "SOFT": 100,
+          "opsz": "auto"
+        },
+        "source": "Google Fonts via next/font/google (self-hosted at build time)",
+        "license": "SIL Open Font License",
         "cssVar": "--font-heading"
       },
       {
@@ -561,9 +563,9 @@
         "purpose": "Airport codes scroll behind the closing band."
       },
       {
-        "name": "swing",
+        "name": "card-rise",
         "value": "1.6s cubic-bezier(0.16, 1, 0.3, 1); rotate 6, -4, 2deg",
-        "purpose": "Luggage tags swing on hover and focus."
+        "purpose": "Destination postcards rise 16px and fade in, 60ms apart, while each photo settles from a 1.08 zoom; a fade only under reduced motion."
       },
       {
         "name": "print-out",
@@ -651,12 +653,12 @@
       "css": ".ds-pass { display:grid; grid-template-columns: minmax(0,1fr) 220px; width:640px; filter: drop-shadow(0 30px 40px color-mix(in oklch, var(--chrome-deep), transparent 45%)); } .ds-pass-main { position:relative; overflow:hidden; background:var(--card); color:var(--card-foreground); padding:28px 28px 24px; border-radius:22px 0 0 22px; --notch-x:100%; mask: radial-gradient(circle 13px at var(--notch-x,100%) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at var(--notch-x,100%) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; -webkit-mask: radial-gradient(circle 13px at var(--notch-x,100%) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at var(--notch-x,100%) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; } .ds-livery { position:absolute; inset:0 0 auto 0; height:10px; background: linear-gradient(180deg, var(--livery-1) 0 33.4%, var(--livery-2) 33.4% 66.7%, var(--livery-3) 66.7%); } .ds-codes { display:grid; grid-template-columns: 1fr 70px 1fr; align-items:center; gap:12px; } .ds-codes b { display:block; font:800 56px/.95 var(--font-heading), system-ui, sans-serif; letter-spacing:-.02em; } .ds-right { text-align:right; } .ds-city { font:600 15px/1.4 var(--font-sans), system-ui, sans-serif; color:var(--muted-foreground); } .ds-arc { height:36px; border-top:2px dashed var(--primary); border-radius:50% 50% 0 0; } .ds-label { display:block; font:600 11px/1.4 var(--font-mono), ui-monospace, monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--muted-foreground); } .ds-pass-stub { position:relative; display:grid; gap:6px; align-content:start; background:var(--accent); color:var(--accent-foreground); padding:24px; border-radius:0 22px 22px 0; border-left:2.5px dashed color-mix(in oklch, currentColor, transparent 70%); --notch-x:0; mask: radial-gradient(circle 13px at var(--notch-x,100%) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at var(--notch-x,100%) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; -webkit-mask: radial-gradient(circle 13px at var(--notch-x,100%) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at var(--notch-x,100%) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; } .ds-pass-stub .ds-label { color: color-mix(in oklch, currentColor, transparent 30%); } .ds-route { font:800 28px/1 var(--font-heading), system-ui, sans-serif; margin-bottom:8px; } .ds-clock { font:700 16px/1 var(--font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; margin-bottom:12px; } .ds-btn-stub { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:56px; border:0; border-radius:22px; background:var(--stub-ink); color:var(--chrome-foreground); font:700 16px/1 var(--font-sans), system-ui, sans-serif; cursor:pointer; transition: transform .2s; } .ds-btn-stub:hover { transform: translateY(-2px); } .ds-btn-stub:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring), transparent 50%); }"
     },
     {
-      "name": "Luggage Tag",
+      "name": "Destination Postcard",
       "kind": "card",
-      "refersTo": "luggage-tag",
-      "description": "A destination tag on its string; swings on hover and focus.",
-      "html": "<a class=\"ds-tag\" href=\"#\"><span class=\"ds-string\"></span><span class=\"ds-tag-body\"><span class=\"ds-eyelet\"></span><b class=\"ds-tag-code\">HND</b><span class=\"ds-tag-city\">Tokyo</span><span class=\"ds-tag-sight\">Senso-ji Temple</span><span class=\"ds-tag-clock\">Local <b>21:05</b></span></span></a>",
-      "css": ".ds-tag { position:relative; display:block; width:224px; padding-top:44px; transform-origin: top center; color:inherit; text-decoration:none; outline:none; } .ds-tag:hover, .ds-tag:focus-visible { animation: ds-swing 1.6s cubic-bezier(0.16,1,0.3,1); } @keyframes ds-swing { 20% { rotate: 6deg; } 45% { rotate: -4deg; } 70% { rotate: 2deg; } } @media (prefers-reduced-motion: reduce) { .ds-tag:hover, .ds-tag:focus-visible { animation:none; } } .ds-string { position:absolute; top:0; left:50%; width:2px; height:56px; transform:translateX(-50%); background:var(--muted-foreground); } .ds-tag-body { position:relative; display:grid; gap:8px; min-height:288px; padding:40px 20px 20px; border-radius:18px 18px 22px 22px; clip-path: polygon(22% 0, 78% 0, 100% 12%, 100% 100%, 0 100%, 0 12%); background:var(--primary); color:var(--primary-foreground); } .ds-tag:focus-visible .ds-tag-body { box-shadow: inset 0 0 0 4px var(--ring); } .ds-eyelet { position:absolute; top:12px; left:50%; width:18px; height:18px; transform:translateX(-50%); border-radius:9999px; background:var(--background); } .ds-tag-code { font:800 48px/.95 var(--font-heading), system-ui, sans-serif; letter-spacing:-.03em; } .ds-tag-city { font:700 20px/1.2 var(--font-sans), system-ui, sans-serif; } .ds-tag-sight { font:500 15px/1.4 var(--font-sans), system-ui, sans-serif; opacity:.9; } .ds-tag-clock { margin-top:auto; display:flex; justify-content:space-between; align-items:baseline; padding-top:12px; border-top:1.5px dashed currentColor; font:500 13px/1 var(--font-mono), ui-monospace, monospace; } .ds-tag-clock b { font-size:20px; font-weight:600; font-variant-numeric: tabular-nums; }"
+      "refersTo": "destination-postcard",
+      "description": "A city postcard: square landmark photo tinted by the time of day there with a live local-time chip, over a ticket stub with the airport code, city, country and a caption of what the photo shows; links to the flight search.",
+      "html": "<a class=\"ds-postcard\" href=\"#\"><span class=\"ds-postcard-photo\"><span class=\"ds-postcard-chip\">20:13 Evening</span></span><span class=\"ds-postcard-stub\"><b class=\"ds-postcard-code\">CAI</b><span><b>Cairo</b>, Egypt</span><small>The Pyramids of Giza</small></span></a>",
+      "css": ".ds-postcard { display:flex; flex-direction:column; overflow:hidden; border-radius:22px; background: var(--card); color: var(--card-foreground); box-shadow: 0 0 0 1px var(--border); text-decoration:none; } .ds-postcard:hover { box-shadow: 0 0 0 2px var(--primary); } .ds-postcard-photo { position:relative; aspect-ratio:1; background: linear-gradient(var(--livery-1), var(--chrome-deep)); } .ds-postcard-chip { position:absolute; top:12px; left:12px; border-radius:9999px; padding:4px 10px; background: var(--livery-1); color: var(--stub-ink); font: 600 14px var(--font-mono); } .ds-postcard-stub { display:flex; flex-direction:column; gap:4px; padding:14px 16px 16px; border-top: 2.5px dashed var(--border); } .ds-postcard-code { font-family: var(--font-heading); font-weight:700; font-size:1.9rem; line-height:1; color: var(--primary); } .ds-postcard-stub small { color: var(--muted-foreground); }"
     },
     {
       "name": "Route Banner",
@@ -677,11 +679,11 @@
   ],
   "narrative": {
     "northStar": "The Seventies Airline",
-    "overview": "Wayfare is drawn as a 1970s airline that happens to sell trips. The brand is a livery: deep teal chrome on every bar and band, paper-white ticket stock for anything you fill in or read, and three stripes (tangerine, mustard, red) that sweep through heroes, cap every ticket and make up the tail-fin logo. Search is a boarding pass, results are tickets with a torn-off stub, destinations hang as luggage tags. The metaphor is carried by real objects with working parts, never by a stock travel hero of beach photos and feature cards.\n\nThe energy is youthful and colourful but the operating surfaces stay plain and scannable: big airport codes and times, local clocks, honest fares in mono figures. Motion is mechanical and physical (stripes paint in, code letters flip like a departures board, the pass prints out of a slot, tags swing on their string) and every piece of it stops under reduced motion. Dark mode is the same airline at night: the chrome darkens to a deep night teal that still reads as teal against an even darker ground, the paper turns to deep teal card stock, and the mustard and stripes keep their brightness.\n\nAll art is SVG or CSS. There are no photographs or rasters in the world; places are represented by their airport codes, cities, sights and local time.",
+    "overview": "Wayfare is drawn as a 1970s airline that happens to sell trips. The brand is a livery: deep teal chrome on every bar and band, paper-white ticket stock for anything you fill in or read, and three stripes (tangerine, mustard, red) that sweep through heroes, cap every ticket and make up the tail-fin logo. Search is a boarding pass, results are tickets with a torn-off stub, destinations are postcards with a photo over a ticket stub. The metaphor is carried by real objects with working parts, never by a stock travel hero of beach photos and feature cards.\n\nThe energy is youthful and colourful but the operating surfaces stay plain and scannable: big airport codes and times, local clocks, honest fares in mono figures. Motion is mechanical and physical (stripes paint in, code letters flip like a departures board, the pass prints out of a slot, the destination postcards rise into place) and every piece of it stops under reduced motion. Dark mode is the same airline at night: the chrome darkens to a deep night teal that still reads as teal against an even darker ground, the paper turns to deep teal card stock, and the mustard and stripes keep their brightness.\n\nAll art is SVG or CSS. There are no photographs or rasters in the world; places are represented by their airport codes, cities, sights and local time.",
     "keyCharacteristics": [
       "Teal chrome bars, paper ticket surfaces, one mustard stub per ticket.",
       "Livery stripes (tangerine, mustard, red, in that order) as the signature mark.",
-      "Panchang for display lines and codes, Switzer for reading and controls, Azeret Mono for labels and clocks.",
+      "Fraunces for display lines and codes, Switzer for reading and controls, Azeret Mono for labels and clocks.",
       "Ticket geometry: 22px corners, round notches at the perforation, a dashed tear line.",
       "Physical, interruptible motion that always has a reduced-motion fallback."
     ],
@@ -702,8 +704,8 @@
         "section": "colors"
       },
       {
-        "name": "The Wide Face Rule",
-        "body": "Panchang sets display lines, airport codes, routes and fares only. Running text, buttons, form controls and nav are Switzer. The base layer applies Panchang to h1 and h2; everything else opts in with `font-heading`.",
+        "name": "The Display Face Rule",
+        "body": "Fraunces sets display lines, airport codes, routes and fares only. Running text, buttons, form controls and nav are Switzer. The base layer applies Fraunces to h1 and h2; everything else opts in with `font-heading`.",
         "section": "typography"
       },
       {
@@ -735,10 +737,10 @@
     ],
     "donts": [
       "Don't write a raw colour value in a component; use the token's Tailwind name.",
-      "Don't set body copy, buttons or form controls in Panchang.",
+      "Don't set body copy, buttons or form controls in Fraunces.",
       "Don't use livery red as a fill, button or text colour on its own.",
       "Don't place a mono uppercase label above a headline as an eyebrow; mono labels name fields and data on tickets.",
-      "Don't add photography, stock imagery or invented ratings and testimonials; places are shown by code, city, sight and local time.",
+      "Don't add photography beyond the eight destination postcard photos, stock imagery of people, or invented ratings and testimonials; elsewhere places are shown by code, city, sight and local time.",
       "Don't cast shadows from bars, bands or fields; only objects lift.",
       "Don't mix a shadow from `--foreground`; at night it glows. Use `--shadow-ink`."
     ]

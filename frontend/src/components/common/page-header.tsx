@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * The title block at the top of every page (GEN-14, GEN-17): a Panchang
+ * The title block at the top of every page (GEN-14, GEN-17): a Fraunces
  * headline with a short muted lead (DESIGN.md, Typography: Headline, Lead).
  * It does not animate: it is seen on every page, and a fade would hide the
  * title until JavaScript loads.
@@ -25,7 +25,7 @@ export function PageHeader({
       )}
     >
       <div className="space-y-3">
-        <h1 className="text-[clamp(1.8rem,3.4vw,2.9rem)] leading-[1.05] font-extrabold text-balance">
+        <h1 className="text-headline leading-[1.05] font-bold text-balance">
           {title}
         </h1>
         {description && (

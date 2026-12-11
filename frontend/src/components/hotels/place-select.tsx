@@ -6,7 +6,7 @@ import { ChevronDown } from "lucide-react";
 import type { Country } from "@/lib/hotels/places";
 
 /**
- * The "Staying in" field: the chosen place printed big in Panchang, with an
+ * The "Staying in" field: the chosen place printed big in Fraunces, with an
  * invisible native select laid over it (as on the homepage pass). The select
  * keeps its own normal size, so the OS menu opens at a readable size instead
  * of inheriting the display type.
@@ -25,7 +25,7 @@ export function PlaceSelect({
     <span className="relative flex items-center">
       <span
         aria-hidden
-        className={`block truncate pr-10 font-heading text-[clamp(1.5rem,5.4vw,3.2rem)] leading-tight font-extrabold tracking-[-0.02em] ${label ? "" : "text-muted-foreground/45"}`}
+        className={`block truncate pr-10 font-heading text-code-sm leading-tight font-bold tracking-[-0.02em] ${label ? "" : "text-muted-foreground/75"}`}
       >
         {label ?? "Choose a city"}
       </span>

@@ -89,7 +89,13 @@ export function Comments({
           body: { body: draft.trim() },
         }),
       );
-      setList((now) => [...now, created as unknown as Comment]);
+      // POST answers with the stored comment (authorId, no author object),
+      // unlike the list; the author is the logged-in user.
+      const mine = {
+        ...(created as unknown as Comment),
+        author: { id: user?.id ?? "", name: user?.name ?? "" },
+      } as Comment;
+      setList((now) => [...now, mine]);
       setTotal((t) => t + 1);
       setDraft("");
     } catch (err) {
@@ -101,10 +107,7 @@ export function Comments({
 
   return (
     <section aria-labelledby="comments-title" className="space-y-5">
-      <h2
-        id="comments-title"
-        className="text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold"
-      >
+      <h2 id="comments-title" className="text-section font-bold">
         Comments{" "}
         <span className="font-mono text-lg font-semibold text-muted-foreground tabular-nums">
           {total}

@@ -41,7 +41,7 @@ Booking and planning live together: the flights and rooms you book sit inside th
 
 - Seed data in `backend/seed-data/*.csv`.
 - No real testimonials, customer counts, ratings, partners or press. Do not invent them.
-- No photography or illustration assets in the repo yet.
+- One landmark photograph per course city (Unsplash License) for the homepage destination postcards, in `frontend/src/assets/destinations/`; no other photography or illustration assets.
 
 ## Product Principles
 

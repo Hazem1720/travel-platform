@@ -97,7 +97,7 @@ export function DayEditor({
           <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-chrome-muted uppercase">
             Day {day.number}
           </p>
-          <p className="font-heading text-3xl leading-none font-extrabold">
+          <p className="font-heading text-2xl leading-none font-bold">
             {place?.code ?? cityName(day.cityId).slice(0, 3).toUpperCase()}
           </p>
           <p className="font-semibold">{cityName(day.cityId)}</p>

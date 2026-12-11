@@ -136,7 +136,7 @@ export function FlightCard({
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-heading text-lg font-extrabold tabular-nums">
+                  <p className="font-heading text-lg font-bold tabular-nums">
                     {money(cabin.totalFare)}
                   </p>
                   <p className="text-xs text-muted-foreground">

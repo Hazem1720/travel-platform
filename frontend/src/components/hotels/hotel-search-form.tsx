@@ -122,7 +122,7 @@ export function HotelSearchForm({
           <p className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-70">
             Your stay
           </p>
-          <p className="mt-1 flex items-center gap-2 font-heading text-2xl font-extrabold">
+          <p className="mt-1 flex items-center gap-2 font-heading text-2xl font-bold">
             <BedDouble className="size-6" aria-hidden />
             {nights ? plural(nights, "night") : "-- nights"}
           </p>

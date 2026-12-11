@@ -56,7 +56,7 @@ export function TripCard({
       <span
         className={`flex items-center justify-between gap-3 px-5 py-4 ${BANDS[i]}`}
       >
-        <b className="min-w-0 font-heading text-xl leading-tight font-extrabold text-balance">
+        <b className="min-w-0 font-heading text-xl leading-tight font-bold text-balance">
           {route}
         </b>
         <span className="shrink-0 font-mono text-xs font-semibold tracking-[0.08em] uppercase">
