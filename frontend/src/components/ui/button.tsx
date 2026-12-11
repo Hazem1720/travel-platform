@@ -18,7 +18,13 @@ const buttonVariants = cva(
           "border bg-background shadow-xs hover:bg-secondary hover:text-secondary-foreground dark:border-input dark:bg-input/30",
         secondary:
           "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
-        ghost: "hover:bg-secondary hover:text-secondary-foreground",
+        // GEN-17: a quiet button still reads as a button. Text buttons
+        // ("See all", "Back to", "Cancel", row actions) carry a thin border
+        // and no fill; only the header's icon controls use `plain`. A red
+        // (text-destructive) one takes a red border to match.
+        ghost:
+          "border border-primary/70 bg-transparent hover:border-primary hover:bg-secondary hover:text-secondary-foreground [&.text-destructive]:border-destructive/70 [&.text-destructive]:hover:border-destructive",
+        plain: "hover:bg-secondary hover:text-secondary-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

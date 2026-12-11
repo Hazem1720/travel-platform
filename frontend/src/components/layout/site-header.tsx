@@ -79,7 +79,7 @@ export function SiteHeader() {
           </div>
           <Button
             ref={menuButton}
-            variant="ghost"
+            variant="plain"
             size="icon"
             className="relative md:hidden"
             aria-label={
