@@ -6,10 +6,10 @@ import { KeyRound, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { FormField } from "@/components/common/form-field";
+import { PasswordInput } from "@/components/common/password-input";
 import { useSession } from "@/components/providers/session-provider";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { ApiError, api, errorMessage, unwrap } from "@/lib/api/client";
 import type { FieldErrors } from "@/lib/api/errors";
 import { homeFor } from "@/lib/auth/roles";
@@ -129,10 +129,9 @@ export function ChangePasswordForm({
             : undefined
         }
       >
-        <Input
+        <PasswordInput
           id="currentPassword"
           name="currentPassword"
-          type="password"
           autoComplete="current-password"
           required
           aria-invalid={!!fieldErrors.currentPassword}
@@ -147,10 +146,9 @@ export function ChangePasswordForm({
         errors={fieldErrors.newPassword}
         hint={PASSWORD_RULE}
       >
-        <Input
+        <PasswordInput
           id="newPassword"
           name="newPassword"
-          type="password"
           autoComplete="new-password"
           required
           aria-invalid={!!fieldErrors.newPassword}
@@ -164,10 +162,9 @@ export function ChangePasswordForm({
         htmlFor="confirmPassword"
         errors={fieldErrors.confirmPassword}
       >
-        <Input
+        <PasswordInput
           id="confirmPassword"
           name="confirmPassword"
-          type="password"
           autoComplete="new-password"
           required
           aria-invalid={!!fieldErrors.confirmPassword}

@@ -124,6 +124,10 @@ export default async function HotelBookingPage({
               expiresAt={booking.expiresAt}
               policies={policies}
               statusPath={`/api/hotel-bookings/${booking._id}`}
+              again={{
+                href: `/hotels/${booking.hotelId}`,
+                label: "Pick the rooms again",
+              }}
             />
           )}
           {booking.status === "PendingPayment" && !pending && (

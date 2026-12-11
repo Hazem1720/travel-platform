@@ -59,6 +59,10 @@ export function DayEditor({
 }) {
   const { run, pending } = useMutate();
   const [notes, setNotes] = useState(day.notes);
+  // F44: notes save on blur; say so instead of saving silently.
+  const [noteState, setNoteState] = useState<"idle" | "saving" | "saved">(
+    "idle",
+  );
   const [adding, setAdding] = useState<"activity" | "budget" | null>(null);
   const [editingActivity, setEditingActivity] = useState<string | null>(null);
   const place = destinationByCity(day.cityId);
@@ -167,14 +171,34 @@ export function DayEditor({
           </ConfirmDialog>
         </div>
 
-        <FormField label="Notes" htmlFor={`notes-${day._id}`}>
+        <FormField
+          label="Notes"
+          htmlFor={`notes-${day._id}`}
+          hint={
+            <span aria-live="polite">
+              {noteState === "saving"
+                ? "Saving…"
+                : noteState === "saved"
+                  ? "Saved"
+                  : "Saved when you click away."}
+            </span>
+          }
+        >
           <Textarea
             id={`notes-${day._id}`}
             value={notes}
             maxLength={2000}
             placeholder="Anything to remember for this day"
-            onChange={(e) => setNotes(e.target.value)}
-            onBlur={() => notes !== day.notes && updateDay({ notes })}
+            onChange={(e) => {
+              setNotes(e.target.value);
+              setNoteState("idle");
+            }}
+            onBlur={async () => {
+              if (notes === day.notes) return;
+              setNoteState("saving");
+              const ok = await updateDay({ notes });
+              setNoteState(ok ? "saved" : "idle");
+            }}
           />
         </FormField>
 

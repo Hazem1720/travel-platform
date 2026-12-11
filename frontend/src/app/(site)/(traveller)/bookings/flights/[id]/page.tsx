@@ -67,6 +67,14 @@ export default async function FlightBookingPage({
   const status = BOOKING_STATUS[booking.status];
   const seatsOpen =
     pending || booking.status === "Confirmed" || booking.status === "Completed";
+  const out = booking.segments[0];
+  const searchAgain = out
+    ? `/flights?${new URLSearchParams({
+        from: out.from,
+        to: out.to,
+        date: out.departure.local.slice(0, 10),
+      })}`
+    : "/flights";
 
   return (
     <div className="space-y-8">
@@ -129,13 +137,20 @@ export default async function FlightBookingPage({
               expiresAt={booking.expiresAt}
               policies={policies}
               statusPath={`/api/flight-bookings/${booking._id}`}
+              again={{ href: searchAgain, label: "Search this route again" }}
             />
           )}
           {booking.status === "PendingPayment" && !pending && (
             <Alert variant="destructive">
               <AlertTitle>The 10-minute hold has ended</AlertTitle>
               <AlertDescription>
-                The seats were released. Search again to book.
+                The seats were released.{" "}
+                <Link
+                  href={searchAgain}
+                  className="font-semibold underline underline-offset-4"
+                >
+                  Search this route again
+                </Link>
               </AlertDescription>
             </Alert>
           )}

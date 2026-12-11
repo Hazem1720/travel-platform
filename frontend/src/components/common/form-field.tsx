@@ -36,9 +36,9 @@ export function FormField({
             <li key={message}>{message}</li>
           ))}
         </ul>
-      ) : hint ? (
-        <p className="text-sm text-muted-foreground">{hint}</p>
       ) : null}
+      {/* The hint stays when there is an error: it says how to fix it (F43). */}
+      {hint ? <p className="text-sm text-muted-foreground">{hint}</p> : null}
     </div>
   );
 }

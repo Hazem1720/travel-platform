@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 import { ChangePasswordForm } from "@/components/account/change-password-form";
 import { PageHeader } from "@/components/common/page-header";
+import { Button } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth/session";
 
 // Rendering: Dynamic SSR (session). Also where a temporary password must be changed.
@@ -16,6 +19,14 @@ export default async function ChangePasswordPage() {
 
   return (
     <>
+      {/* No way out while an admin-reset password must be replaced (ACC-07a). */}
+      {!user.mustChangePassword && (
+        <Button variant="ghost" size="sm" asChild className="-ml-2 mb-4">
+          <Link href="/account">
+            <ArrowLeft /> Account
+          </Link>
+        </Button>
+      )}
       <PageHeader
         title="Change password"
         description="Enter your current password, then choose a new one."
