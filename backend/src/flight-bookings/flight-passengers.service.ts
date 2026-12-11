@@ -163,7 +163,9 @@ export class FlightPassengersService {
         ]);
       }
     }
-    const date = new Date(flight.departureAt).toISOString().slice(0, 10);
+    // GEN-06: named by the departure airport's local date.
+    const [view] = await this.flights.toViews([flight]);
+    const date = view.departureDate;
     return {
       filename: `${flight.flightNumber}-${date}-passengers.csv`,
       csv: toCsv(lines),

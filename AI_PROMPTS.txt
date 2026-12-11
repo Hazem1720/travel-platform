@@ -1809,3 +1809,13 @@ not now i need u to test first on everything / and payment right / Yes, fix all 
 How the output was used:
 During the full release test Claude posted a comment on a TEST story as a second TEST traveller and the story page crashed with "Something went wrong" (TypeError reading author.id in the Comments list). POST /api/posts/{id}/comments answers with the stored comment (authorId, no author object), unlike the comments list, and the component put that reply straight into the list. The component now adds the new comment with the logged-in user as its author. Checked in the running app: the second comment appears under "TEST Other Traveller", the count goes to 2 and the edit and delete buttons show; liking and reporting the story work. Frontend typecheck and eslint are clean. The TEST accounts, story and comments were deleted afterwards.
 ================================================
+================================================
+Date: 2026-12-11
+Student: Mohamad Amr Khallaf
+Tool: Claude Code
+Related Requirement: GEN-06
+Prompt:
+not now i need u to test first on everything / Yes, fix all three
+How the output was used:
+During the full release test a TEST airline cancelled a TEST flight leaving New York at 21:00 on 28 Dec, and the passenger's notification said the flight was "on 2026-12-29": the UTC date. Four places built a flight's date with toISOString().slice(0, 10): the airline-cancellation notice, the traveller-cancellation notice, the flight-change notice and the passenger CSV file name. Claude added local-departure-date.ts (looks up the departure airport's time zone and uses the shared localDate helper, the same way flight-confirmation.service.ts already does), used it in the traveller-cancellation and flight-change notices, and used the departureDate that FlightsService.toViews already gives (the airport's local date) for the airline cancellation and the CSV name. The specs' mocks now give a time zone; the traveller-cancellation spec checks that a flight leaving Cairo at 23:30 UTC on 5 Dec is described as 6 Dec, and that check fails on the old code. Backend build, eslint and all unit tests pass.
+================================================

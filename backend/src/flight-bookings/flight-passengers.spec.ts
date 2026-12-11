@@ -1,3 +1,4 @@
+import { localDate } from '../common/helpers/time-zone';
 import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { Types } from 'mongoose';
 import { BookingStatus } from '../common/enums/booking-status.enum';
@@ -40,7 +41,16 @@ describe("A flight's bookings and passengers (FLT-29)", () => {
       aggregate: jest.fn<Promise<unknown[]>, [any[]]>(async () => rows),
       countDocuments: jest.fn(async () => rows.length),
     };
-    const flights = { getOwned: getOwned ?? jest.fn(async () => flight) };
+    const flights = {
+      getOwned: getOwned ?? jest.fn(async () => flight),
+      // GEN-06: the real toViews gives the departure airport's local date.
+      toViews: jest.fn(async (list: any[]) =>
+        list.map((f) => ({
+          ...f,
+          departureDate: localDate(f.departureAt, 'Africa/Cairo'),
+        })),
+      ),
+    };
     return {
       service: new FlightPassengersService(bookings as any, flights as any),
       bookings,

@@ -74,7 +74,9 @@ export class FlightCancellationService {
       throw new ConflictException(FLIGHT_NOT_SCHEDULED);
     }
     const id = new Types.ObjectId(String(flight._id));
-    const route = `${flight.flightNumber} ${flight.from} → ${flight.to} on ${new Date(flight.departureAt).toISOString().slice(0, 10)}`;
+    // GEN-06: the departure airport's local date, not the UTC one.
+    const [before] = await this.flightsService.toViews([flight]);
+    const route = `${flight.flightNumber} ${flight.from} → ${flight.to} on ${before.departureDate}`;
     const problems: string[] = [];
 
     // 1. Unpaid holds first: releasing one cancels its PaymentIntent; if

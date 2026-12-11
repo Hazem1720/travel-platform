@@ -133,6 +133,11 @@ function setup(newPrice: number, opts: { full?: boolean; to?: string } = {}) {
     releaseInventory: jest.fn(async () => undefined),
   };
   const notifications: any = { create: jest.fn(async () => ({})) };
+  const airports: any = {
+    findById: jest.fn(() => ({
+      lean: async () => ({ timeZone: 'Africa/Cairo' }),
+    })),
+  };
   const service = new FlightChangeService(
     bookingsModel,
     changesModel,
@@ -142,6 +147,7 @@ function setup(newPrice: number, opts: { full?: boolean; to?: string } = {}) {
     holds,
     payments,
     notifications,
+    airports,
   );
   return {
     service,

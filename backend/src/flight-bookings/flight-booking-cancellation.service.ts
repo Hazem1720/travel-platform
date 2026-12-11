@@ -18,6 +18,7 @@ import { PaymentBookingType, RefundResult } from '../payments/payment-handler';
 import { PaymentsService } from '../payments/payments.service';
 import { Airport } from '../reference/schemas/reference.schemas';
 import { BOOKING_NOT_FOUND } from './flight-confirmation.service';
+import { localDepartureDate } from './local-departure-date';
 import {
   FlightBooking,
   FlightBookingDocument,
@@ -144,7 +145,7 @@ export class FlightBookingCancellationService {
         b.userId,
         NotificationType.BOOKING_CANCELLED,
         `Your booking ${label} (${trip}, departing ` +
-          `${new Date(out.departureAt).toISOString().slice(0, 10)}) is ` +
+          `${await localDepartureDate(this.airports, out)}) is ` +
           'cancelled. ' +
           (q.refundAmount > 0
             ? `A refund of ${usd(q.refundAmount)} (${q.refundPercent}%) has ` +
