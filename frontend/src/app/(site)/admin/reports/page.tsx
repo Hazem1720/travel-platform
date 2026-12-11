@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLink, Flag } from "lucide-react";
+import { ArrowRight, Flag } from "lucide-react";
 
 import { ReportActions } from "@/components/admin/report-actions";
 import { EmptyState } from "@/components/common/empty-state";
@@ -12,6 +12,7 @@ import { ApiError } from "@/lib/api/errors";
 import { serverApi } from "@/lib/api/server";
 import { requireUser } from "@/lib/auth/session";
 import { postDate } from "@/lib/blog";
+import { cn } from "@/lib/utils";
 
 // Rendering: Dynamic SSR (session).
 export const metadata: Metadata = { title: "Reports" };
@@ -24,7 +25,24 @@ type Report = {
   targetId: string;
   reason: string;
   createdAt: string;
+  resolution?: "dismissed" | "hidden" | "deleted";
+  resolvedAt?: string;
 };
+
+// F39: what the admin decided, on a closed report.
+const OUTCOME: Record<
+  NonNullable<Report["resolution"]>,
+  { label: string; variant: "secondary" | "warning" | "destructive" }
+> = {
+  dismissed: { label: "Dismissed", variant: "secondary" },
+  hidden: { label: "Hidden", variant: "warning" },
+  deleted: { label: "Deleted", variant: "destructive" },
+};
+
+const TABS = [
+  { value: "open", label: "Open" },
+  { value: "closed", label: "History" },
+] as const;
 
 type Content = {
   _id: string;
@@ -54,7 +72,8 @@ function linkFor(type: TargetType, c: Content): string | null {
 }
 
 /**
- * GEN-10: the open reports, newest first. Each shows what was reported,
+ * GEN-10: the open reports, newest first; F39: the closed ones as history,
+ * with what was decided and when. Each shows what was reported,
  * the reporter's reason and how many open reports the content has, with
  * Dismiss, Hide or Delete.
  */
@@ -64,10 +83,12 @@ export default async function ReportsPage({
   await requireUser(["admin"]);
   const params = await searchParams;
   const page = Math.max(1, Number(params.page) || 1);
+  const status = params.status === "closed" ? "closed" : "open";
+  const closed = status === "closed";
 
   const api = await serverApi();
   const { data, error, response } = await api.GET("/api/admin/reports", {
-    params: { query: { page, limit: 10 } },
+    params: { query: { page, limit: 10, status } },
   });
   const apiError = response.ok ? null : new ApiError(response.status, error);
   const list = data as unknown as
@@ -104,6 +125,31 @@ export default async function ReportsPage({
         description="Content people reported, newest first. Hidden content stays visible to its author and admins only."
       />
 
+      <nav
+        aria-label="Report status"
+        className="flex w-fit gap-1 rounded-xl bg-muted p-1"
+      >
+        {TABS.map((t) => (
+          <Link
+            key={t.value}
+            href={
+              t.value === "open"
+                ? "/admin/reports"
+                : "/admin/reports?status=closed"
+            }
+            aria-current={status === t.value ? "page" : undefined}
+            className={cn(
+              "inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-bold transition-colors duration-150 ease-out focus-visible:ring-4 focus-visible:ring-ring/50 focus-visible:outline-none sm:min-h-9",
+              status === t.value
+                ? "bg-card text-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {t.label}
+          </Link>
+        ))}
+      </nav>
+
       {apiError && (
         <Alert variant="destructive">
           <AlertTitle>{apiError.message}</AlertTitle>
@@ -112,9 +158,13 @@ export default async function ReportsPage({
 
       {list &&
         (reports.length ? (
-          <section aria-label="Open reports" className="space-y-4">
+          <section
+            aria-label={closed ? "Closed reports" : "Open reports"}
+            className="space-y-4"
+          >
             <p className="text-sm text-muted-foreground">
-              {list.meta.total} open report{list.meta.total === 1 ? "" : "s"}.
+              {list.meta.total} {closed ? "closed" : "open"} report
+              {list.meta.total === 1 ? "" : "s"}.
             </p>
             <ul className="grid gap-4">
               {reports.map((r) => {
@@ -130,13 +180,21 @@ export default async function ReportsPage({
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant="outline">{LABEL[r.targetType]}</Badge>
                       {c?.hidden && <Badge variant="secondary">Hidden</Badge>}
-                      {found && found.openReports > 1 && (
+                      {closed && r.resolution && (
+                        <Badge variant={OUTCOME[r.resolution].variant}>
+                          {OUTCOME[r.resolution].label}
+                        </Badge>
+                      )}
+                      {!closed && found && found.openReports > 1 && (
                         <Badge variant="warning">
                           {found.openReports} open reports
                         </Badge>
                       )}
                       <span className="ml-auto font-mono text-xs text-muted-foreground">
                         Reported {postDate(r.createdAt)}
+                        {closed &&
+                          r.resolvedAt &&
+                          ` · closed ${postDate(r.resolvedAt)}`}
                       </span>
                     </div>
 
@@ -178,15 +236,17 @@ export default async function ReportsPage({
                           href={href}
                           className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                         >
-                          Open in context <ExternalLink className="size-3.5" />
+                          Open in context <ArrowRight className="size-3.5" />
                         </Link>
                       ) : (
                         <span />
                       )}
-                      <ReportActions
-                        reportId={r._id}
-                        what={LABEL[r.targetType].toLowerCase()}
-                      />
+                      {!closed && (
+                        <ReportActions
+                          reportId={r._id}
+                          what={LABEL[r.targetType].toLowerCase()}
+                        />
+                      )}
                     </div>
                   </li>
                 );
@@ -195,14 +255,24 @@ export default async function ReportsPage({
             <Pagination
               page={list.meta.page}
               totalPages={list.meta.totalPages}
-              href={(p) => `/admin/reports${p > 1 ? `?page=${p}` : ""}`}
+              href={(p) => {
+                const q = new URLSearchParams();
+                if (closed) q.set("status", "closed");
+                if (p > 1) q.set("page", String(p));
+                const qs = q.toString();
+                return `/admin/reports${qs ? `?${qs}` : ""}`;
+              }}
             />
           </section>
         ) : (
           <EmptyState
             icon={Flag}
-            title="No open reports"
-            description="When someone reports a story, comment, review or trip, it shows up here."
+            title={closed ? "No closed reports yet" : "No open reports"}
+            description={
+              closed
+                ? "Reports you dismiss, or whose content you hide or delete, are kept here."
+                : "When someone reports a story, comment, review or trip, it shows up here."
+            }
           />
         ))}
     </div>

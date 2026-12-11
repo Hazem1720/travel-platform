@@ -212,7 +212,8 @@ export function ProviderToggle({
         );
       }}
     >
-      <Button variant="ghost" size="sm" className="text-destructive">
+      {/* Not red: the row's one red action is the person's Suspend (F31). */}
+      <Button variant="ghost" size="sm">
         <Power /> Deactivate {type}
       </Button>
     </ConfirmDialog>

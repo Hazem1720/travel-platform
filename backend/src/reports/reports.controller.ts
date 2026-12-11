@@ -24,10 +24,10 @@ import {
   UNAUTHENTICATED,
 } from '../common/swagger/api-error.decorator';
 import { AuthUser } from '../common/types/auth-user.type';
-import { PaginationQueryDto } from '../common/pagination/pagination-query.dto';
 import { CreateReportDto } from './dto/create-report.dto';
 import { HideContentDto } from './dto/hide-content.dto';
 import { ResolveReportDto } from './dto/resolve-report.dto';
+import { ReportListQueryDto } from './dto/report-list-query.dto';
 import { ReportsService } from './reports.service';
 
 @ApiTags('Reports')
@@ -72,9 +72,13 @@ export class AdminReportsController {
   constructor(private readonly reports: ReportsService) {}
 
   @Get('reports')
-  @ApiOperation({ summary: 'List open content reports, admin only (GEN-10)' })
+  @ApiOperation({
+    summary: 'List content reports, admin only (GEN-10)',
+    description:
+      'Open reports by default, newest first. ?status=closed lists the dismissed and resolved ones (with resolution, resolvedBy and resolvedAt), most recently closed first.',
+  })
   @ApiOkResponse({
-    description: 'Paginated open reports',
+    description: 'Paginated reports',
     schema: {
       example: {
         data: [],
@@ -86,8 +90,8 @@ export class AdminReportsController {
     status: 403,
     message: 'You do not have permission for this action',
   })
-  list(@Query() q: PaginationQueryDto) {
-    return this.reports.listOpen(q);
+  list(@Query() q: ReportListQueryDto) {
+    return this.reports.list(q);
   }
 
   @Patch('reports/:id')

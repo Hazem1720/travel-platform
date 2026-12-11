@@ -69,7 +69,9 @@
   padding: 4px;
   border-radius: 10px;
 }
+/* Spans, not buttons: the illustration sits inside a link (GEN-14). */
 .pl-tab {
+  display: inline-block;
   font: 600 13px/1 var(--pl-font);
   color: var(--pl-ink-2);
   padding: 8px 12px;

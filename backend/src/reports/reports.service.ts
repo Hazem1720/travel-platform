@@ -12,7 +12,7 @@ import {
   AuditAction,
   AuditTargetType,
 } from '../audit/schemas/audit-log.schema';
-import { PaginationQueryDto } from '../common/pagination/pagination-query.dto';
+import { ReportListQueryDto } from './dto/report-list-query.dto';
 import { paginated } from '../common/pagination/pagination.helper';
 import { AuthUser } from '../common/types/auth-user.type';
 import { UploadsService } from '../uploads/uploads.service';
@@ -78,17 +78,21 @@ export class ReportsService {
     }
   }
 
-  async listOpen(query: PaginationQueryDto) {
+  // GEN-10 / F39: open reports newest first, or the closed ones (dismissed
+  // or resolved) most recently closed first, as the admin's history.
+  async list(query: ReportListQueryDto) {
+    const closed = query.status === 'closed';
+    const filter = closed
+      ? { status: { $ne: ReportStatus.OPEN } }
+      : { status: ReportStatus.OPEN };
     const [data, total] = await Promise.all([
       this.reports
-        .find({ status: ReportStatus.OPEN })
-        .sort({ createdAt: -1 })
+        .find(filter)
+        .sort(closed ? { resolvedAt: -1, _id: -1 } : { createdAt: -1 })
         .skip((query.page - 1) * query.limit)
         .limit(query.limit)
         .lean(),
-      this.reports.countDocuments({
-        status: ReportStatus.OPEN,
-      }),
+      this.reports.countDocuments(filter),
     ]);
 
     return paginated(data, total, query.page, query.limit);

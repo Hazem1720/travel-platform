@@ -16382,7 +16382,8 @@
     "/api/admin/reports": {
       "get": {
         "operationId": "AdminReportsController_list",
-        "summary": "List open content reports, admin only (GEN-10)",
+        "summary": "List content reports, admin only (GEN-10)",
+        "description": "Open reports by default, newest first. ?status=closed lists the dismissed and resolved ones (with resolution, resolvedBy and resolvedAt), most recently closed first.",
         "parameters": [
           {
             "name": "page",
@@ -16414,11 +16415,25 @@
               "example": "createdAt:desc",
               "type": "string"
             }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "open: waiting for a decision, newest first. closed: dismissed or resolved, most recently closed first.",
+            "schema": {
+              "default": "open",
+              "enum": [
+                "open",
+                "closed"
+              ],
+              "type": "string"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Paginated open reports",
+            "description": "Paginated reports",
             "content": {
               "application/json": {
                 "schema": {

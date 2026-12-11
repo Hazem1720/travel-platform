@@ -347,6 +347,35 @@ describe('ReportsService (GEN-09 and GEN-10)', () => {
     );
   });
 
+  describe('listing (GEN-10, F39)', () => {
+    let find: jest.Mock;
+    let sort: jest.Mock;
+    beforeEach(() => {
+      sort = jest.fn();
+      const chain: any = {
+        sort: (...a: unknown[]) => (sort(...a), chain),
+        skip: () => chain,
+        limit: () => chain,
+        lean: async () => [],
+      };
+      find = reports.find.mockReturnValue(chain);
+      reports.countDocuments.mockResolvedValue(0);
+    });
+
+    it('lists the open reports by default, newest first', async () => {
+      await service.list({ page: 1, limit: 10 });
+      expect(find).toHaveBeenCalledWith({ status: 'open' });
+      expect(sort).toHaveBeenCalledWith({ createdAt: -1 });
+      expect(reports.countDocuments).toHaveBeenCalledWith({ status: 'open' });
+    });
+
+    it('lists the closed ones as history, most recently closed first', async () => {
+      await service.list({ page: 1, limit: 10, status: 'closed' });
+      expect(find).toHaveBeenCalledWith({ status: { $ne: 'open' } });
+      expect(sort).toHaveBeenCalledWith({ resolvedAt: -1, _id: -1 });
+    });
+  });
+
   it('enforces a unique report per reporter and target', () => {
     expect(ReportSchema.indexes()).toContainEqual([
       {
