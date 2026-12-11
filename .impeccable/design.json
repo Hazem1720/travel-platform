@@ -178,7 +178,7 @@
           "oklch(0.8 0.033 215)",
           "oklch(0.95 0.02 215)"
         ],
-        "dark": "oklch(0.76 0.025 205)"
+        "dark": "oklch(0.68 0.025 205)"
       },
       "border": {
         "role": "neutral",
@@ -338,7 +338,7 @@
           "oklch(0.8 0.037 200)",
           "oklch(0.95 0.023 200)"
         ],
-        "dark": "oklch(0.78 0.03 200)"
+        "dark": "oklch(0.7 0.03 200)"
       },
       "livery-1": {
         "role": "tertiary",

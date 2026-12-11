@@ -193,10 +193,10 @@ A cool teal ink and chrome on warm paper, lit by a mustard action colour and thr
 
 ### Neutral
 - **Ticket Paper** (`background`, `card`): page ground and ticket stock. Card is pure white in light mode, oklch(0.23 0.035 215) at night over a oklch(0.16 0.025 215) ground.
-- **Ink** (`foreground`, `muted-foreground`): text, in deep teal-black, and secondary text.
+- **Ink** (`foreground`, `muted-foreground`): text, in deep teal-black, and secondary text. At night text keeps three clear levels: titles and names near-white (`foreground`, about 15:1 on card), secondary text a step down (`muted-foreground` oklch(0.68 0.025 205), about 6:1 on card and at least 5:1 on every night surface), and colour for what the eye should land on (codes in mustard, times in aqua). Grey text is never raised back toward white: that flattens the page into one level.
 - **Paper Grey** (`muted`, `border`, `input`): field tiles, the muted band behind the planner, rules and dashed perforations.
 - **Stub Ink** (`stub-ink`): the dark Search button on the stub and text on tangerine.
-- **Chrome Muted** (`chrome-muted`): secondary text on chrome.
+- **Chrome Muted** (`chrome-muted`): secondary text on chrome. At night oklch(0.7 0.03 200), about 5.3:1 on night chrome.
 - **Slot** (`slot`): the dark printer slot the boarding pass emerges from.
 - **Status** (`success`, `warning`, `destructive`): confirmations, holds and errors only.
 
@@ -278,6 +278,8 @@ Chunky and confident, always bold Switzer.
 - **Badges:** stock shadcn badges for Selected (primary) and unavailable states (secondary).
 
 ### Cards / Containers
+- **Trip page header:** a chrome block with a livery band along its foot. The trip title is the one big Panchang line; the trip code (its countries, "AE" or "FR · DE") is a small mustard tag (12px corners, Panchang 14px, `accent-foreground` ink) on the line under it, beside the facts: the author's name in `chrome-foreground` semibold, the day count and start date in mono (kept on one line each) and the joins in `chrome-muted`. The code never sits above the title at title size.
+- **Day ticket:** a card with a chrome stub (day number label, the city code in Panchang `accent`, city name, mono date) notched against the activities. Activity names are bold `foreground`, notes and zero costs `muted-foreground`, times mono `primary`. Its footer on `muted` keeps category names and the "Day budget" label grey and the figures `foreground`, the day total bold. At night the ticket carries a 1px `border` ring, because night card and night ground are only about 1.15:1 apart.
 - **Trip card:** 20px corners, card fill, 1px border; a coloured band header (route in Panchang, days in mono), body, and a dashed-rule footer with initials avatar and mono total. Lifts and tilts on hover.
 - **Flight result ticket:** a stock Card at 22px with no border, the main part carrying a 6px livery band, airline, and 24px bold mono times on a dotted flight line, with a later-day shift ("+1") in bold `primary`; the stub part in `muted` lists each cabin as a card row with a Panchang fare and Select. Notched and perforated from 768px.
 - **Skeleton:** loading placeholders are `muted` shapes at the radius of what they stand in for. They pulse, and hold still under reduced motion. On the teal header they take `secondary` (translucent paper), because `chrome-scope` does not remap `muted`.

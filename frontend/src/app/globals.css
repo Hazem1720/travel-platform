@@ -85,7 +85,7 @@
   --accent-foreground: oklch(0.22 0.05 215);
 
   --muted: oklch(0.25 0.035 215);
-  --muted-foreground: oklch(0.76 0.025 205);
+  --muted-foreground: oklch(0.68 0.025 205);
 
   --success: oklch(0.72 0.13 165);
   --success-foreground: oklch(0.18 0.04 165);
@@ -101,7 +101,7 @@
   --chrome: oklch(0.28 0.065 205);
   --chrome-deep: oklch(0.22 0.055 207);
   --chrome-foreground: oklch(0.97 0.008 95);
-  --chrome-muted: oklch(0.78 0.03 200);
+  --chrome-muted: oklch(0.7 0.03 200);
   --stub-ink: oklch(0.2 0.04 215);
   --slot: oklch(0.08 0.02 215);
 

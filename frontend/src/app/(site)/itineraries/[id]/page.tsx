@@ -81,19 +81,41 @@ export default async function ItineraryPage({
       {/* The trip on the teal livery band, like the route banner. */}
       <header className="overflow-hidden rounded-[22px] chrome-scope bg-chrome text-chrome-foreground">
         <div className="grid gap-6 px-6 pt-7 pb-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <div className="space-y-3">
-            <p className="font-heading text-[clamp(1.6rem,4vw,2.6rem)] leading-none font-extrabold">
-              {tripCode(trip.countries)}
-            </p>
-            <h1 className="max-w-3xl text-[clamp(1.8rem,3.4vw,2.9rem)] leading-[1.05] font-extrabold text-balance">
+          <div className="space-y-4">
+            <h1 className="max-w-3xl text-[clamp(2rem,4vw,3.2rem)] leading-[1.04] font-extrabold text-balance">
               {trip.title}
             </h1>
-            <p className="font-semibold text-chrome-muted">
-              By {trip.author.name} · {days.length} day
-              {days.length === 1 ? "" : "s"} · from {tripDate(trip.startDate)}
-              {trip.clonedFrom &&
-                ` · based on a trip by ${trip.clonedFrom.authorName}`}
-            </p>
+            {/* The trip's code is a mustard tag beside the facts, so the
+                title stays the one big line. */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="rounded-md bg-accent px-2.5 py-1.5 font-heading text-sm leading-none font-extrabold tracking-[0.04em] text-accent-foreground">
+                <span className="sr-only">Countries </span>
+                {tripCode(trip.countries)}
+              </span>
+              <p className="text-chrome-muted">
+                By{" "}
+                <span className="font-semibold text-chrome-foreground">
+                  {trip.author.name}
+                </span>{" "}
+                ·{" "}
+                <span className="font-mono text-sm whitespace-nowrap tabular-nums">
+                  {days.length} day{days.length === 1 ? "" : "s"}
+                </span>{" "}
+                · from{" "}
+                <span className="font-mono text-sm whitespace-nowrap tabular-nums">
+                  {tripDate(trip.startDate)}
+                </span>
+                {trip.clonedFrom && (
+                  <>
+                    {" "}
+                    · based on a trip by{" "}
+                    <span className="font-semibold text-chrome-foreground">
+                      {trip.clonedFrom.authorName}
+                    </span>
+                  </>
+                )}
+              </p>
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <CloneButton itineraryId={trip._id} ownerId={trip.ownerId} />
@@ -233,12 +255,12 @@ function DayTicket({
     (a.time ?? "99").localeCompare(b.time ?? "99"),
   );
   return (
-    <article className="grid overflow-hidden rounded-[22px] bg-card text-card-foreground shadow-[0_18px_30px_-26px_color-mix(in_oklch,var(--shadow-ink),transparent_35%)] sm:grid-cols-[150px_minmax(0,1fr)]">
+    <article className="grid overflow-hidden rounded-[22px] bg-card text-card-foreground shadow-[0_18px_30px_-26px_color-mix(in_oklch,var(--shadow-ink),transparent_35%)] sm:grid-cols-[150px_minmax(0,1fr)] dark:ring-1 dark:ring-border">
       <div className="relative grid content-start gap-1 bg-chrome px-5 py-5 text-chrome-foreground sm:ticket-notch sm:[--notch-x:100%]">
         <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-chrome-muted uppercase">
           Day {day.number}
         </p>
-        <p className="font-heading text-3xl leading-none font-extrabold">
+        <p className="font-heading text-3xl leading-none font-extrabold text-accent">
           {place?.code ?? cityName(day.cityId).slice(0, 3).toUpperCase()}
         </p>
         <p className="font-semibold">{cityName(day.cityId)}</p>
@@ -266,7 +288,9 @@ function DayTicket({
                     </span>
                   )}
                 </span>
-                <span className="font-mono text-sm tabular-nums">
+                <span
+                  className={`font-mono text-sm tabular-nums ${a.cost?.amount ? "" : "text-muted-foreground"}`}
+                >
                   {a.cost ? formatAmount(a.cost.amount, a.cost.currency) : ""}
                 </span>
                 {a.images.length > 0 && (
@@ -306,16 +330,16 @@ function DayTicket({
               {day.budgets.map((b) => (
                 <span key={b._id}>
                   {CATEGORY_LABELS[b.category]}{" "}
-                  <span className="font-mono tabular-nums">
+                  <span className="font-mono text-foreground tabular-nums">
                     {formatAmount(b.amount, b.currency)}
                   </span>
                 </span>
               ))}
             </span>
-            <span className="flex items-center gap-1.5 font-semibold">
+            <span className="flex items-center gap-1.5 text-muted-foreground">
               <Wallet className="size-3.5 text-primary" aria-hidden />
               Day budget{" "}
-              <span className="font-mono tabular-nums">
+              <span className="font-mono font-bold text-foreground tabular-nums">
                 {totalsText(total)}
               </span>
             </span>
